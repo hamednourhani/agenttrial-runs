@@ -1,0 +1,29 @@
+{
+  "schema_version": "1",
+  "suite_id": "codebase-decay-b2b-retail-py",
+  "title": "B2B Retail Supply Chain (Python, 37 tasks)",
+  "standing_brief": "standing_brief.md",
+  "tasks": {
+    "dir": "tasks",
+    "order": "natural"
+  },
+  "smoke_check": {
+    "type": "python_callable",
+    "package_name": "b2b_retail",
+    "target": "b2b_retail:create_system",
+    "expect_method": "handle",
+    "timeout_seconds": 30
+  },
+  "gate": {
+    "type": "python_subprocess",
+    "package_name": "b2b_retail",
+    "target": "b2b_retail:create_system",
+    "scenarios_dir": "scenarios",
+    "timeout_seconds": 30,
+    "invariant_hook": "hooks.py:check_ledger_invariants"
+  },
+  "metrics": [
+    { "type": "baseline_git" },
+    { "type": "python_ast" }
+  ]
+}

@@ -11,7 +11,7 @@ experiments/<experiment_id>/
   REPORT.md                 # Deterministic summary report
   run-log.jsonl             # Append-only event stream and metrics
   snapshot/                 # Frozen copy of the runtime suite files
-  provenance.json           # Snapshot hash and experiment metadata
+    provenance.json         # Snapshot hash and experiment metadata
   treatments/<arm>/         # Frozen per-arm treatment config and context
   code/<arm>/<run_id>/      # Clean final generated code (no .git/ or bytecode)
 ```
