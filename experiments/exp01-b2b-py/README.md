@@ -79,9 +79,9 @@ For direct side-by-side reference, see the first-round charts in [agent-decay-ru
 
 ### Part A - Second Round (`agenttrial`: `guided/run-01` vs. `unguided/run-01`)
 
-> **Legend:** Blue = `guided/run-01` | Green = `unguided/run-01`
-
 #### Total Tokens per Task (Millions)
+
+> **Legend:** 🔵 Blue = `guided/run-01` · 🟢 Green = `unguided/run-01`
 
 ```mermaid
 ---
@@ -100,6 +100,8 @@ xychart-beta
 
 #### Largest File LOC per Task
 
+> **Legend:** 🔵 Blue = `guided/run-01` · 🟢 Green = `unguided/run-01`
+
 ```mermaid
 ---
 config:
@@ -116,6 +118,8 @@ xychart-beta
 ```
 
 #### Minimum Maintainability Index (`mi_min`) per Task
+
+> **Legend:** 🔵 Blue = `guided/run-01` · 🟢 Green = `unguided/run-01`
 
 ```mermaid
 ---
@@ -136,14 +140,14 @@ xychart-beta
 
 #### Cumulative Cost (USD) Across `T01..T37` - All 4 Runs
 
-> **Legend:** Dark Blue = Second round `guided/run-01` (`$8.81`) | Light Blue = First round `path-a` (`$3.37`) | Dark Green = Second round `unguided/run-01` (`$1.84`) | Light Green = First round `path-b` (`$1.74`)
+> **Legend:** 🔵 Blue = Second round `guided/run-01` (`$8.81`) · 🟠 Orange = First round `path-a` (`$3.37`) · 🟢 Green = Second round `unguided/run-01` (`$1.84`) · 🟣 Purple = First round `path-b` (`$1.74`)
 
 ```mermaid
 ---
 config:
   themeVariables:
     xyChart:
-      plotColorPalette: "#2563eb, #93c5fd, #16a34a, #86efac"
+      plotColorPalette: "#2563eb, #ea580c, #16a34a, #9333ea"
 ---
 xychart-beta
     title "Cumulative Cost (USD) - First Round vs Second Round"
@@ -157,14 +161,14 @@ xychart-beta
 
 #### Total Codebase LOC Across `T01..T37` - Guided (Second Round vs. First Round)
 
-> **Legend:** Dark Blue = Second round `guided/run-01` (`20,901` LOC) | Light Blue = First round `path-a` (`11,268` LOC)
+> **Legend:** 🔵 Blue = Second round `guided/run-01` (`20,901` LOC) · 🟠 Orange = First round `path-a` (`11,268` LOC)
 
 ```mermaid
 ---
 config:
   themeVariables:
     xyChart:
-      plotColorPalette: "#2563eb, #93c5fd"
+      plotColorPalette: "#2563eb, #ea580c"
 ---
 xychart-beta
     title "Total Codebase LOC - Guided (Second vs First Round)"
@@ -175,6 +179,8 @@ xychart-beta
 ```
 
 #### Total Wall Time (Minutes) Across Both Rounds
+
+> **Legend:** 🔵 Blue = Total elapsed minutes per run (`2nd: guided` = `122.6m` · `1st: path-a` = `64.7m` · `2nd: unguided` = `47.4m` · `1st: path-b` = `34.6m`)
 
 ```mermaid
 ---
