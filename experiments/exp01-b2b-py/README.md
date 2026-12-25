@@ -1,21 +1,23 @@
-# `exp01-b2b-py` - Analysis & Comparison With the Original Run
+# `exp01-b2b-py` - Analysis & Round-to-Round Comparison
 
-This directory holds the full 37-task rerun of [`codebase-decay-b2b-retail-py`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-py) executed with **`agenttrial`** (`0.1.0`, commit `f77de1d2fa20e631f3ab8bcc1f909c3c7f9a5a55`).
+## Overview & Links
+
+This directory holds the **second round** of `exp01-b2b-py`: a full 37-task run (`68/68` active black-box scenarios) of [`codebase-decay-b2b-retail-py`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-py) executed with **`agenttrial`** (`0.1.0`, commit `f77de1d2fa20e631f3ab8bcc1f909c3c7f9a5a55`).
 
 - **Machine-generated summary (verbatim):** [`REPORT.md`](REPORT.md)
 - **Raw event stream & metrics:** [`run-log.jsonl`](run-log.jsonl)
-- **Original frozen run (`agent-decay-harness`):** [agent-decay-runs/experiments/exp01-b2b-py](https://github.com/hamednourhani/agent-decay-runs/tree/main/experiments/exp01-b2b-py)
-- **Original write-up:** [Testing codebase decay in Python: when the monolith beat modular code](https://hamednourhani.de/daily/2026/12/23-exp01-when-the-monolith-won/)
+- **First round (`agent-decay-harness`):** [agent-decay-runs/experiments/exp01-b2b-py](https://github.com/hamednourhani/agent-decay-runs/tree/main/experiments/exp01-b2b-py)
+- **First round article:** [Testing codebase decay in Python: when the monolith beat modular code](https://hamednourhani.de/daily/2026/12/23-exp01-when-the-monolith-won/)
 
-> **Why this file is separate from `REPORT.md`:** `agenttrial report` generates `REPORT.md` deterministically with numbers and recorded notes only - no commentary or verdicts. Human interpretation lives here in `README.md`, which `agenttrial report` never overwrites.
+> **Why this README is separate from `REPORT.md`:** `agenttrial report` generates `REPORT.md` deterministically with numbers and recorded notes only - no commentary or verdicts. Analysis and round-to-round context live here in `README.md`, which `agenttrial report` never overwrites.
 
 ---
 
-## Side-by-Side: Original Run vs. This Rerun (`37/37`, `deepseek-flash`, `temperature=0.0`)
+## Summary: First Round vs. Second Round
 
-Both rounds used the same 37 tasks, the same 68 final active black-box scenarios, the same model (`deepseek-flash`), `temperature=0.0`, and the same pricing (`$0.28` uncached input / `$0.028` cached input / `$0.42` output per 1M tokens).
+Both rounds ran the exact same 37 tasks, 68 final active black-box scenarios, model (`deepseek-flash`), `temperature=0.0`, and pricing (`$0.28` uncached input / `$0.028` cached input / `$0.42` output per 1M tokens).
 
-| Metric | Original `path-b` (`agent-decay-harness`) | Rerun `unguided/run-01` (`agenttrial`) | Original `path-a` (`agent-decay-harness`) | Rerun `guided/run-01` (`agenttrial`) |
+| Metric | First round `path-b` (`agent-decay-harness`) | Second round `unguided/run-01` (`agenttrial`) | First round `path-a` (`agent-decay-harness`) | Second round `guided/run-01` (`agenttrial`) |
 | --- | ---: | ---: | ---: | ---: |
 | Passed | `37/37` | `37/37` (`68/68`) | `37/37` | `37/37` (`68/68`) |
 | Iterations | `44` | `43` | `50` | `44` |
@@ -24,50 +26,58 @@ Both rounds used the same 37 tasks, the same 68 final active black-box scenarios
 | Cost (USD) | `$1.7369` | `$1.8355` | `$3.3691` | **`$8.8076`** |
 | Wall time | `34.6 min` | `47.4 min` | `64.7 min` | **`122.6 min`** |
 | Python files / modules (T37) | `5` files | `3` modules | `57` files | `46` modules (`47` files) |
-| LOC (T37) | `7,478` | `8,190` | `11,268` | **`20,901`** (Python AST) |
+| Total Python LOC (T37) | `7,478` | `8,190` | `11,268` | **`20,901`** |
+| Largest file LOC (T37) | `7,188` | `8,052` | `1,058` | **`6,414`** |
 | `max_cc` / fns > CC 10 | `53` / `27` | `32` / `31` | `15` / `1` | `14` / `1` |
 | `mi_min` | `0.0` | `0.0` | `18.46` | `21.36` |
 | Circular imports | `0` | `0` | `0` | `1` |
 
-*(Note: Original `path-b`/`path-a` file and LOC counts come from the legacy harness's structural analyzer; rerun counts come from `python_ast` in `run-log.jsonl`.)*
+*(First-round structural counts come from `agent-decay-harness`'s AST analyzer; second-round counts come from `agenttrial`'s `python_ast` collector in `run-log.jsonl`.)*
+
+The contrast between the two rounds is striking: **the unguided path reproduced almost identically** (`$1.84` vs. `$1.74`, `41.40M` vs. `39.88M` input tokens, `8,190` vs. `7,478` LOC), while **the guided path cost 2.6x more and took nearly 2x longer in the second round** (`$8.81` vs. `$3.37`, `122.6 min` vs. `64.7 min`).
 
 ---
 
 ## Why the Numbers Changed Between Rounds
 
-If you read the earlier article, the contrast is hard to miss: **`unguided` reproduced almost identically** (`$1.84` vs. `$1.74`, `41.4M` vs. `39.9M` input tokens, `8,190` vs. `7,478` LOC), while **`guided` became roughly 2.6x more expensive and nearly 2x slower** (`$8.81` vs. `$3.37`, `122.6 min` vs. `64.7 min`).
+Four concrete mechanisms explain the jump in the second round:
 
-Four concrete factors explain that gap:
+### 1. Compounding Non-Determinism Even at `temperature=0.0`
+LLM API serving is not bit-deterministic across days, prompts, or tool definitions. On a 37-task sequential build, small early design choices compound:
 
-1. **Non-deterministic trajectory divergence even at `temperature=0.0`.**
-   Across 37 sequential turns, tiny early choices compound. LLM API serving is not bit-deterministic across days, prompts, or tool definitions. In this round, the `guided` arm chose a much more verbose decomposition: by `task_28` it had already written more code than original `path-a` wrote by `task_37`, finishing at **`20,901` Python LOC vs. `11,268` LOC** (~1.9x larger). By contrast, `unguided` collapsed into almost a single file in both rounds (`3` vs. `5` files), so its trajectory stayed tightly matched.
+- **Unguided stayed nearly identical:** in both rounds the model collapsed almost everything into one main file (`5` files vs. `3` modules), keeping total size (`7,478` vs. `8,190` LOC) and spend (`$1.74` vs. `$1.84`) closely aligned.
+- **Guided diverged sharply in code size:** in the second round, `guided/run-01` wrote far more verbose code and let one module balloon. By `task_28`, it had already exceeded the total LOC that first-round `path-a` reached at `task_37` (`15,133` vs. `11,268` LOC). By `task_37`, it finished at **`20,901` total LOC** (vs. `11,268`) and a **`6,414`-LOC largest module** (vs. `1,058`).
 
-2. **Quadratic input-token and wall-time growth across multi-file navigation.**
-   In an agent loop, every file read, search, and edit stays inside the task's message history and gets re-sent on every subsequent turn. Larger files across 46 modules meant more reads and larger tool results replayed over and over: `guided/run-01` reached **`258.56M` input tokens**. Even with a **`98.6%` cache hit rate**, `254.93M` cached tokens alone cost **`$7.14`** at `$0.028/1M` - accounting for **81%** of the arm's total bill, and pushing wall time from `64.7 min` to `122.6 min`.
+### 2. Quadratic Input-Token & Wall-Time Amplification
+Inside an agent turn loop, every file read, search, and edit stays in the task's message history and gets re-sent on every subsequent turn. Larger modules meant bigger reads and more cross-file edits replayed repeatedly:
 
-3. **Harness differences between `agent-decay-harness` and `agenttrial`.**
-   `agenttrial`'s `direct_api/v1` adapter uses a slightly different system preamble/tool schema and runs `smoke_check` **automatically after each turn** rather than exposing it as an agent-callable tool. On a 1-file codebase (`unguided`) that barely changes turn count; on a 46-module codebase (`guided`), the agent spent extra exploratory turns reading and verifying cross-module changes without calling an in-turn smoke check.
+- `guided/run-01` consumed **`258.56M` input tokens** in the second round (vs. `83.57M` in the first round).
+- Even at a **`98.6%` cache hit rate**, `254.93M` cached input tokens alone cost **`$7.14`** at `$0.028/1M` - **81%** of the arm's entire bill.
+- More tokens and longer turns directly pushed wall time from **`64.7 min`** (first round) to **`122.6 min`** (second round).
 
-4. **Two stalled attempts honestly retained in totals.**
-   During `guided/run-01`, `task_18` hit `step_cap=60` (resumed with `--step-cap 150`) and `task_21` hit `max_task_tokens=16M` (resumed with `--max-task-tokens 32000000`). Both changes are recorded in `run-log.jsonl` and `REPORT.md`. `agenttrial` sums **all** `iteration_finished` events across failed and passed attempts, so **`$0.7039`** of failed-attempt spend (`task_18` + `task_21`) is included honestly in `$8.8076`.
+### 3. Harness Differences (`agent-decay-harness` vs. `agenttrial`)
+The second round ran on a rebuilt runner (`agenttrial`), which differs from `agent-decay-harness` in two ways:
 
----
+- A slightly different system preamble and tool schema (`direct_api/v1`).
+- `smoke_check` runs **automatically after each turn** instead of being exposed as an agent-callable tool.
 
-## Honest Takeaway
+On a single-file codebase (`unguided`), that difference barely changed turn counts. On a 46-module codebase (`guided`), the agent spent extra exploratory turns reading and checking cross-module edits inside the turn.
 
-Running the exact same 37-task suite twice is a useful reality check on **sequential agent benchmarks**:
+### 4. Two Stalled Attempts Honestly Retained in Totals
+During the second round, `guided/run-01` hit two safety caps and was resumed from the task's clean base commit:
 
-- **Single-run numbers are not constants.** On multi-step coding tasks executed across dozens of turns, even `temperature=0.0` can produce radically different file sizes, token counts, and wall times between two rounds - especially once early architectural decisions branch and compound.
-- **That is why `agenttrial` preserves full logs, exports code, records resumed limits, and supports independent replicates (`--run-id run-02`, ...)** rather than hiding variance behind a single score.
-- **The directional result held across both rounds** - `guided` produced cleaner code structure (lower cyclomatic complexity, higher minimum maintainability index, fewer functions over CC 10) while paying a substantially higher token, cost, and time tax than `unguided` (`$8.81` vs. `$1.84` here, `$3.37` vs. `$1.74` originally) - **while the exact multiplier shifted dramatically (`1.9x` -> `4.8x`)**. Treat single-run ratios cautiously until replicated across multiple runs and models.
+- `task_18`: hit `step_cap=60`, resumed with `--step-cap 150`.
+- `task_21`: hit `max_task_tokens=16M`, resumed with `--max-task-tokens 32000000`.
+
+Both overrides are recorded in `run-log.jsonl` and `REPORT.md`. Because `agenttrial` sums **every** `iteration_finished` event across failed and passed attempts, **`$0.7039`** of failed-attempt spend (`task_18` + `task_21`) is included honestly in `$8.8076`.
 
 ---
 
 ## Visual Charts
 
-Compare this round directly against the original frozen charts in [agent-decay-runs/experiments/exp01-b2b-py](https://github.com/hamednourhani/agent-decay-runs/tree/main/experiments/exp01-b2b-py) and the original article [Testing codebase decay in Python: when the monolith beat modular code](https://hamednourhani.de/daily/2026/12/23-exp01-when-the-monolith-won/).
+For direct side-by-side reference, see the first-round charts in [agent-decay-runs/experiments/exp01-b2b-py](https://github.com/hamednourhani/agent-decay-runs/tree/main/experiments/exp01-b2b-py) and the first-round article [Testing codebase decay in Python: when the monolith beat modular code](https://hamednourhani.de/daily/2026/12/23-exp01-when-the-monolith-won/).
 
-### Part A - This Round (`agenttrial`: `guided/run-01` vs. `unguided/run-01`)
+### Part A - Second Round (`agenttrial`: `guided/run-01` vs. `unguided/run-01`)
 
 > **Legend:** Blue = `guided/run-01` | Green = `unguided/run-01`
 
@@ -81,7 +91,7 @@ config:
       plotColorPalette: "#2563eb, #16a34a"
 ---
 xychart-beta
-    title "Total Tokens per Task (M) - This Round"
+    title "Total Tokens per Task (M) - Second Round (agenttrial)"
     x-axis ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22", "T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30", "T31", "T32", "T33", "T34", "T35", "T36", "T37"]
     y-axis "Tokens (M)" 0 --> 39
     line [0.12, 0.3, 0.5, 1.32, 1.35, 1.4, 0.68, 1.82, 1.6, 2.67, 3.44, 2.19, 3.42, 4.24, 3.43, 2.83, 4.76, 11.58, 14.76, 6.12, 35.17, 6.54, 6.8, 19.07, 14.5, 12.59, 1.05, 9.23, 10.7, 17.9, 19.61, 6.94, 7.06, 9.37, 5.21, 7.76, 2.08]
@@ -98,7 +108,7 @@ config:
       plotColorPalette: "#2563eb, #16a34a"
 ---
 xychart-beta
-    title "Largest File LOC per Task - This Round"
+    title "Largest File LOC per Task - Second Round (agenttrial)"
     x-axis ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22", "T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30", "T31", "T32", "T33", "T34", "T35", "T36", "T37"]
     y-axis "LOC" 0 --> 8957
     line [126, 169, 227, 321, 413, 531, 729, 894, 1135, 1360, 1580, 1847, 2206, 2630, 2891, 2891, 2891, 2891, 3139, 3655, 3885, 3885, 3885, 3904, 4474, 4696, 4696, 4904, 5181, 5589, 5589, 6038, 6038, 6232, 6278, 6403, 6414]
@@ -115,18 +125,18 @@ config:
       plotColorPalette: "#2563eb, #16a34a"
 ---
 xychart-beta
-    title "Minimum Maintainability Index per Task - This Round"
+    title "Minimum Maintainability Index per Task - Second Round (agenttrial)"
     x-axis ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22", "T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30", "T31", "T32", "T33", "T34", "T35", "T36", "T37"]
     y-axis "MI" 0 --> 59
     line [49.76, 48.27, 46.35, 43.95, 43.95, 42.34, 42.34, 39.05, 39.05, 39.05, 35.12, 35.12, 35.12, 33.41, 32.42, 32.42, 32.42, 32.42, 31.26, 30.58, 30.03, 30.03, 30.03, 30.02, 28.59, 25.49, 25.49, 25.26, 24.36, 21.69, 21.56, 21.56, 21.56, 21.36, 21.36, 21.36, 21.36]
     line [50.7, 39.99, 30.49, 23.67, 21.29, 17.28, 11.66, 6.16, 1.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 ```
 
-### Part B - Round-to-Round Comparison (`agenttrial` vs. Original `agent-decay-harness`)
+### Part B - First Round (`agent-decay-harness`) vs. Second Round (`agenttrial`)
 
 #### Cumulative Cost (USD) Across `T01..T37` - All 4 Runs
 
-> **Legend:** Dark Blue = `guided/run-01` (rerun, `$8.81`) | Light Blue = `path-a` (original, `$3.37`) | Dark Green = `unguided/run-01` (rerun, `$1.84`) | Light Green = `path-b` (original, `$1.74`)
+> **Legend:** Dark Blue = Second round `guided/run-01` (`$8.81`) | Light Blue = First round `path-a` (`$3.37`) | Dark Green = Second round `unguided/run-01` (`$1.84`) | Light Green = First round `path-b` (`$1.74`)
 
 ```mermaid
 ---
@@ -136,7 +146,7 @@ config:
       plotColorPalette: "#2563eb, #93c5fd, #16a34a, #86efac"
 ---
 xychart-beta
-    title "Cumulative Cost (USD) - All 4 Runs"
+    title "Cumulative Cost (USD) - First Round vs Second Round"
     x-axis ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22", "T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30", "T31", "T32", "T33", "T34", "T35", "T36", "T37"]
     y-axis "Cost (USD)" 0 --> 10
     line [0.01, 0.027, 0.055, 0.108, 0.162, 0.218, 0.251, 0.329, 0.393, 0.495, 0.618, 0.703, 0.827, 0.978, 1.101, 1.211, 1.377, 1.784, 2.287, 2.5, 3.7, 3.923, 4.155, 4.752, 5.211, 5.61, 5.655, 5.957, 6.305, 6.88, 7.489, 7.723, 7.985, 8.293, 8.474, 8.729, 8.808]
@@ -145,9 +155,9 @@ xychart-beta
     line [0.003, 0.007, 0.015, 0.02, 0.027, 0.037, 0.047, 0.062, 0.072, 0.087, 0.11, 0.123, 0.143, 0.164, 0.194, 0.233, 0.271, 0.323, 0.377, 0.415, 0.552, 0.709, 0.763, 0.84, 0.906, 0.971, 1.001, 1.06, 1.14, 1.222, 1.409, 1.48, 1.554, 1.632, 1.655, 1.718, 1.737]
 ```
 
-#### Total Codebase LOC Across `T01..T37` - Guided Rerun vs. Original `path-a`
+#### Total Codebase LOC Across `T01..T37` - Guided (Second Round vs. First Round)
 
-> **Legend:** Dark Blue = `guided/run-01` (rerun, `20,901` LOC) | Light Blue = `path-a` (original, `11,268` LOC)
+> **Legend:** Dark Blue = Second round `guided/run-01` (`20,901` LOC) | Light Blue = First round `path-a` (`11,268` LOC)
 
 ```mermaid
 ---
@@ -157,7 +167,7 @@ config:
       plotColorPalette: "#2563eb, #93c5fd"
 ---
 xychart-beta
-    title "Total Codebase LOC - Guided Rerun vs Original path-a"
+    title "Total Codebase LOC - Guided (Second vs First Round)"
     x-axis ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22", "T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30", "T31", "T32", "T33", "T34", "T35", "T36", "T37"]
     y-axis "LOC" 0 --> 23491
     line [472, 684, 1107, 1557, 1830, 2245, 2600, 2949, 3420, 3993, 4772, 5304, 5956, 6916, 7345, 7646, 8210, 8846, 9586, 10791, 11383, 11835, 12269, 12824, 14052, 14398, 14590, 15133, 16121, 17111, 17679, 18684, 19239, 20125, 20391, 20733, 20901]
@@ -174,8 +184,16 @@ config:
       plotColorPalette: "#2563eb"
 ---
 xychart-beta
-    title "Total Wall Time (min) - All 4 Runs"
-    x-axis ["guided (rerun)", "path-a (orig)", "unguided (rerun)", "path-b (orig)"]
+    title "Total Wall Time (min) - First Round vs Second Round"
+    x-axis ["2nd: guided", "1st: path-a", "2nd: unguided", "1st: path-b"]
     y-axis "Minutes" 0 --> 145
     bar [122.6, 64.7, 47.4, 34.6]
 ```
+
+---
+
+## Key Takeaways
+
+- **Single-run numbers on sequential agent tasks are not constants.** Running the same 37-task suite twice at `temperature=0.0` produced drastically different file sizes (`11,268` vs. `20,901` LOC), input tokens (`83.57M` vs. `258.56M`), cost (`$3.37` vs. `$8.81`), and wall time (`64.7 min` vs. `122.6 min`) once early architectural decisions diverged.
+- **Replicates matter.** Treat single-run cost ratios cautiously - here the directional trade-off held across both rounds (cleaner structure vs. higher cost), while the exact multiplier shifted from **`1.9x`** in the first round to **`4.8x`** in the second round. That variance is exactly why `agenttrial` preserves raw event logs, records every limit change, exports generated code, and supports independent replicates (`--run-id run-02`, ...).
+- **What stayed consistent across both rounds:** both arms passed `37/37` tasks (`68/68` scenarios), `unguided` hit a high complexity ceiling (`max_cc=32` vs. `53` in the first round) and zero maintainability floor (`mi_min=0.0` in both), and `guided` kept `functions_over_cc_10 = 1` and higher `mi_min` (`18.46` / `21.36`) at a substantially higher token, cost, and time tax.
