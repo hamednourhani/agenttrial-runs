@@ -12,6 +12,7 @@
 | Arm / Run | Agent | Model | Passed | Inherited | Tokens (in/cached/out) | Cost | Wall (ms) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `guided/run-01` | `direct_api` | `deepseek-flash` | 37/37 | 0 | 258560557/254927232/1553158 | $8.8076 | 7358392 | - |
+| `guided-v2/run-01` | `direct_api` | `deepseek-flash` | 37/37 | 0 | 202953297/199995392/1330968 | $6.9871 | 5659912 | Guided with stale smoke_check and search_text references removed from guide |
 | `unguided/run-01` | `direct_api` | `deepseek-flash` | 37/37 | 0 | 41396659/39816446/662380 | $1.8355 | 2844269 | - |
 
 ## Tasks
@@ -55,6 +56,43 @@
 | `guided/run-01` | `task_35` | `passed` | 1 | 5165971/5088768/39749 | $0.1808 | 197218 | - |
 | `guided/run-01` | `task_36` | `passed` | 1 | 7728446/7634048/35053 | $0.2549 | 190571 | - |
 | `guided/run-01` | `task_37` | `passed` | 1 | 2067550/2007680/14552 | $0.0791 | 77938 | - |
+| `guided-v2/run-01` | `task_01` | `passed` | 1 | 84027/77568/10262 | $0.0083 | 33096 | - |
+| `guided-v2/run-01` | `task_02` | `passed` | 1 | 148632/138112/9391 | $0.0108 | 31924 | - |
+| `guided-v2/run-01` | `task_03` | `passed` | 1 | 169520/158208/18306 | $0.0153 | 56417 | - |
+| `guided-v2/run-01` | `task_04` | `passed` | 1 | 419437/400256/12659 | $0.0219 | 46904 | - |
+| `guided-v2/run-01` | `task_05` | `passed` | 1 | 384276/365056/11459 | $0.0204 | 44516 | - |
+| `guided-v2/run-01` | `task_06` | `passed` | 1 | 743686/720000/13977 | $0.0327 | 59574 | - |
+| `guided-v2/run-01` | `task_07` | `passed` | 1 | 831358/804352/16852 | $0.0372 | 68273 | - |
+| `guided-v2/run-01` | `task_08` | `passed` | 1 | 579164/550144/15874 | $0.0302 | 57305 | - |
+| `guided-v2/run-01` | `task_09` | `passed` | 1 | 355682/328576/9228 | $0.0207 | 33440 | - |
+| `guided-v2/run-01` | `task_10` | `passed` | 1 | 485639/459264/17317 | $0.0275 | 60735 | - |
+| `guided-v2/run-01` | `task_11` | `passed` | 1 | 1428409/1387648/23374 | $0.0601 | 84565 | - |
+| `guided-v2/run-01` | `task_12` | `passed` | 1 | 1587822/1543808/15622 | $0.0621 | 70223 | - |
+| `guided-v2/run-01` | `task_13` | `passed` | 1 | 1850956/1802880/36292 | $0.0792 | 126407 | - |
+| `guided-v2/run-01` | `task_14` | `passed` | 1 | 1013400/962688/26563 | $0.0523 | 85650 | - |
+| `guided-v2/run-01` | `task_15` | `passed` | 1 | 1180033/1134208/19468 | $0.0528 | 68994 | - |
+| `guided-v2/run-01` | `task_16` | `passed` | 1 | 3172112/3118464/27326 | $0.1138 | 118112 | - |
+| `guided-v2/run-01` | `task_17` | `passed` | 1 | 3259805/3177344/51416 | $0.1336 | 176121 | - |
+| `guided-v2/run-01` | `task_18` | `passed` | 1 | 5071097/4981120/59452 | $0.1896 | 226596 | - |
+| `guided-v2/run-01` | `task_19` | `passed` | 1 | 8296355/8211584/50995 | $0.2751 | 225546 | - |
+| `guided-v2/run-01` | `task_20` | `passed` | 1 | 3259020/3179136/37122 | $0.1270 | 144892 | - |
+| `guided-v2/run-01` | `task_21` | `passed` | 3 | 15998914/15738240/70709 | $0.5434 | 346168 | - |
+| `guided-v2/run-01` | `task_22` | `passed` | 1 | 11407692/11294720/47190 | $0.3677 | 236268 | - |
+| `guided-v2/run-01` | `task_23` | `passed` | 1 | 4160857/4084352/32532 | $0.1494 | 147409 | - |
+| `guided-v2/run-01` | `task_24` | `passed` | 1 | 16047312/15928960/57358 | $0.5032 | 285765 | - |
+| `guided-v2/run-01` | `task_25` | `passed` | 1 | 8107260/8008704/39649 | $0.2685 | 192246 | - |
+| `guided-v2/run-01` | `task_26` | `passed` | 1 | 6669056/6560128/43301 | $0.2324 | 184275 | - |
+| `guided-v2/run-01` | `task_27` | `passed` | 1 | 852907/813312/14083 | $0.0398 | 61915 | - |
+| `guided-v2/run-01` | `task_28` | `passed` | 1 | 4957180/4873472/34477 | $0.1744 | 158942 | - |
+| `guided-v2/run-01` | `task_29` | `passed` | 1 | 8324430/8217856/48315 | $0.2802 | 210252 | - |
+| `guided-v2/run-01` | `task_30` | `passed` | 1 | 11510893/11391488/57472 | $0.3765 | 250778 | - |
+| `guided-v2/run-01` | `task_31` | `passed` | 3 | 55363429/54943232/218942 | $1.7480 | 958126 | - |
+| `guided-v2/run-01` | `task_32` | `passed` | 1 | 2474015/2414976/27745 | $0.0958 | 113983 | - |
+| `guided-v2/run-01` | `task_33` | `passed` | 2 | 4012561/3832960/26682 | $0.1688 | 122793 | - |
+| `guided-v2/run-01` | `task_34` | `passed` | 1 | 4566899/4466560/42926 | $0.1712 | 162115 | - |
+| `guided-v2/run-01` | `task_35` | `passed` | 1 | 4763358/4681216/41444 | $0.1715 | 183061 | - |
+| `guided-v2/run-01` | `task_36` | `passed` | 1 | 7605465/7510016/34270 | $0.2514 | 172971 | - |
+| `guided-v2/run-01` | `task_37` | `passed` | 1 | 1810639/1734784/10918 | $0.0744 | 53555 | - |
 | `unguided/run-01` | `task_01` | `passed` | 1 | 26678/24960/3884 | $0.0028 | 13510 | - |
 | `unguided/run-01` | `task_02` | `passed` | 1 | 67771/60928/5638 | $0.0060 | 21017 | - |
 | `unguided/run-01` | `task_03` | `passed` | 1 | 67926/60288/4634 | $0.0058 | 18742 | - |
@@ -97,10 +135,12 @@
 
 | Arm / Run | Start | End | Resolved | Iters | Tokens | Cost | Wall (ms) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `guided/run-01` | `task_08 i1` | `task_08 i2` | True | 2 | 1817037 | $0.0781 | 108718 |
-| `guided/run-01` | `task_18 i1` | `task_18 i1` | True | 2 | 11584331 | $0.4066 | 435378 |
-| `guided/run-01` | `task_21 i1` | `task_21 i2` | True | 4 | 35168512 | $1.1996 | 755530 |
-| `unguided/run-01` | `task_21 i1` | `task_21 i2` | True | 2 | 5245781 | $0.2039 | 204320 |
+| `guided/run-01` | `task_08 a1 i1` | `task_08 a1 i2` | True | 2 | 1817037 | $0.0781 | 108718 |
+| `guided/run-01` | `task_18 a1 i1` | `task_18 a2 i1` | True | 2 | 11584331 | $0.4066 | 435378 |
+| `guided/run-01` | `task_21 a1 i1` | `task_21 a2 i2` | True | 4 | 35168512 | $1.1996 | 755530 |
+| `guided-v2/run-01` | `task_21 a1 i1` | `task_21 a1 i3` | True | 3 | 16069623 | $0.5434 | 346168 |
+| `guided-v2/run-01` | `task_31 a1 i1` | `task_31 a3 i1` | True | 3 | 55582371 | $1.7480 | 958126 |
+| `unguided/run-01` | `task_21 a1 i1` | `task_21 a1 i2` | True | 2 | 5245781 | $0.2039 | 204320 |
 
 ## Notes
 
@@ -108,3 +148,7 @@
 - `guided/run-01` `task_18` **limits_changed**: Limits changed on resume for task_18: {'step_cap': {'old': 60, 'new': 150}, 'request_timeout': {'old': 120.0, 'new': 240.0}, 'provider_retries': {'old': 3, 'new': 5}}
 - `guided/run-01` `task_21` **task_resumed**: Resuming task_21 at attempt 2 from a40220ff
 - `guided/run-01` `task_21` **limits_changed**: Limits changed on resume for task_21: {'max_task_tokens': {'old': 16000000, 'new': 32000000}}
+- `guided-v2/run-01` `task_31` **task_resumed**: Resuming task_31 at attempt 2 from 135be4c2
+- `guided-v2/run-01` `task_31` **limits_changed**: Limits changed on resume for task_31: {'max_task_tokens': {'old': 16000000, 'new': 32000000}}
+- `guided-v2/run-01` `task_31` **task_resumed**: Resuming task_31 at attempt 3 from 135be4c2
+- `guided-v2/run-01` `task_31` **limits_changed**: Limits changed on resume for task_31: {'max_task_tokens': {'old': 32000000, 'new': 48000000}, 'step_cap': {'old': 150, 'new': 250}}
