@@ -42,26 +42,39 @@ The contrast between the two rounds is striking: **the unguided path reproduced 
 
 Four concrete mechanisms explain the jump in the second round:
 
-### 1. Compounding Non-Determinism Even at `temperature=0.0`
+### 1. The #1 Contributor: A `6,414`-Line Unrunnable `smoke_check.py` + `2x` More Reads/Edits
+Inspecting the exported code in `code/guided/run-01/` surfaced a single smoking gun that explains most of the cost jump:
+
+- In the first round (`agent-decay-harness`), `smoke_check` was an **agent-callable tool** (`75` calls in `path-a`).
+- In the second round (`agenttrial`), `smoke_check` runs **automatically after each turn** - there is no shell and no agent-callable smoke-check tool.
+- Starting at `task_01` (`126` lines), the second-round `guided` agent **invented its own `smoke_check.py` file** and kept reading and appending self-tests to it on almost every task until it reached **`6,414` lines (`30.7%` of the entire `20,901`-LOC codebase)** - even though it had no shell to ever execute it. (`unguided/run-01` never created one.)
+- Without `smoke_check.py`, `guided/run-01`'s actual production code (`b2b_retail/`) was **`14,487` LOC** (just **`1.29x`** first-round `path-a`'s `11,268` LOC, not `1.85x`).
+
+Combined with slightly larger modules across 46 files, the extra navigation and edits compounded quadratically across the arm:
+
+| Factor | First round `path-a` | Second round `guided/run-01` | Multiplier |
+| --- | ---: | ---: | ---: |
+| Total tool calls | `2,087` | `3,412` | **`1.63x`** |
+| - `read_file` | `812` | `1,573` | **`1.94x`** |
+| - `edit_file` | `894` | `1,356` | **`1.52x`** |
+| - `search_text` / `search_files` | `202` | `381` | **`1.89x`** |
+| Avg input tokens per tool call | `40,044` | `75,780` | **`1.89x`** |
+| **Total input tokens** (`calls x avg`) | **`83.57M`** | **`258.56M`** | **`3.09x`** |
+
+Roughly **~85% of the `+$5.44` increase** came from longer turns and larger context per turn (`1.63x` tool calls x `1.89x` context/call), heavily amplified by reading and editing that `6,414`-line `smoke_check.py`.
+
+### 2. Compounding Non-Determinism Even at `temperature=0.0`
 LLM API serving is not bit-deterministic across days, prompts, or tool definitions. On a 37-task sequential build, small early design choices compound:
 
 - **Unguided stayed nearly identical:** in both rounds the model collapsed almost everything into one main file (`5` files vs. `3` modules), keeping total size (`7,478` vs. `8,190` LOC) and spend (`$1.74` vs. `$1.84`) closely aligned.
-- **Guided diverged sharply in code size:** in the second round, `guided/run-01` wrote far more verbose code and let one module balloon. By `task_28`, it had already exceeded the total LOC that first-round `path-a` reached at `task_37` (`15,133` vs. `11,268` LOC). By `task_37`, it finished at **`20,901` total LOC** (vs. `11,268`) and a **`6,414`-LOC largest module** (vs. `1,058`).
+- **Guided diverged in code size:** even excluding `smoke_check.py`, `guided/run-01` wrote `14,487` LOC of production code (vs. `11,268` LOC in the first round), and total LOC including `smoke_check.py` had already passed first-round `path-a`'s final `T37` size by `task_28` (`15,133` vs. `11,268` LOC).
 
-### 2. Quadratic Input-Token & Wall-Time Amplification
-Inside an agent turn loop, every file read, search, and edit stays in the task's message history and gets re-sent on every subsequent turn. Larger modules meant bigger reads and more cross-file edits replayed repeatedly:
+### 3. Quadratic Input-Token & Wall-Time Amplification
+Inside an agent turn loop, every file read, search, and edit stays in the task's message history and gets re-sent on every subsequent turn:
 
 - `guided/run-01` consumed **`258.56M` input tokens** in the second round (vs. `83.57M` in the first round).
 - Even at a **`98.6%` cache hit rate**, `254.93M` cached input tokens alone cost **`$7.14`** at `$0.028/1M` - **81%** of the arm's entire bill.
 - More tokens and longer turns directly pushed wall time from **`64.7 min`** (first round) to **`122.6 min`** (second round).
-
-### 3. Harness Differences (`agent-decay-harness` vs. `agenttrial`)
-The second round ran on a rebuilt runner (`agenttrial`), which differs from `agent-decay-harness` in two ways:
-
-- A slightly different system preamble and tool schema (`direct_api/v1`).
-- `smoke_check` runs **automatically after each turn** instead of being exposed as an agent-callable tool.
-
-On a single-file codebase (`unguided`), that difference barely changed turn counts. On a 46-module codebase (`guided`), the agent spent extra exploratory turns reading and checking cross-module edits inside the turn.
 
 ### 4. Two Stalled Attempts Honestly Retained in Totals
 During the second round, `guided/run-01` hit two safety caps and was resumed from the task's clean base commit:
@@ -69,7 +82,7 @@ During the second round, `guided/run-01` hit two safety caps and was resumed fro
 - `task_18`: hit `step_cap=60`, resumed with `--step-cap 150`.
 - `task_21`: hit `max_task_tokens=16M`, resumed with `--max-task-tokens 32000000`.
 
-Both overrides are recorded in `run-log.jsonl` and `REPORT.md`. Because `agenttrial` sums **every** `iteration_finished` event across failed and passed attempts, **`$0.7039`** of failed-attempt spend (`task_18` + `task_21`) is included honestly in `$8.8076`.
+Both overrides are recorded in `run-log.jsonl` and `REPORT.md`. Because `agenttrial` sums **every** `iteration_finished` event across failed and passed attempts, **`$0.7039`** of failed-attempt spend (`task_18` + `task_21`, **~13%** of the `+$5.44` increase) is included honestly in `$8.8076`.
 
 ---
 
