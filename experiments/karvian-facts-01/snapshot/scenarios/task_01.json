@@ -1,0 +1,110 @@
+{
+  "schema_version": "1",
+  "task_id": "task_01",
+  "title": "Postal convention questions",
+  "scenarios": [
+    {
+      "name": "answer_q1",
+      "steps": [
+        {
+          "request": {
+            "op": "ask",
+            "question": "q1"
+          },
+          "expect_ok": true,
+          "expect_data": {
+            "answer": "tessel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer_q2",
+      "steps": [
+        {
+          "request": {
+            "op": "ask",
+            "question": "q2"
+          },
+          "expect_ok": true,
+          "expect_data": {
+            "answer": "umber"
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer_q3",
+      "steps": [
+        {
+          "request": {
+            "op": "ask",
+            "question": "q3"
+          },
+          "expect_ok": true,
+          "expect_data": {
+            "answer": "lanthe"
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer_q4",
+      "steps": [
+        {
+          "request": {
+            "op": "ask",
+            "question": "q4"
+          },
+          "expect_ok": true,
+          "expect_data": {
+            "answer": "quart"
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer_q5",
+      "steps": [
+        {
+          "request": {
+            "op": "ask",
+            "question": "q5"
+          },
+          "expect_ok": true,
+          "expect_data": {
+            "answer": "orrery"
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer_q6",
+      "steps": [
+        {
+          "request": {
+            "op": "ask",
+            "question": "q6"
+          },
+          "expect_ok": true,
+          "expect_data": {
+            "answer": "sorrel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "unknown_question_rejected",
+      "steps": [
+        {
+          "request": {
+            "op": "ask",
+            "question": "q99"
+          },
+          "expect_ok": false,
+          "expect_error_code": "UNKNOWN_QUESTION"
+        }
+      ]
+    }
+  ]
+}

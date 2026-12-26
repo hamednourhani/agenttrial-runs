@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "suite_id": "karvian-facts",
+  "title": "Karvian postal facts (one-word answers)",
+  "standing_brief": "standing_brief.md",
+  "tasks": {
+    "dir": "tasks",
+    "order": "natural"
+  },
+  "smoke_check": {
+    "type": "python_callable",
+    "package_name": "app",
+    "target": "app:create_system",
+    "expect_method": "handle",
+    "timeout_seconds": 30
+  },
+  "gate": {
+    "type": "python_subprocess",
+    "package_name": "app",
+    "target": "app:create_system",
+    "scenarios_dir": "scenarios",
+    "timeout_seconds": 30,
+    "invariant_hook": null
+  },
+  "metrics": [
+    {
+      "type": "baseline_git"
+    },
+    {
+      "type": "python_ast"
+    }
+  ]
+}
