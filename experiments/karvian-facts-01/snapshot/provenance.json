@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "experiment_id": "karvian-facts-01",
+  "created_at": "2026-12-26T20:50:36Z",
+  "suite": {
+    "suite_id": "karvian-facts",
+    "suite_schema_version": "1",
+    "git_commit": "7bc629cbf3b78e75ba122a41aa5a74acd9b52010",
+    "git_dirty": false,
+    "sha256": "101d3056776b45b2dc3338ace7556d5fa7563f0e4dc76bca0ef913504daa087a"
+  },
+  "runner": {
+    "name": "agenttrial",
+    "version": "0.3.0",
+    "git_commit": "9af7c02bdb9af944c8c7b661ffdce312e3014866"
+  }
+}
