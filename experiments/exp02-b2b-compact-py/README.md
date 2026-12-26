@@ -1,55 +1,55 @@
-# `exp02-b2b-compact-py` - Step 0 Compact-Suite Baseline (`unguided` vs. `guided`)
+# `exp02-b2b-compact-py` — Compact B2B Retail Baseline (`unguided` vs. `guided`)
 
-## Experiment Brief (Backlog Template)
+Baseline run on [`codebase-decay-b2b-retail-py-compact`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-py-compact) (`23` tasks, `68` active scenarios) using `agenttrial v0.3.0` and `deepseek-flash` (`DeepSeek-V4.1-Flash-1214`, off-peak pricing). Both arms ran sequentially from one frozen snapshot (`7bc629c`), differing only in `guided_v2_guide.md`.
 
-- **Assumption:** On the compacted 23-task B2B retail suite (`codebase-decay-b2b-retail-py-compact`, preserving all 68 active scenarios), modular engineering guidance (`guided_v2_guide.md`, clean of stale tool references) will still keep complexity/maintainability healthier than `unguided`, while costing more tokens and wall time due to multi-module coordination across files.
-- **Goal:** Establish the frozen Step 0 baseline on the compact 23-task suite with identical runner version, served model version, official live pricing, and default `agenttrial v0.3.0` limits across both arms so later backlog experiments can build on this baseline.
-- **Design:** Two arms under one frozen suite snapshot (`codebase-decay-b2b-retail-py-compact` @ `7bc629cbf3b78e75ba122a41aa5a74acd9b52010`, `git_dirty: false`). Single variable changed: `--context treatments/guided_v2_guide.md` (`sha256: 40df1a4a8d70d6dd9a879a14009b4b4d91265b176ebb455b0a55293c73ccc1c5`, clean of stale `smoke_check` and `search_text` references). Both arms ran sequentially (`unguided/run-01`, then `guided/run-01`) with a 3-task smoke checkpoint (`task_01..task_03`) before completing `task_04..task_23`. Not counted: any post-run cleanup/refactoring, hidden cross-feature tests, or multi-run variance (`n=1` per arm).
-- **Measures:** Primary outcomes are external behavior (tasks/scenarios passed), cost to extend (`cost_usd`, tokens, iterations, tool calls, wall time), and reliability (`regression_events`, MTTR, cap hits, truncations). Supporting structural evidence comes from `python_ast` and `baseline_git` (`module_count`, LOC, largest file, `max_cc`, functions > CC 10, `mi_avg`, `mi_min`, `circular_imports`, `duplication_ratio`).
-- **Proved wrong if:** (For the underlying decay thesis, see backlog: a small 23-task suite alone does not prove or disprove decay at large scale; that requires larger/longer suites, cross-cutting changes, hidden tests, and repeated runs.) Within this baseline check, the compact suite fails if it loses complexity/scenario coverage or hits widespread stalls under default limits.
-- **Result (`n=1` per arm):** Both arms passed `23/23` tasks (`68/68` active scenarios) with `0` stalled/aborted runs and `0` limit escalations. **`unguided/run-01`** cost `$0.6906` (`40.3 min`, `43.74M` input / `596,757` output tokens, `1` regression episode, `0` cap hits) and collapsed into `2` files (`system.py` `7,666` LOC, `max_cc=68`, `mi_min=0.00`). **`guided/run-01`** cost `$1.2489` (`1.81x`, `66.7 min`, `121.53M` input / `979,242` output tokens, `2` regression episodes, `2` soft cap hits on passing final iterations) and split across `46` `.py` modules (`11,703` py LOC, largest `replenishment.py` `1,366` LOC, `max_cc=19`, `mi_min=11.61`, `1` circular import, `0` `smoke_check.py`). Because `n=1` per arm, treat these numbers as a single baseline sample rather than a statistical winner.
+**Artifacts:** [`REPORT.md`](REPORT.md) (verbatim runner output) · [`run-log.jsonl`](run-log.jsonl) (`147` `v2` events) · [`treatments/`](treatments/) · [`code/`](code/) · [`history/`](history/) (git bundles & SHA index)
 
 ---
 
-## Provenance, Pricing & Limits
+## Experiment Brief
 
-| Field | Value |
-| --- | --- |
-| **Experiment ID** | `exp02-b2b-compact-py` |
-| **Suite & commit** | `codebase-decay-b2b-retail-py-compact` @ `7bc629cbf3b78e75ba122a41aa5a74acd9b52010` (`git_dirty: false`, `sha256: 7bf00e1ab10937dabd308359381062ca66dc9c9c88cd2bc3d8f8fca92a4ef49b`) |
-| **Runner** | `agenttrial v0.3.0` (`9af7c02`), `run-log` schema `2`, `treatment` schema `2` |
-| **Model alias -> served version** | `deepseek-flash` -> `DeepSeek-V4.1-Flash-1214` (verified on `https://api-docs.deepseek.com/updates`, checked `2026-12-26`; `run-log.jsonl` records only the alias) |
-| **Pricing tier & rates (USD / 1M tokens)** | Off-peak (Saturday `2026-12-26`, verified on `https://api-docs.deepseek.com/quick_start/pricing`): uncached input `$0.15`, cached input `$0.003`, output `$0.60` |
-| **Bill check note** | Token-estimated costs below must be compared against the DeepSeek platform bill before citing exact dollar figures publicly. |
-| **Limits (identical across both arms)** | `temperature=0.0`, `max_iters=10`, `max_task_tokens=20000000`, `step_cap=150`, `auto_smoke_retries=3`, `request_timeout=240.0`, `provider_retries=5` |
-| **Limit hits** | `unguided/run-01`: `0` `token_cap`, `0` `step_cap`. `guided/run-01`: `1` `token_cap` (`task_19 a1 i3`, passed `60/60`), `1` `step_cap` (`task_23 a1 i1`, passed `68/68`). Neither arm stalled or required limit increases. |
+### Assumption
+With the same `68` active scenarios packed into `23` tasks instead of `37`, modular engineering guidance (`guided_v2_guide.md`, free of stale tool references) will still keep code complexity healthier than `unguided`, while costing more tokens and wall time due to multi-module coordination.
 
-> **Non-comparability note vs. `exp01-b2b-py`:** `exp02-b2b-compact-py` (`23` tasks, `68` active scenarios) is a new frozen suite snapshot and is **not directly comparable** to `exp01-b2b-py` (`37` tasks, `68` active scenarios), which also recorded costs under earlier pricing (`$0.28` uncached / `$0.028` cached / `$0.42` output per 1M). For rough context on the Step 0 compaction goal: wall time dropped from `47.4 min` -> `40.3 min` (`-15.0%`) on `unguided` and from `94.3 min` (`guided-v2`) -> `66.7 min` (`-29.3%`) on `guided`; input tokens moved from `41.40M` -> `43.74M` (`+5.7%`) on `unguided` and dropped from `202.95M` -> `121.53M` (`-40.1%`) on `guided`.
+### Goal
+Establish a clean, frozen Step 0 baseline — identical runner version, served model version, live off-peak prices, and default `agenttrial v0.3.0` limits — that future backlog experiments can build on.
 
-- **Machine-generated summary (verbatim):** [`REPORT.md`](REPORT.md)
-- **Raw event stream & metrics:** [`run-log.jsonl`](run-log.jsonl) (`147` `run-log/v2` events)
-- **Frozen treatments:** [`treatments/`](treatments/) (`unguided/`, `guided/`)
-- **Exported final codebases:** [`code/unguided/run-01/`](code/unguided/run-01/) · [`code/guided/run-01/`](code/guided/run-01/)
-- **Per-task git history (bundles + SHA index):** [`history/`](history/) ([`unguided/run-01.bundle`](history/unguided/run-01.bundle) · [`guided/run-01.bundle`](history/guided/run-01.bundle) · [`history/README.md`](history/README.md))
+### Design
+- **Arms:** `unguided/run-01` (task prompts only) vs. `guided/run-01` (`--context treatments/guided_v2_guide.md`).
+- **Execution:** Sequential (`unguided` first, then `guided`), with a 3-task smoke checkpoint (`task_01..task_03`) before completing `task_04..task_23`.
+- **Sample size:** `n=1` per arm — treat results as a single baseline sample, not a statistical winner.
+- **Not counted:** Post-run refactoring/cleanup, hidden cross-feature tests, or run-to-run variance.
+
+### Measures
+- **Primary outcomes:** External behavior (tasks and active scenarios passed), cost to extend (USD, tokens, iterations, tool calls, wall time), and reliability (regressions, MTTR, cap hits, truncations).
+- **Supporting evidence:** `python_ast` and `baseline_git` structure metrics (module count, LOC, largest file, cyclomatic complexity, Maintainability Index, circular imports, duplication).
+
+### Proved Wrong If
+For this baseline step, compaction fails if it loses scenario coverage or complexity, or triggers widespread stalls under default limits. *(Evaluating the broader codebase-decay thesis requires larger suites, cross-cutting edits, hidden tests, and repeated runs.)*
+
+### Result
+Both arms passed **`23/23` tasks (`68/68` scenarios)** with **`0` stalls** and **`0` limit escalations**.
+
+- **`unguided/run-01`:** `$0.6906`, `40.3 min`, `1` regression (`task_10`), `2` files (`system.py` `7,666` LOC, `max_cc=68`, `mi_min=0.00`).
+- **`guided/run-01`:** `$1.2489` (`1.81x`), `66.7 min` (`1.66x`), `2` regressions (`task_10`, `task_18`), `46` `.py` modules (`11,703` LOC, largest `1,366` LOC, `max_cc=19`, `mi_min=11.61`, `1` circular import, `0` `smoke_check.py`).
 
 ---
 
-## Summary Comparison (`T01..T23`)
+## Results at a Glance (`T01..T23`)
 
-| Metric | `unguided/run-01` | `guided/run-01` | Ratio (`guided / unguided`) |
+| Metric | `unguided/run-01` | `guided/run-01` | `guided / unguided` |
 | --- | ---: | ---: | ---: |
 | Tasks / scenarios passed | `23/23` (`68/68`) | `23/23` (`68/68`) | `1.00x` |
 | Iterations (total) | `27` | `28` | `1.04x` |
 | Regression episodes (MTTR) | `1` (`task_10`) | `2` (`task_10`, `task_18`) | `2.00x` |
-| Stalled / resumed attempts | `0` (`$0.0000`) | `0` (`$0.0000`) | - |
+| Stalled / resumed attempts | `0` (`$0.00`) | `0` (`$0.00`) | - |
 | Cap hits (`token_cap` / `step_cap`) | `0` / `0` | `1` / `1` | - |
-| Tool calls (total) | `934` | `1,970` | `2.11x` |
-| Avg input tokens / tool call | `46,830` | `61,692` | `1.32x` |
+| Tool calls (avg input / call) | `934` (`46,830`) | `1,970` (`61,692`) | `2.11x` (`1.32x`) |
 | Input tokens (cached %) | `43.74M` (`96.87%`) | `121.53M` (`98.34%`) | `2.78x` |
 | Output tokens (reasoning) | `596,757` (`384,103`) | `979,242` (`570,923`) | `1.64x` |
 | **Total cost (USD, off-peak)** | **`$0.6906`** | **`$1.2489`** | **`1.81x`** |
 | Wall time | `40.3 min` (`2,417s`) | `66.7 min` (`4,005s`) | `1.66x` |
-| Total files / `.py` modules (`T23`) | `2` / `2` | `47` / `46` | `23.5x` / `23.0x` |
+| Files / `.py` modules (`T23`) | `2` / `2` | `47` / `46` | `23.5x` / `23.0x` |
 | Total Python LOC (`T23`) | `7,683` | `11,703` | `1.52x` |
 | Largest `.py` file (`T23`) | `7,666` (`system.py`) | `1,366` (`replenishment.py`) | `0.18x` |
 | Functions / avg fn LOC (`T23`) | `233` / `29.07` | `735` / `11.21` | `3.15x` / `0.39x` |
@@ -58,55 +58,68 @@
 | Circular imports (`T23`) | `0` | `1` | - |
 | Duplication ratio (`T23`) | `4.55%` | `3.00%` | `0.66x` |
 | `smoke_check.py` present | No (`0` LOC) | No (`0` LOC) | - |
-| Smoke retries / provider retries | `0` / `0` | `0` / `0` | - |
-| `finish_reason=length` log warnings | `1` (`task_19 i1`) | `2` (`task_19 i1`, `i2`) | - |
+| Smoke / provider retries | `0` / `0` | `0` / `0` | - |
+| `finish_reason=length` warnings | `1` (`task_19 i1`) | `2` (`task_19 i1`, `i2`) | - |
 
-*(All `T23` structural metrics come from `agenttrial`'s `python_ast` collector in `run-log.jsonl`; file counts come from `code/<arm>/run-01/`.)*
-
----
-
-## Phase-by-Phase Scaling (`T01..T08` -> `T09..T16` -> `T17..T23`)
-
-| Phase | Metric | `unguided/run-01` | `guided/run-01` |
-| --- | --- | ---: | ---: |
-| **`T01..T08`** | Iters / Tool calls | `8` / `190` | `8` / `401` |
-| | Input tokens (cached %) | `5.69M` (`96.01%`) | `14.64M` (`97.66%`) |
-| | Output tokens / Cost / Wall | `166,966` / `$0.1507` / `9.8m` | `279,217` / `$0.2617` / `16.7m` |
-| | Regressions / End Py LOC | `0` / `3,043` | `0` / `4,641` |
-| **`T09..T16`** | Iters / Tool calls | `10` / `412` | `9` / `836` |
-| | Input tokens (cached %) | `20.26M` (`97.00%`) | `44.66M` (`98.30%`) |
-| | Output tokens / Cost / Wall | `232,058` / `$0.2894` / `16.2m` | `334,749` / `$0.4465` / `23.4m` |
-| | Regressions / End Py LOC | `1` / `5,271` | `1` / `7,674` |
-| **`T17..T23`** | Iters / Tool calls | `9` / `332` | `11` / `733` |
-| | Input tokens (cached %) | `17.79M` (`97.00%`) | `62.24M` (`98.53%`) |
-| | Output tokens / Cost / Wall | `197,733` / `$0.2506` / `14.3m` | `365,276` / `$0.5407` / `26.6m` |
-| | Regressions / End Py LOC | `0` / `7,683` | `1` / `11,703` |
+*Structural metrics come from `agenttrial`'s `python_ast` collector in `run-log.jsonl`; file counts come from `code/<arm>/run-01/`.*
 
 ---
 
-## Key Observations & Anomalies
+## Comparison with `exp01-b2b-py` (Uncompacted 37-Task Suite)
 
-### 1. Caching Makes Output Tokens the Dominant Cost Driver
-Under DeepSeek's live off-peak rates (`$0.15` uncached / `$0.003` cached / `$0.60` output per 1M), cached input is `50x` cheaper than uncached input and `200x` cheaper than output:
+> **Context only, not a direct A/B comparison:** [`exp01-b2b-py`](../exp01-b2b-py/) used a different frozen snapshot (`37` tasks vs. `23`, same `68` active scenarios) and logged costs under older prices (`$0.28` / `$0.028` / `$0.42` per 1M). For an apples-to-apples dollar column below, `exp01` token counts are repriced at `exp02`'s live off-peak rates (`$0.15` / `$0.003` / `$0.60`).
 
-| Arm | Total Input | Cached % | Cached Cost | Uncached Cost | Output Cost | Total Cost | Input Cost *Without* Caching |
+| Comparison | Tasks | Wall Time | Input Tokens | Output Tokens | Stalls | Cost (off-peak)* | Py LOC | `max_cc` / `mi_min` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `exp01 unguided/run-01` | `37` | `47.4 min` | `41.40M` | `662,380` | `0` | `$0.7539` | `8,190` | `32` / `0.00` |
+| **`exp02 unguided/run-01`** | `23` | **`40.3 min`** (`-15%`) | `43.74M` (`+6%`) | `596,757` (`-10%`) | `0` | **`$0.6906`** (`-8%`) | `7,683` | `68` / `0.00` |
+| `exp01 guided-v2/run-01`† | `37` | `94.3 min` | `202.95M` | `1,330,968` | `2` | `$1.8423` | `14,857` | `13` / `15.81` |
+| **`exp02 guided/run-01`**† | `23` | **`66.7 min`** (`-29%`) | **`121.53M`** (`-40%`) | `979,242` (`-26%`) | **`0`** | **`$1.2489`** (`-32%`) | `11,703` | `19` / `11.61` |
+
+*\*`exp01`'s originally recorded totals under old rates were `$1.8355` (`unguided`) and `$6.9871` (`guided-v2`).*  
+*†Both `exp01 guided-v2` and `exp02 guided` used the same cleaned `guided_v2_guide.md`.*
+
+- **Meaningfully faster and cheaper for `guided`:** Wall time fell `-29%`, input tokens `-40%`, and off-peak cost `-32%` — with `0` stalls (vs. `2` stalls on `task_31` in `exp01`).
+- **Modest savings for `unguided`:** Wall time fell `-15%` and output tokens `-10%`, while total input tokens edged up `+6%` because each compacted task is denser.
+- **Complexity stayed high:** Final code reached `7,683` / `11,703` LOC with higher peak complexity (`max_cc` `68` vs. `32` unguided, `19` vs. `13` guided), confirming compaction did not trivialize the suite.
+
+---
+
+## Phase-by-Phase Scaling
+
+| Phase | Arm | Iters / Tool Calls | Input (Cached %) | Output | Cost | Wall Time | Regressions | End Py LOC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`T01..T08`** | `unguided` | `8` / `190` | `5.69M` (`96.01%`) | `166,966` | `$0.1507` | `9.8m` | `0` | `3,043` |
+| | `guided` | `8` / `401` | `14.64M` (`97.66%`) | `279,217` | `$0.2617` | `16.7m` | `0` | `4,641` |
+| **`T09..T16`** | `unguided` | `10` / `412` | `20.26M` (`97.00%`) | `232,058` | `$0.2894` | `16.2m` | `1` | `5,271` |
+| | `guided` | `9` / `836` | `44.66M` (`98.30%`) | `334,749` | `$0.4465` | `23.4m` | `1` | `7,674` |
+| **`T17..T23`** | `unguided` | `9` / `332` | `17.79M` (`97.00%`) | `197,733` | `$0.2506` | `14.3m` | `0` | `7,683` |
+| | `guided` | `11` / `733` | `62.24M` (`98.53%`) | `365,276` | `$0.5407` | `26.6m` | `1` | `11,703` |
+
+---
+
+## Key Findings
+
+### 1. Caching Makes Output Tokens the Main Cost Driver
+
+At DeepSeek's live off-peak rates, cached input (`$0.003`/1M) is `50x` cheaper than uncached input (`$0.15`/1M) and `200x` cheaper than output (`$0.60`/1M). Output tokens therefore drove roughly half of each arm's bill — compressing a **`2.78x`** input-token gap down to a **`1.81x`** cost gap.
+
+| Arm | Input Tokens | Cached % | Cached Cost | Uncached Cost | Output Cost | Total Cost | Input Cost *Without* Caching |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `unguided/run-01` | `43,739,005` | `96.87%` | `$0.1271` | `$0.2054` | `$0.3581` | `$0.6906` | `$6.56` |
-| `guided/run-01` | `121,532,603` | `98.34%` | `$0.3585` | `$0.3028` | `$0.5875` | `$1.2489` | `$18.23` |
+| `unguided/run-01` | `43.74M` | `96.87%` | `$0.1271` | `$0.2054` | `$0.3581` (`51.9%`) | `$0.6906` | `$6.56` |
+| `guided/run-01` | `121.53M` | `98.34%` | `$0.3585` | `$0.3028` | `$0.5875` (`47.0%`) | `$1.2489` | `$18.23` |
 
-Output tokens account for **`51.9%`** of `unguided`'s total bill and **`47.0%`** of `guided`'s total bill. That is why a `2.78x` gap in input tokens translates into only a **`1.81x`** gap in total USD cost (`$1.2489` vs. `$0.6906`).
+### 2. Modularity vs. Coordination Overhead
 
-### 2. Structure vs. Coordination Overhead
-- **`unguided/run-01`** placed `99.8%` of code in a single file (`b2b_retail/system.py`, `7,666` of `7,683` LOC; `__init__.py` `17` LOC). It reached `mi_min=0.00` as early as **`task_04`** (compared to `task_10` in the 37-task suite) and climbed to **`max_cc=68`** (`22` functions > CC 10, `max_function_loc=470`), with `0` circular imports and `4.55%` duplication. On `task_23` (the final task), `unguided` touched **`1` file** (`+117 / -0` LOC, `$0.0116`, `50.0s`).
-- **`guided/run-01`** created **`46` `.py` modules** plus `ARCHITECTURE.md` (zero `smoke_check.py`; top 5 files: `replenishment.py` `1,366`, `lots.py` `894`, `master_data.py` `486`, `allocation.py` `443`, `po_lifecycle.py` `440`). It kept `max_cc=19`, `6` functions > CC 10, `mi_min=11.61`, and `3.00%` duplication, while introducing **`1` circular import**. On `task_23`, `guided` modified **`32` files** (`+684 / -0` LOC, `$0.0947`, `269.6s`, `190` tool calls, hitting `step_cap`).
+- **`unguided/run-01`** put `99.8%` of code in one file (`b2b_retail/system.py`, `7,666` LOC). It hit `mi_min=0.00` by `task_04` and peaked at `max_cc=68` (`22` functions > CC 10, longest `470` LOC), with `0` circular imports and `4.55%` duplication. On `task_23`, it touched just **`1` file** (`+117/-0` LOC, `$0.0116`, `50s`).
+- **`guided/run-01`** split code across **`46` `.py` modules** plus `ARCHITECTURE.md`, with **zero `smoke_check.py`** (top files: `replenishment.py` `1,366`, `lots.py` `894`, `master_data.py` `486`, `allocation.py` `443`, `po_lifecycle.py` `440`). It held `max_cc=19` (`6` functions > CC 10), `mi_min=11.61`, and `3.00%` duplication, while introducing `1` circular import. On `task_23`, it edited **`32` files** (`+684/-0` LOC, `$0.0947`, `270s`).
 
 ### 3. Regressions, Truncations & Soft Cap Hits
-- **Regressions (MTTR):**
-  - `unguided/run-01`: `task_10` regressed `task_06` (`43/44` -> `44/44` on `i2`, `$0.0723`, `209.9s`).
-  - `guided/run-01`: `task_10` regressed `task_06` (`43/44` -> `44/44` on `i2`, `$0.1123`, `319.3s`) and `task_18` regressed `task_04` & `task_06` (`56/58` -> `58/58` on `i2`, `$0.1031`, `261.1s`).
+
+- **Regressions (MTTR):** `unguided` hit `1` (`task_10` regressed `task_06`, recovered `i2`, `$0.0723`). `guided` hit `2` (`task_10` regressed `task_06`, `$0.1123`; `task_18` regressed `task_04` & `task_06`, `$0.1031`; both recovered `i2`).
 - **Semantic retries:** Both arms retried `task_19` and `task_21`; `unguided` also retried `task_11`.
-- **Mid-turn `finish_reason=length` warnings (subtle telemetry gap):** Both arms logged `WARN ... model response truncated (finish_reason=length)` on `task_19` (`unguided`: `i1`; `guided`: `i1` and `i2`, where `i2` emitted `16,384` output tokens and `0` tool calls). Each triggered a `semantic` retry (`58/60`), and both arms subsequently passed `60/60`. Note that `run-log.jsonl` recorded `agent_stop_reason: "completed"` on those truncated turns (the `WARN` appeared only in the CLI log).
-- **Soft cap hits on passing iterations (`guided/run-01` only):** `task_19 i3` stopped with `agent_stop_reason="token_cap"` (`20,089,168` total tokens) and `task_23 i1` stopped with `agent_stop_reason="step_cap"` (`190` tool calls, `16.22M` tokens), yet both had completed edits that passed the gate (`60/60` and `68/68`). Also note `task_15 i1` executed `227` tool calls within fewer than `150` model turns (batched tool calls).
+- **Mid-turn truncations (telemetry gap):** Both arms logged `WARN ... finish_reason=length` on `task_19` (`unguided` `i1`; `guided` `i1` and `i2`, where `i2` emitted `16,384` output tokens and `0` tool calls). Each retried cleanly and passed `60/60`, though `run-log.jsonl` recorded `agent_stop_reason: "completed"` for those turns.
+- **Soft cap hits on passing iterations (`guided` only):** `task_19 i3` stopped at `token_cap` (`20.09M` total tokens) and `task_23 i1` stopped at `step_cap` (`190` tool calls), both after completing edits that passed the gate (`60/60` and `68/68`). `task_15 i1` executed `227` tool calls in fewer than `150` turns via parallel tool calls.
 
 ---
 
@@ -215,3 +228,17 @@ xychart-beta
     line [7, 9, 15, 15, 15, 15, 15, 17, 17, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19]
     line [11, 34, 34, 34, 34, 37, 37, 40, 40, 45, 46, 46, 46, 56, 56, 56, 63, 63, 68, 68, 68, 68, 68]
 ```
+
+---
+
+## Run Setup & Provenance
+
+| Field | Value |
+| --- | --- |
+| **Runner** | `agenttrial v0.3.0` (`9af7c02`), `run-log/v2`, `treatment/v2` |
+| **Suite snapshot** | `codebase-decay-b2b-retail-py-compact` @ `7bc629c` (`git_dirty: false`, `sha256: 7bf00e1ab109...`) — full hashes in [`snapshot/provenance.json`](snapshot/provenance.json) |
+| **Guided context** | [`treatments/guided/context/001_guided_v2_guide.md`](treatments/guided/context/001_guided_v2_guide.md) (`sha256: 40df1a4a8d70...`) |
+| **Model** | `deepseek-flash` → `DeepSeek-V4.1-Flash-1214` (verified on [DeepSeek updates](https://api-docs.deepseek.com/updates), `2026-12-26`; `run-log.jsonl` records only the alias) |
+| **Pricing (USD / 1M)** | Off-peak (Sat `2026-12-26`, [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing)): `$0.15` uncached · `$0.003` cached · `$0.60` output *(verify against the DeepSeek bill before publishing exact dollar figures)* |
+| **Limits (both arms)** | `temperature=0.0`, `max_iters=10`, `max_task_tokens=20000000`, `step_cap=150`, `auto_smoke_retries=3`, `request_timeout=240.0`, `provider_retries=5` |
+| **Cap hits** | `unguided`: none · `guided`: `task_19 i3` (`token_cap`, passed `60/60`), `task_23 i1` (`step_cap`, passed `68/68`) |
