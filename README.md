@@ -23,9 +23,23 @@ experiments/<experiment_id>/
     provenance.json         # Snapshot hash and experiment metadata
   treatments/<arm>/         # Frozen per-arm treatment config and context
   code/<arm>/<run_id>/      # Clean final generated code (no .git/ or bytecode)
+  history/                  # Portable git bundles + per-task commit SHA index
+    README.md               # Restore/fork instructions and task -> SHA table
+    <arm>/<run_id>.bundle   # Full workspace git history (git bundle --all)
 ```
 
 Local runtime state (`.workspaces/`, `.logs/`, `.locks/`, `.state.json`) is gitignored.
+
+## Restoring Per-Task History & Forking
+
+To inspect intermediate task commits or use `agenttrial run --fork-from <arm>:<run_id>@<task_id>` on a fresh machine, restore the arm's git bundle into the gitignored `.workspaces/` directory:
+
+```bash
+git clone experiments/<experiment_id>/history/<arm>/<run_id>.bundle \
+  experiments/<experiment_id>/.workspaces/<arm>/<run_id>
+```
+
+Each bundle preserves exact commit SHAs matching `task_started.base_commit` in `run-log.jsonl`, with one commit per task (`initial`, `task_01`, ...). See each experiment's `history/README.md` for the full `task_id -> commit SHA` table.
 
 ## Related Repositories
 

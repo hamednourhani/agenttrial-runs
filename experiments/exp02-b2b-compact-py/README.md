@@ -30,6 +30,7 @@
 - **Raw event stream & metrics:** [`run-log.jsonl`](run-log.jsonl) (`147` `run-log/v2` events)
 - **Frozen treatments:** [`treatments/`](treatments/) (`unguided/`, `guided/`)
 - **Exported final codebases:** [`code/unguided/run-01/`](code/unguided/run-01/) · [`code/guided/run-01/`](code/guided/run-01/)
+- **Per-task git history (bundles + SHA index):** [`history/`](history/) ([`unguided/run-01.bundle`](history/unguided/run-01.bundle) · [`guided/run-01.bundle`](history/guided/run-01.bundle) · [`history/README.md`](history/README.md))
 
 ---
 
