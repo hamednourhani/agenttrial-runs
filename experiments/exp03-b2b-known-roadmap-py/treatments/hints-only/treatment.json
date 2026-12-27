@@ -1,0 +1,45 @@
+{
+  "schema_version": "2",
+  "experiment_id": "exp03-b2b-known-roadmap-py",
+  "arm": "hints-only",
+  "description": "Blind 4 lightweight structure hints only, no roadmap (deepseek-flash -> DeepSeek-V4.1-Flash-1214, checked 2026-12-26 23:54 UTC, Sunday off-peak)",
+  "agent": "direct_api",
+  "provider": "openai-compatible",
+  "base_url": "https://api.deepseek.com/v1",
+  "base_url_label": "api.deepseek.com",
+  "base_url_sha256": "12b8deaccc34b32757dbb1497e029da0c2e7b26ffa86b9c926c08cb4692f4508",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "model": "deepseek-flash",
+  "temperature": 0.0,
+  "max_response_tokens": 16384,
+  "session_mode": "cold_per_task",
+  "prompt_template_version": "direct_api/v1",
+  "prompt_sha256": "a95c3eb2016c0791da8be75dd4fdf1d67be2d307f7cd41571ece57a22e84b723",
+  "tool_set_version": "direct_api_tools/v1",
+  "tool_schema_sha256": "8e8a1d9fa331cf3dc6b4a3611072a0888cd769c7151086a55f44fb204266e31a",
+  "stub_script_sha256": null,
+  "feedback_formatter_version": "core_feedback/v1",
+  "context": [
+    {
+      "order": 1,
+      "label": "lightweight_hints_only.md",
+      "snapshot_path": "treatments/hints-only/context/001_lightweight_hints_only.md",
+      "sha256": "e2a9d657384234f99d227cccb71dcebb3119fc22ba0b286ef5b8397339583ec5",
+      "bytes": 582
+    }
+  ],
+  "context_skipped": [],
+  "pricing": {
+    "version": "override",
+    "host": "api.deepseek.com",
+    "model": "deepseek-flash",
+    "input_uncached_per_1m": 0.15,
+    "input_cached_per_1m": 0.003,
+    "output_per_1m": 0.6
+  },
+  "metrics_collectors": [
+    "baseline_git",
+    "python_ast"
+  ],
+  "forked_from": null
+}

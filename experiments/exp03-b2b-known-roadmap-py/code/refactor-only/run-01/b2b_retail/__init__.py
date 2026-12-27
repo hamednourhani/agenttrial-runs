@@ -1,0 +1,16 @@
+"""In-memory B2B retail system library.
+
+Usage::
+
+    system = b2b_retail.create_system()
+    response = system.handle({"op": "register_supplier", ...})
+"""
+
+from .system import RetailSystem
+
+__all__ = ["create_system", "RetailSystem"]
+
+
+def create_system():
+    """Return a fresh, isolated system instance."""
+    return RetailSystem()
