@@ -193,7 +193,7 @@ config:
     xyChart:
       plotColorPalette: "#2563eb"
 ---
-xychart-beta
+xychart-beta horizontal
     title "Total Cost T01-T11 (USD, Off-Peak) - exp03 vs. exp02 Baselines"
     x-axis ["roadmap-v3", "roadmap-v4", "exp02 unguided", "hints+map", "hints-only", "guided-no-ref", "refactor-only", "exp02 guided", "bloated"]
     y-axis "Cost (USD)" 0 --> 0.9
@@ -211,7 +211,7 @@ config:
     xyChart:
       plotColorPalette: "#9333ea"
 ---
-xychart-beta
+xychart-beta horizontal
     title "Total Input Tokens T01-T11 (Millions) - exp03 vs. exp02 Baselines"
     x-axis ["roadmap-v3", "roadmap-v4", "exp02 unguided", "hints+map", "hints-only", "refactor-only", "guided-no-ref", "exp02 guided", "bloated"]
     y-axis "Input Tokens (M)" 0 --> 85
@@ -277,7 +277,7 @@ config:
     xyChart:
       plotColorPalette: "#ea580c"
 ---
-xychart-beta
+xychart-beta horizontal
     title "Largest Python File LOC at T11"
     x-axis ["guided-no-ref", "hints+map", "roadmap-v4", "bloated", "hints-only", "refactor-only", "exp02 guided", "roadmap-v3", "exp02 unguided"]
     y-axis "LOC" 0 --> 4400
@@ -295,7 +295,7 @@ config:
     xyChart:
       plotColorPalette: "#16a34a"
 ---
-xychart-beta
+xychart-beta horizontal
     title "Total Tool Calls T01-T11"
     x-axis ["roadmap-v3", "exp02 unguided", "roadmap-v4", "hints-only", "hints+map", "refactor-only", "guided-no-ref", "exp02 guided", "bloated"]
     y-axis "Tool Calls" 0 --> 1150
