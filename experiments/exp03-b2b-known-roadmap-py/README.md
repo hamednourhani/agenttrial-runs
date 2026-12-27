@@ -4,7 +4,7 @@ Controlled **follow-up** to [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/REA
 
 In [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/README.md), blind `unguided` built a single-file monolith (`7,666` LOC `system.py` at `T23`, `$0.6906`, `40.3 min`), while `guided` (83-line `guided_v2_guide.md`) maintained `46` `.py` modules at **`1.81x` cost** (`$1.2489`, `66.7 min`, `2.78x` input tokens). This experiment asks a sharper follow-up question: **which exact pieces of context drive modularity, cost, and reliability — and can we get `guided`'s structure at `unguided`'s price?**
 
-To screen efficiently before committing to another full `T01..T23` run, all **7 distinct `exp03` context arms** ran sequentially through **`task_11`** (`45/45` active scenarios), crossing three major architectural stress tests: **actor permissions (`task_09`)**, **per-supplier credit policy reversal (`task_10`)**, and **gap-free event outbox (`task_11`)**.
+To keep costs and run time reasonable, **we intentionally stopped `exp03` after `task_11`** (`45/45` active scenarios) and compare both `exp02` and `exp03` strictly over `task_01..task_11`. Running 7 new arms through all 23 tasks would be expensive in both time and API budget, and by `task_11` every arm has already crossed the first major wave of cross-cutting architectural changes — **actor permissions (`task_09`)**, **per-supplier credit policy reversal (`task_10`)**, and **gap-free event outbox (`task_11`)** — giving clear, sharply separated signals without paying to run all 7 setups to `task_23`.
 
 **Artifacts:** [`REPORT.md`](REPORT.md) (verbatim runner output) · [`run-log.jsonl`](run-log.jsonl) (`259` `v2` events) · [`treatments/`](treatments/) · [`code/`](code/) · [`history/`](history/) (git bundles & SHA index) · Baseline: [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/README.md)
 
@@ -16,13 +16,14 @@ To screen efficiently before committing to another full `T01..T23` run, all **7 
 A large part of `exp02 guided`'s overhead (`$0.4690` vs. `unguided`'s `$0.2980` at `T11`) comes from heavyweight guide rules and continuous-refactoring churn — while blind `unguided`'s monolith may stem from not knowing where the product is heading. Dissecting **roadmap**, **lightweight structure hints**, **`ARCHITECTURE.md`**, **continuous refactoring**, and **context bloat** one variable at a time should reveal a much leaner sweet spot.
 
 ### Goal
-Screen 7 distinct `--context` treatments against the two frozen `exp02` baselines through `task_11` to separate what actually improves modularity, what actually lowers cost/regressions, and what creates pure waste — identifying the best candidates for a full confirmatory `T01..T23` experiment.
+Compare 7 distinct `--context` treatments against the two frozen `exp02` baselines strictly over `task_01..task_11` to separate what actually improves modularity, what actually lowers cost/regressions, and what creates pure waste — without spending full 23-task budget on every variant.
 
 ### Design
 - **Frozen snapshot:** Exact same `suite_sha256` (`7bf00e1ab109...`) as [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/README.md), using identical model, pricing, and limits.
 - **Arms:** **7 published `exp03` arms** compared directly against **`exp02 unguided`** and **`exp02 guided`** over the exact same `task_01..task_11` window (`9` factors total).
+- **Why stopped at `task_11`:** Running all 7 new arms through `task_23` would multiply both runtime and API cost unnecessarily. The first 11 tasks already include the initial build, several inventory/order extensions, and three heavy cross-cutting tasks (`task_09`, `task_10`, `task_11`), which produced strong cost, structure, and reliability signals across all 9 arms. Full `T01..T23` runs are deferred as optional future work.
 - **Wire-level proof:** All `7` published arms ran on `agenttrial v0.3.1` with `--log-http`, confirming **`3,149/3,149` (`100%`)** HTTP requests carried their exact `--context` block on the wire (`0` leaked API keys, `Bearer` tokens, `Authorization` headers, or local paths).
-- **Sample size & window:** `n=1` per arm, **`T01..T11` screening** (`45/45` active scenarios). Treat these as high-signal directional evidence for selecting Stage B (`T01..T23`) candidates, not final statistical winners.
+- **Sample size & window:** `n=1` per arm, **`T01..T11` comparison only** (`45/45` active scenarios). Treat these as directional evidence, not final statistical winners.
 - **Not counted:** Tasks `task_12..task_23` (canonical error codes, lot recalls, FX, bins, checkpoints), hidden cross-feature tests, or run-to-run variance.
 - **Discarded calibration drafts (transparency note):** Two earlier `T01..T05` roadmap wording drafts (`unguided-roadmap` prose: `3.0 KB`, `$0.0659`, `4` files, `mi_min=0.0`; `unguided-roadmap-v2` domain tables: `5.5 KB`, `$0.0644`, `3` files, `mi_min=0.0`) behaved identically to `unguided-roadmap-v3` (monoliths, zero new modules after `task_01`) and were dropped before `T06..T11` (`$0.1303` excluded from this published folder; raw numbers kept in our journal).
 
@@ -47,19 +48,28 @@ All **7 `exp03` arms passed `11/11` tasks (`45/45` scenarios)** with **`0` stall
 
 ---
 
-## The 9 Factors Tested
+## What Each Arm Is & How It Differs from `exp02`
 
-| Factor / Arm | Source | Context Size | Single-Variable Hypothesis |
-| --- | --- | ---: | --- |
-| **`exp02:unguided`** | [`exp02`](../exp02-b2b-compact-py/README.md) | `0 B` | Blind baseline (task prompts only). |
-| **`exp02:guided`** | [`exp02`](../exp02-b2b-compact-py/README.md) | `5.8 KB` | Full 83-line engineering guide (`guided_v2_guide.md`: rules + facade + §4 refactoring + `ARCHITECTURE.md`). |
-| **`unguided-roadmap-v3`** | `exp03` | `2.3 KB` | Ordered 23-release product roadmap only — zero coding/structure rules, zero op names. |
-| **`unguided-roadmap-v4`** | `exp03` | `3.0 KB` | Exact `v3` roadmap + **4 short structure bullets** (~70 words, no map, no refactoring mandate). |
-| **`hints-only`** | `exp03` | `0.5 KB` | Same 4 structure bullets **strictly blind** (zero roadmap, zero future domain names). |
-| **`hints-only-with-map`** | `exp03` | `1.2 KB` | Exact `hints-only` + **Living `ARCHITECTURE.md`** only (read first + update on change). |
-| **`guided-no-refactor`** | `exp03` | `4.9 KB` | `guided_v2_guide.md` **minus §4 Continuous Refactoring** + softened Rule-of-Three DRY (Option B). |
-| **`refactor-only`** | `exp03` | `1.0 KB` | **Only §4 Continuous Refactoring + eager DRY** — no module-splitting rules, no facade, no map. |
-| **`bloated-context`** | `exp03` | `13.8 KB` | Factor 18 stress test: `guided_v2_guide.md` + strict enterprise DDD caps + irrelevant org handbook skills. |
+Every arm below ran on the **exact same frozen suite, model, pricing, and limits**. Only the `--context` text passed into the system prompt changed.
+
+### Baselines from [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/README.md) (sliced at `T01..T11`)
+
+- **`exp02:unguided`** (`0 B`, no context file)
+  Task prompts only — zero engineering guide, zero product roadmap. This is our pure baseline showing what the model does left completely alone.
+- **`exp02:guided`** (`5.8 KB`, `guided_v2_guide.md`)
+  Task prompts plus our full 83-line engineering guide: coding guardrails, encapsulation and eager DRY rules, a facade routing code template, **§4 Continuous Refactoring Discipline** (refactor on every iteration), code smells to avoid, and a living `ARCHITECTURE.md` navigation map.
+
+### New `exp03` Arms (what changed on top of `exp02` and what we tested)
+
+| Arm | Built on top of | What changed (plain English) | Question being tested |
+| --- | --- | --- | --- |
+| **`unguided-roadmap-v3`**<br>[`context`](treatments/unguided-roadmap-v3/context/001_known_roadmap_v3.md) (`2.3 KB`) | `exp02:unguided` | Added an ordered **23-release product roadmap** describing future features and policy reversals (no coding rules, no architecture advice, no operation names). | *If an unguided agent knows where the product is heading, does it organize code better or avoid rework on its own?* |
+| **`unguided-roadmap-v4`**<br>[`context`](treatments/unguided-roadmap-v4/context/001_known_roadmap_v4.md) (`3.0 KB`) | `unguided-roadmap-v3` | Added just **4 short structure hints** (~70 words: cohesive domain modules, thin routing layer, isolate cross-cutting concerns, split naturally without boilerplate/rewriting). No `ARCHITECTURE.md`, no refactoring demand. | *Can product foresight plus minimal structural nudges replace a heavy 83-line rulebook?* |
+| **`hints-only`**<br>[`context`](treatments/hints-only/context/001_lightweight_hints_only.md) (`0.5 KB`) | `exp02:unguided` | Added only those **same 4 short structure hints**, scrubbed of any future B2B domain names so the run stays strictly blind. | *How much of `v4`'s gain came from the 4 hints alone vs. knowing the roadmap — and do 4 bullets match `exp02:guided`'s modularity?* |
+| **`hints-only-with-map`**<br>[`context`](treatments/hints-only-with-map/context/001_hints_only_with_map.md) (`1.2 KB`) | `hints-only` | Added one extra rule: **read and maintain a concise `ARCHITECTURE.md`** (module map, operation index, core invariants). Still zero roadmap, zero refactoring demand. | *Once a modular repo grows, does maintaining a navigation map save more search/read cost than it takes to keep updated?* |
+| **`guided-no-refactor`**<br>[`context`](treatments/guided-no-refactor/context/001_guided_no_refactor.md) (`4.9 KB`) | `exp02:guided` | Removed **§4 Continuous Refactoring Discipline** from `guided_v2_guide.md` and softened eager DRY to Rule of Three (wait until 3+ repetitions). Kept everything else verbatim. | *Was the continuous refactoring rule the main reason `exp02:guided` cost so much, or is it the rest of the heavy guide?* |
+| **`refactor-only`**<br>[`context`](treatments/refactor-only/context/001_refactor_only.md) (`1.0 KB`) | `exp02:unguided` | Added **only the continuous refactoring and eager DRY rules** — no module-splitting guidance, no facade template, no `ARCHITECTURE.md`. | *Does telling an agent to refactor continuously without structure advice create clean modules or just burn tokens rewriting code?* |
+| **`bloated-context`**<br>[`context`](treatments/bloated-context/context/001_bloated_context.md) (`13.8 KB`) | `exp02:guided` | Added rigid **enterprise DDD rules** (hard 120-line/file, 20-line/function, 3-parameter caps; Google docstrings everywhere; 3 living docs updated every task) plus **~7 KB of irrelevant company handbook skills** (REST, SQL, Kubernetes, WCAG, OTel, CI). | *What breaks when teams dump heavy numeric rules and unrelated handbook skills into every agent session?* |
 
 ---
 
@@ -172,9 +182,9 @@ Adding strict enterprise DDD rules (`120`-line/file cap, `20`-line/function cap,
 
 ## Charts (`T01..T11`)
 
-### 1. Cumulative Cost (`T01..T11`, USD Off-Peak) — All 9 Factors
+### 1. Cumulative Cost (`T01..T11`, USD Off-Peak) — All 9 Arms
 
-> **X-axis:** `v3` = `unguided-roadmap-v3` · `v4` = `unguided-roadmap-v4` · `e02:u` = `exp02:unguided` · `h+map` = `hints-only-with-map` · `hints` = `hints-only` · `g-ref` = `guided-no-refactor` · `ref` = `refactor-only` · `e02:g` = `exp02:guided` · `bloat` = `bloated-context`
+> **Color legend:** 🔵 **Blue (`#2563eb`)** = Total Cost (USD, off-peak) across `task_01..task_11` (lower is cheaper)
 
 ```mermaid
 ---
@@ -185,37 +195,40 @@ config:
 ---
 xychart-beta
     title "Total Cost T01-T11 (USD, Off-Peak) - exp03 vs. exp02 Baselines"
-    x-axis ["v3", "v4", "e02:u", "h+map", "hints", "g-ref", "ref", "e02:g", "bloat"]
+    x-axis ["roadmap-v3", "roadmap-v4", "exp02 unguided", "hints+map", "hints-only", "guided-no-ref", "refactor-only", "exp02 guided", "bloated"]
     y-axis "Cost (USD)" 0 --> 0.9
     bar [0.261, 0.283, 0.298, 0.320, 0.370, 0.436, 0.436, 0.469, 0.814]
 ```
 
-### 2. Total Input Tokens (`T01..T11`, Millions) — All 9 Factors
+### 2. Total Input Tokens (`T01..T11`, Millions) — All 9 Arms
+
+> **Color legend:** 🟣 **Purple (`#9333ea`)** = Total Input Tokens (Millions, cached + uncached) across `task_01..task_11` (lower is leaner)
 
 ```mermaid
 ---
 config:
   themeVariables:
     xyChart:
-      plotColorPalette: "#7c3aed"
+      plotColorPalette: "#9333ea"
 ---
 xychart-beta
     title "Total Input Tokens T01-T11 (Millions) - exp03 vs. exp02 Baselines"
-    x-axis ["v3", "v4", "e02:u", "h+map", "hints", "ref", "g-ref", "e02:g", "bloat"]
+    x-axis ["roadmap-v3", "roadmap-v4", "exp02 unguided", "hints+map", "hints-only", "refactor-only", "guided-no-ref", "exp02 guided", "bloated"]
     y-axis "Input Tokens (M)" 0 --> 85
     bar [11.09, 12.83, 16.56, 17.85, 20.44, 23.96, 32.67, 37.62, 78.58]
 ```
 
 ### 3. Cumulative Cost Trajectory (`T01..T11`) — Key Arms vs. `exp02` Baselines
 
-> **Legend:** 🔴 Red = `bloated-context` · 🔵 Blue = `exp02:guided` · 🟠 Orange = `hints-only-with-map` · 🟢 Green = `exp02:unguided` · 🟣 Purple = `unguided-roadmap-v4` · 🟦 Teal = `unguided-roadmap-v3`
+> **Color legend (same order & colors as Chart 4):**  
+> 🔴 **Red (`#dc2626`)** = `bloated-context` · 🔵 **Blue (`#2563eb`)** = `exp02:guided` *(baseline)* · 🟠 **Orange (`#ea580c`)** = `hints-only-with-map` · 🟢 **Green (`#16a34a`)** = `exp02:unguided` *(baseline)* · 🟣 **Purple (`#9333ea`)** = `unguided-roadmap-v4` · ⚫ **Dark Gray (`#334155`)** = `unguided-roadmap-v3`
 
 ```mermaid
 ---
 config:
   themeVariables:
     xyChart:
-      plotColorPalette: "#dc2626, #2563eb, #d97706, #16a34a, #7c3aed, #0891b2"
+      plotColorPalette: "#dc2626, #2563eb, #ea580c, #16a34a, #9333ea, #334155"
 ---
 xychart-beta
     title "Cumulative Cost Trajectory (USD) T01-T11"
@@ -231,44 +244,49 @@ xychart-beta
 
 ### 4. Minimum Maintainability Index (`mi_min`, `T01..T11`) — Key Arms vs. `exp02`
 
-> **Legend:** 🟠 Orange = `hints-only-with-map` · 🔴 Red = `bloated-context` · 🟣 Purple = `unguided-roadmap-v4` · 🔵 Blue = `exp02:guided` · 🟢 Green = `exp02:unguided` · 🟦 Teal = `unguided-roadmap-v3`
+> **Color legend (exact same order & colors as Chart 3; higher is healthier):**  
+> 🔴 **Red (`#dc2626`)** = `bloated-context` · 🔵 **Blue (`#2563eb`)** = `exp02:guided` *(baseline)* · 🟠 **Orange (`#ea580c`)** = `hints-only-with-map` · 🟢 **Green (`#16a34a`)** = `exp02:unguided` *(baseline)* · 🟣 **Purple (`#9333ea`)** = `unguided-roadmap-v4` · ⚫ **Dark Gray (`#334155`)** = `unguided-roadmap-v3`
 
 ```mermaid
 ---
 config:
   themeVariables:
     xyChart:
-      plotColorPalette: "#d97706, #dc2626, #7c3aed, #2563eb, #16a34a, #0891b2"
+      plotColorPalette: "#dc2626, #2563eb, #ea580c, #16a34a, #9333ea, #334155"
 ---
 xychart-beta
     title "Minimum Maintainability Index (mi_min) T01-T11"
     x-axis ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11"]
     y-axis "MI" 0 --> 50
-    line [46.9, 39.2, 39.2, 39.2, 39.2, 39.3, 38.8, 37.7, 37.7, 39.6, 38.8]
     line [45.2, 38.0, 38.3, 36.8, 36.8, 34.1, 32.3, 32.9, 33.5, 37.1, 37.3]
-    line [46.9, 42.6, 42.6, 41.3, 41.3, 37.6, 37.6, 35.2, 35.2, 32.8, 31.1]
     line [42.1, 34.4, 34.8, 31.9, 28.1, 28.8, 25.2, 22.5, 22.5, 24.8, 24.0]
+    line [46.9, 39.2, 39.2, 39.2, 39.2, 39.3, 38.8, 37.7, 37.7, 39.6, 38.8]
     line [26.4, 11.9, 2.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    line [46.9, 42.6, 42.6, 41.3, 41.3, 37.6, 37.6, 35.2, 35.2, 32.8, 31.1]
     line [24.1, 9.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 ```
 
-### 5. Largest `.py` File LOC at `T11` — All 9 Factors
+### 5. Largest `.py` File LOC at `T11` — All 9 Arms
+
+> **Color legend:** 🟠 **Orange (`#ea580c`)** = Largest single `.py` file line count at `task_11` (lower means less monolith concentration)
 
 ```mermaid
 ---
 config:
   themeVariables:
     xyChart:
-      plotColorPalette: "#0891b2"
+      plotColorPalette: "#ea580c"
 ---
 xychart-beta
     title "Largest Python File LOC at T11"
-    x-axis ["g-ref", "h+map", "v4", "bloat", "hints", "ref", "e02:g", "v3", "e02:u"]
+    x-axis ["guided-no-ref", "hints+map", "roadmap-v4", "bloated", "hints-only", "refactor-only", "exp02 guided", "roadmap-v3", "exp02 unguided"]
     y-axis "LOC" 0 --> 4400
     bar [381, 419, 467, 516, 600, 619, 775, 3652, 4089]
 ```
 
-### 6. Tool Calls (`T01..T11`) — Coordination Cost Across All 9 Factors
+### 6. Tool Calls (`T01..T11`) — Coordination Cost Across All 9 Arms
+
+> **Color legend:** 🟢 **Green (`#16a34a`)** = Total tool calls (`read_file`, `edit_file`, `write_file`, `search_files`, `list_files`, `delete_file`) across `task_01..task_11` (lower means less file churn)
 
 ```mermaid
 ---
@@ -279,19 +297,23 @@ config:
 ---
 xychart-beta
     title "Total Tool Calls T01-T11"
-    x-axis ["v3", "e02:u", "v4", "hints", "h+map", "ref", "g-ref", "e02:g", "bloat"]
+    x-axis ["roadmap-v3", "exp02 unguided", "roadmap-v4", "hints-only", "hints+map", "refactor-only", "guided-no-ref", "exp02 guided", "bloated"]
     y-axis "Tool Calls" 0 --> 1150
     bar [311, 369, 447, 547, 548, 593, 678, 725, 1064]
 ```
 
 ---
 
-## Stage B Recommendations & Caveats
+## Why We Stopped at `T11`, Possible Future Runs & Caveats
 
-### Candidates to Promote to a Full Confirmatory `T01..T23` Experiment (with Repeats)
-1. **`unguided-roadmap-v4` + `ARCHITECTURE.md` (new combined arm):** We have not yet tested the combination of the two biggest winners (`v4`: `-40%` vs. `exp02:guided`, `0` regressions on `task_10`; `ARCHITECTURE.md`: `-42%` `search_files` and `-13.5%` cost vs. `hints-only`).
-2. **`hints-only-with-map` (blind lean winner):** Tests whether 4 bullets + `ARCHITECTURE.md` (zero roadmap) beats `exp02:guided` all the way through `task_23` (especially `task_15` canonical errors, `task_18` recall, `task_19` FX, `task_23` checkpoints).
-3. **`unguided-roadmap-v3` (roadmap-only control):** Tests whether the `-12.6%` advantage over blind `exp02:unguided` holds through `T23` or erodes as `system.py` passes `6,000`+ LOC.
+### Why This Experiment Ends at `task_11`
+Running all 7 new arms through all 23 tasks would be expensive in both wall time and API spend. Because the first 11 tasks already include the full initial foundation, multiple feature extensions, and three heavy cross-cutting changes (`task_09` actor permissions, `task_10` credit policy reversal, and `task_11` gap-free event outbox), the cost, structural, and reliability signals across all 9 setups are already clear. We therefore report strictly on **`task_01..task_11`** for both `exp02` and `exp03` and close this experiment here.
+
+### Optional Future Full-Suite (`T01..T23`) Candidates *(Not Run Now)*
+If we decide later to confirm these findings across the full 23-task suite with repeats (`n=2–3`), the three most promising setups from this `T01..T11` comparison are:
+1. **`unguided-roadmap-v4` + `ARCHITECTURE.md`:** A new combined treatment pairing our two strongest findings (`v4`'s `-39.6%` vs. `exp02:guided` and `task_10` stability + `ARCHITECTURE.md`'s `-42.4%` `search_files` and `-13.5%` cost vs. `hints-only`).
+2. **`hints-only-with-map`:** The strongest blind lean modular setup (zero roadmap), testing whether it stays ahead of `exp02:guided` through `task_23`.
+3. **`unguided-roadmap-v3`:** Pure roadmap control, testing whether its `-12.6%` cost edge over blind `exp02:unguided` holds as `system.py` grows past `6,000`+ LOC.
 
 ### Important Caveats
 - **`n=1` per arm, `T01..T11` only:** Treat single-task differences (like `$0.02`–`$0.04` swings from one `finish_reason=length` truncation) cautiously until repeated across `n=2–3` full `T01..T23` runs.
