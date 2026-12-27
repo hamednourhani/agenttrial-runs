@@ -1,0 +1,234 @@
+# `exp04-b2b-pro-fork-py` — Late-Decay Model Scaling (`deepseek-flash` vs. `deepseek-v4-pro`, `@task_17` Fork)
+
+Standalone follow-up to [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/) (**Backlog #6**) testing whether a larger reasoning model flips the monolith vs. modular cost/reliability trade-off once the codebase is already large and cross-cutting. All 4 arms were **forked from `exp02-b2b-compact-py` at `task_17`** and executed **only `task_18..task_19`** (`60/60` cumulative active scenarios) using identical `agenttrial v0.4.0` settings (`reasoning_effort=low`, `32k` response cap, `40M` task token cap).
+
+**Artifacts:** [`REPORT.md`](REPORT.md) (verbatim `agenttrial v0.5.0` output) · [`run-log.jsonl`](run-log.jsonl) (`29` `v2` events) · [`treatments/`](treatments/) (`treatment/v4` with `forked_from.experiment_id: "exp02-b2b-compact-py"`) · [`code/`](code/) (code at `task_19`) · [`history/`](history/) (git bundles & SHA index)
+
+> **Migration provenance (`$0`, no re-run):** These 4 arms were executed live on `agenttrial v0.4.0` (`2026-12-27 14:24–15:40 UTC`) as `@task_17` forks inside `exp02-b2b-compact-py` (originally opened as superseded PR #8), before `agenttrial v0.5.0` shipped cross-experiment `--fork-from` (`ADR-0009`). To keep `exp02-b2b-compact-py` strictly the pure 2-arm guide baseline without re-spending `$1.83`, the 4 arms were migrated into this standalone experiment using `agenttrial v0.5.0`'s own `Snapshotter.clone_snapshot()`, `SchemaRegistry`, `write_treatment()` (`treatment/v4`), and `EventLogger` APIs. Every timestamp, token count, cost, wall time, failure record, AST metric, and git commit SHA is **verbatim and unchanged**.
+
+---
+
+## Why We Ran This
+
+In both `exp01` and `exp02`, the unguided single-file monolith was cheaper and faster than the guided modular codebase — even late in the run when `system.py` passed `5,600+` lines. Every baseline run used one inexpensive model (`deepseek-flash`).
+
+The natural question is: **does a bigger reasoning model flip that trade-off once the codebase is already large and messy?**
+
+Instead of paying a slow, expensive model to rebuild `task_01..task_17` from scratch, we **forked both existing `exp02` codebases at `task_17`** (monolith `5,665` LOC / `2` files vs. modular `8,220` LOC / `37` files) and ran the hardest cross-cutting wave:
+- **`task_18` (Lot Recall):** cuts across orders, lots, dispatch, RMA, receipts, authz, outbox, and replenishment.
+- **`task_19` (Multi-Currency FX):** cuts across pricing, orders, credit, POs, receipts, validation, and legacy JSON response shapes.
+
+`snapshot/` keeps all 23 tasks (`sha256: 7bf00e1ab109...`, cloned identically from `exp02-b2b-compact-py`) so the gate still executes `task_01..task_17` scenarios as regression checks during `task_18..task_19`.
+
+---
+
+## Experiment Definition
+
+| Field | Value |
+| --- | --- |
+| **Assumption** | On an already-grown codebase (`task_17`), a larger reasoning model (`deepseek-v4-pro`) might navigate 37+ modules more efficiently than `deepseek-flash` (narrowing or flipping the `guided` penalty) — or handle the 5.6k-LOC monolith even better (widening it). |
+| **Goal** | Measure whether switching **only `--model`** changes cost, speed, reliability, or code structure/fitness metrics between `unguided` and `guided` on `T18..T19`. |
+| **Design** | **Step 1 (matched Flash controls):** re-run `T18..T19` on `deepseek-flash` with the exact same `agenttrial v0.4.0`, `reasoning_effort=low`, `32k` response cap, and `40M` task token cap used for Pro. **Step 2 (Pro test):** run the exact same two forks on `deepseek-v4-pro`. All 4 arms ran sequentially (`n=1` each) on Sunday off-peak pricing (`2026-12-27`). |
+| **Single variable (Step 1 vs. Step 2)** | `--model` only (`deepseek-flash` → `DeepSeek-V4.1-Flash-1214` vs. `deepseek-v4-pro` → `DeepSeek-V4-Pro-0813`). **Important generation caveat:** `V4-Pro-0813` is an *older* model generation (Aug 2026) than `V4.1-Flash-1214` (Dec 2026). No `V4.1-Pro` was live on run day. |
+| **Why Step 1 mattered** | Comparing new Pro arms directly against original `exp02` Flash would have mixed 4 changes at once (model + `reasoning_effort=low` + `v0.4.0` + `32k` cap vs. `16k`). Step 1 isolates the model and gives a **2-sample Flash noise band** (`exp02` original vs. Step 1 re-fork). |
+| **What is not counted** | The cost of building `T01..T17` (inherited from `exp02` Flash), hidden cross-feature tests, run-to-run variance on Pro (`n=1`), or future `T20..T23` tasks. |
+| **Pre-registered flip rule** | Avoids price-table bias (Pro's cached input is `7.3×` Flash while output is `3.3×`). A flip counts **only** if Pro's `guided / unguided` ratio on **both** input tokens **and** cost repriced on a single price table (Pro off-peak rates for all arms) lands **≥25% outside** the 2-sample Flash band in the same direction. |
+| **Result** | **No flip.** All 4 arms passed `60/60` scenarios with `0` stalls, `0` cap hits, `0` truncations, and `0` provider retries (`$1.8263` total off-peak spend). Pro's input ratio (`2.28×`) stayed **inside** the Flash band (`[2.09×, 3.06×]`), and its repriced cost ratio (`1.63×`) fell only **`-10.1%`** below Step 1 Flash (`1.82×`). |
+
+---
+
+## Arms in Plain English
+
+| Arm | Model (Served Version) | Starting Base (`@task_17`) | Runner / Effort / Response Cap / Task Cap | Role |
+| --- | --- | --- | --- | --- |
+| `exp02:unguided` *(ref)* | `deepseek-flash` (`V4.1-Flash-1214`) | `unguided` (`5,665` LOC, `2` files) | `v0.3.0` / default / `16k` / `20M` | Original `exp02` monolith baseline (`T18..T19` slice) |
+| `exp02:guided` *(ref)* | `deepseek-flash` (`V4.1-Flash-1214`) | `guided` (`8,220` LOC, `37` files) | `v0.3.0` / default / `16k` / `20M` | Original `exp02` modular baseline (`T18..T19` slice) |
+| `f17-flash-low-unguided` | `deepseek-flash` (`V4.1-Flash-1214`) | `exp02/unguided` (`4afac0d`) | `v0.4.0` / `low` / `32k` / `40M` | **Step 1a** — matched Flash monolith control |
+| `f17-flash-low-guided` | `deepseek-flash` (`V4.1-Flash-1214`) | `exp02/guided` (`ad1c18f`) + `guided_v2_guide.md` | `v0.4.0` / `low` / `32k` / `40M` | **Step 1b** — matched Flash modular control |
+| `f17-pro-low-unguided` | `deepseek-v4-pro` (`V4-Pro-0813`) | `exp02/unguided` (`4afac0d`) | `v0.4.0` / `low` / `32k` / `40M` | **Step 2a** — Pro on the monolith |
+| `f17-pro-low-guided` | `deepseek-v4-pro` (`V4-Pro-0813`) | `exp02/guided` (`ad1c18f`) + `guided_v2_guide.md` | `v0.4.0` / `low` / `32k` / `40M` | **Step 2b** — Pro on the modular codebase |
+
+---
+
+## Primary Results (`T18..T19` Only — Not Full 23-Task Totals)
+
+| Arm | Iters (`T18/T19`) | Regs | Truncs | Input (Cached %) | Output (Reason %) | Raw USD | Repriced @ Pro $* | Wall Time | Calls (`R / S / E / W`)† |
+| --- | :---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `exp02:unguided` *(ref)* | `1 / 2` | `0` | `1` | `9.98M` (`97.8%`) | `87.1k` (`65.4%`) | `$0.1149` | `$0.5340` | `6.43m` | `139` (`63 / 20 / 54 / 0`) |
+| `exp02:guided` *(ref)* | `2 / 3` | `1` | `2` | `30.55M` (`98.6%`) | `173.8k` (`65.9%`) | `$0.2593` | `$1.2913` | `12.30m` | `265` (`119 / 25 / 116 / 3`) |
+| **`f17-flash-low-unguided`** | **`1 / 1`** | `0` | **`0`** | **`6.42M`** (`97.8%`) | **`65.4k`** (`55.9%`) | **`$0.0793`** | **`$0.3608`** | **`4.74m`** | **`129`** (`57 / 22 / 48 / 0`) |
+| **`f17-flash-low-guided`** | **`1 / 1`** | `0` | **`0`** | `13.43M` (`98.5%`) | `118.5k` (`59.8%`) | `$0.1402` | `$0.6552` | `8.27m` | `204` (`82 / 22 / 96 / 2`) |
+| **`f17-pro-low-unguided`** | `1 / 2` | **`1`** | `0` | `11.06M` (`97.9%`) | `110.8k` (`69.7%`) | `$0.6104` | `$0.6104` | `26.62m` | `152` (`73 / 25 / 52 / 0`) |
+| **`f17-pro-low-guided`** | **`1 / 1`** | `0` | `0` | `25.18M` (`99.2%`) | `157.3k` (`65.4%`) | `$0.9964` | `$0.9964` | `35.97m` | `226` (`100 / 29 / 93 / 2`) |
+
+*\*Single-price-table column applies Pro off-peak rates (`$0.66` uncached / `$0.022` cached / `$1.98` out per 1M) to every arm so cost ratios measure token behavior rather than pricing differences.*  
+*†Tool call breakdown: `R` = `read_file`, `S` = `search_files`, `E` = `edit_file`, `W` = `write_file` (remaining calls are `list_files`).*
+
+### Per-Task Breakdown (`T18` Lot Recall vs. `T19` Multi-Currency FX)
+
+| Arm | `T18` Iters / Reg / Trunc | `T18` In / Out | `T18` Raw USD / Wall | `T19` Iters / Reg / Trunc | `T19` In / Out | `T19` Raw USD / Wall |
+| --- | :---: | ---: | ---: | :---: | ---: | ---: |
+| `exp02:unguided` *(ref)* | `1 / 0 / 0` | `2.26M / 28.2k` | `$0.0323 / 2.0m` | `2 / 0 / 1` | `7.71M / 58.9k` | `$0.0826 / 4.4m` |
+| `exp02:guided` *(ref)* | `2 / 1 / 0` | `10.57M / 62.8k` | `$0.1031 / 4.4m` | `3 / 0 / 2` | `19.98M / 111.0k` | `$0.1562 / 7.9m` |
+| `f17-flash-low-unguided` | `1 / 0 / 0` | `1.58M / 22.3k` | `$0.0254 / 1.7m` | `1 / 0 / 0` | `4.84M / 43.2k` | `$0.0538 / 3.1m` |
+| `f17-flash-low-guided` | `1 / 0 / 0` | `4.23M / 53.7k` | `$0.0581 / 3.7m` | `1 / 0 / 0` | `9.20M / 64.8k` | `$0.0822 / 4.6m` |
+| `f17-pro-low-unguided` | `1 / 0 / 0` | `1.96M / 37.4k` | `$0.1441 / 8.7m` | `2 / 1 / 0` | `9.10M / 73.4k` | `$0.4663 / 17.9m` |
+| `f17-pro-low-guided` | `1 / 0 / 0` | `7.40M / 66.9k` | `$0.3515 / 15.2m` | `1 / 0 / 0` | `17.78M / 90.4k` | `$0.6449 / 20.8m` |
+
+### `guided / unguided` Ratios & Pre-Registered Flip Check
+
+| Pair | Input Tokens (`G/U`) | Output Tokens (`G/U`) | Repriced Pro $ (`G/U`) | Raw USD (`G/U`) | Wall (`G/U`) | Calls (`G/U`) | Iters (`G` vs `U`) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `exp02` original Flash *(v0.3.0, def, 16k)* | **`3.06×`** | `2.00×` | **`2.42×`** | `2.26×` | `1.91×` | `1.91×` | `5` vs `3` |
+| **Step 1 Flash controls *(v0.4.0, low, 32k)*** | **`2.09×`** | `1.81×` | **`1.82×`** | `1.77×` | `1.75×` | `1.58×` | `2` vs `2` |
+| **Step 2 Pro test *(v0.4.0, low, 32k)*** | **`2.28×`** | **`1.42×`** | **`1.63×`** | `1.63×` | **`1.35×`** | `1.49×` | `2` vs `3` |
+
+- **Input-token ratio band (Flash):** `[2.09×, 3.06×]` → **Pro = `2.28×`** *(**inside** the band; `+8.9%` above Step 1 Flash).*
+- **Repriced Pro $ ratio band (Flash):** `[1.82×, 2.42×]` → **Pro = `1.63×`** *(only `-10.1%` below Step 1 Flash — short of the `≥25%` flip threshold).*
+- **Clean first-try `T18` check:** With `0` regressions on both models, Pro `guided` still paid **`2.44×`** (`$0.3515` vs `$0.1441`) and read **`3.78×`** input tokens — *higher* than Step 1 Flash's **`2.29×`** cost and **`2.68×`** input tokens. The smaller overall `T18..T19` gap (`1.63×` cost, `1.35×` wall) came mostly from Pro `unguided` needing a retry on `T19`.
+
+---
+
+## Visual Comparison (`@task_17` Fork, `T18..T19`)
+
+> **Reading the charts:** All four charts are horizontal bar charts with exact arm labels on every row (no overlapping x-axis names). Colors distinguish metrics (Blue = repriced USD, Teal = input tokens, Amber = wall time, Purple = net new LOC).
+
+### 1. Repriced `T18..T19` Cost at Pro Off-Peak Rates (USD, Single Price Table)
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#2563eb"
+---
+xychart-beta horizontal
+    title "T18..T19 Cost Repriced at Pro Off-Peak Rates (USD)"
+    x-axis ["flash-low unguided", "exp02 unguided", "pro-low unguided", "flash-low guided", "pro-low guided", "exp02 guided"]
+    y-axis "USD (at Pro off-peak rates)" 0 --> 1.4
+    bar [0.361, 0.534, 0.610, 0.655, 0.996, 1.291]
+```
+
+### 2. `T18..T19` Total Input Tokens (Millions)
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#0f766e"
+---
+xychart-beta horizontal
+    title "T18..T19 Input Tokens (Millions)"
+    x-axis ["flash-low unguided", "exp02 unguided", "pro-low unguided", "flash-low guided", "pro-low guided", "exp02 guided"]
+    y-axis "Input Tokens (M)" 0 --> 34
+    bar [6.42, 9.98, 11.06, 13.43, 25.18, 30.55]
+```
+
+### 3. `T18..T19` Wall Time (Minutes)
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#b45309"
+---
+xychart-beta horizontal
+    title "T18..T19 Wall Time (Minutes)"
+    x-axis ["flash-low unguided", "exp02 unguided", "flash-low guided", "exp02 guided", "pro-low unguided", "pro-low guided"]
+    y-axis "Minutes" 0 --> 40
+    bar [4.74, 6.43, 8.27, 12.30, 26.62, 35.97]
+```
+
+### 4. Net New Python LOC Added (`T17 → T19`)
+
+```mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#6d28d9"
+---
+xychart-beta horizontal
+    title "Net New Python LOC Added During T18..T19"
+    x-axis ["pro-low unguided", "flash-low unguided", "exp02 unguided", "pro-low guided", "flash-low guided", "exp02 guided"]
+    y-axis "Net LOC Added" 0 --> 1500
+    bar [686, 859, 901, 948, 1253, 1351]
+```
+
+---
+
+## Full Structural, Fitness & Code-Level Analysis (`T17 → T19`)
+
+Comparing **all `python_ast` and `baseline_git` fitness metrics** — showing how the bigger model actually shapes code both **without** a guide and **with** a guide, starting from the exact same `exp02` `task_17` commit.
+
+| Metric | `U` Base (`T17`) | `exp02:U` (`T19`) | `flash-low:U` (`T19`) | **`pro-low:U` (`T19`)** | `G` Base (`T17`) | `exp02:G` (`T19`) | `flash-low:G` (`T19`) | **`pro-low:G` (`T19`)** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Modules (`.py`)** | `2` | `2` | `2` | **`2`** | `37` | `40` | `39` | **`38`** |
+| **Total LOC** | `5,665` | `6,566` | `6,524` | **`6,351`** | `8,220` | `9,571` | `9,473` | **`9,168`** |
+| **Net new LOC (`T17→T19`)** | — | `+901` | `+859` | **`+686`** | — | `+1,351` | `+1,253` | **`+948`** |
+| **Largest module (LOC)** | `5,648` | `6,549` | `6,507` | **`6,334`** | `1,134` | `1,346` | `1,391` | **`1,313`** |
+| **Functions** | `165` | `194` | `191` | **`186`** | `480` | `557` | `552` | **`522`** |
+| **Avg / Max function LOC** | `— / 388` | `29.9 / 470` | `30.2 / 434` | **`30.4 / 453`** | `— / 180` | `12.2 / 205` | `12.2 / 204` | **`12.6 / 193`** |
+| **`max_cc` / `avg_cc`** | `63 / 5.17` | `68 / 5.12` | `63 / 5.27` | **`64 / 5.24`** | `19 / 2.11` | `19 / 2.13` | `24 / 2.12` | **`23 / 2.15`** |
+| **Functions > CC 10** | `16` | `18` | `19` | **`18`** | `3` | `3` | `5` | **`4`** |
+| **`mi_avg` / `mi_min`** | `50.0 / 0.0` | `50.0 / 0.0` | `50.0 / 0.0` | **`50.0 / 0.0`** | `55.1 / 16.4` | `55.2 / 12.4` | `54.0 / 11.1` | **`54.8 / 11.2`** |
+| **Circular imports** | `0` | `0` | `0` | **`0`** | `1` | `1` | `1` | **`1`** |
+| **Duplication ratio** | `5.87%` | `5.00%` | `4.73%` | **`5.15%`** | `3.36%` | `3.33%` | `3.38%` | **`3.36%`** |
+| **Max fan-in / fan-out** | `1 / 1` | `1 / 1` | `1 / 1` | **`1 / 1`** | `34 / 33` | `37 / 35` | `36 / 35` | **`35 / 34`** |
+| **New files added (`T18–T19`)** | — | none | none | **none** | — | `lot_recall`, `fx`, `money` | `recall`, `pricing` | **`pricing`** |
+
+### What Changed in the Actual Code — Plain English
+
+1. **Without a guide, the bigger model wrote tighter code — but did *zero* structural cleanup.**
+   - `f17-pro-low-unguided` wrote **`-20.1%` less new code** than Step 1 Flash (`+686` vs. `+859` LOC; `-23.9%` vs. original Flash `+901`), keeping `system.py` at `6,334` LOC instead of `6,507`–`6,549`.
+   - It still left the codebase in **`2` files** (`system.py` = `99.7%` of all code), never split a single module, kept `mi_min=0.00`, nudged `max_cc` up (`63 → 64`), and had slightly *higher* duplication (`5.15%` vs. `4.73%` Flash-low).
+2. **With a guide, the bigger model was the most concise and conservative modularizer.**
+   - `f17-pro-low-guided` wrote **`-24.3%` less new code** than Step 1 Flash (`+948` vs. `+1,253` LOC; `-29.8%` vs. original Flash `+1,351`), creating **only `1` new module** (`pricing.py`, `158` LOC, placing recall directly inside `lots.py`), compared with Flash-low's `2` new modules (`recall.py` `292` LOC + `pricing.py` `364` LOC) and original Flash's `3` (`lot_recall.py`, `fx.py`, `money.py`).
+   - It still followed the guide cleanly — touching **`9` files on `T18`** and **`12` files on `T19`** plus updating `ARCHITECTURE.md` on both tasks — and ended with the **smallest largest-file (`1,313` LOC)** and **smallest longest-function (`193` LOC)** of any guided arm.
+   - It did **not** fix the pre-existing `1` circular import inherited from `task_17`, and duplication stayed flat at `3.36%`.
+3. **Why did `max_cc` jump from `19 → 23/24` on *both* `low`-effort guided arms?**
+   - Original `exp02:guided` (provider default effort, `5` iters) held `max_cc=19` and only `3` functions over CC 10.
+   - Both **`f17-flash-low-guided` (`max_cc=24`, `5` > CC 10)** and **`f17-pro-low-guided` (`max_cc=23`, `4` > CC 10)** drifted slightly up in branching complexity and dropped `mi_min` to `11.1–11.2`.
+   - That pattern tracks **`reasoning_effort=low`** (and single-shot edits without retry cleanup), **not** model size — another reason Step 1 matched controls were essential.
+
+---
+
+## Reliability, Root-Cause & Wire-Log Verification
+
+- **What actually caused `f17-pro-low-unguided`'s `T19 i1` regression (`42/60`, 10 earlier tasks)?**
+  - It was a **backward-compatibility schema leak**, *not* corrupted business logic inside the 6.3k-LOC monolith: on `get_po`, Pro added 5 new FX fields (`currency`, `original_total_cost`, `base_currency`, `base_total_cost`, `fx_rate_ppm`) to legacy USD responses, breaking strict dict-equality checks across `task_01..task_18`. It fixed all 18 failures in one retry (`i2: 60/60`).
+  - For comparison, `exp02:guided` made the exact same class of mistake on `T18 i1` (`'status': 'ACTIVE'` leaked onto legacy lot dicts, failing `56/58`), while both Flash arms on `T19` failed `FORBIDDEN` vs. `VALIDATION` permission error codes.
+- **Wire-log verification (captured on run day via `agenttrial v0.4.0` `--log-http`):**
+  - `f17-flash-low-unguided`: `101/101` HTTP `200`, `reasoning_effort="low"`, `max_tokens=32768`, `0` leaks.
+  - `f17-flash-low-guided`: `132/132` HTTP `200`, `reasoning_effort="low"`, `max_tokens=32768`, `0` leaks.
+  - `f17-pro-low-unguided`: `145/145` HTTP `200`, `reasoning_effort="low"`, `max_tokens=32768`, `0` leaks.
+  - `f17-pro-low-guided`: `221/221` HTTP `200`, `reasoning_effort="low"`, `max_tokens=32768`, `0` leaks.
+  - Total: **`599/599` verified exchanges**, `0` leaked API keys, `Bearer` tokens, or local paths.
+
+---
+
+## Key Takeaways (Plain English)
+
+1. **Raising the response cap (`16k → 32k`) + `reasoning_effort=low` was huge for Flash:** It eliminated every truncation (`3 → 0`) and retry (`8 → 4` total iters across `U+G`), cutting Flash cost `-31%` (`unguided`) / `-46%` (`guided`) and compressing `G/U` from `2.42×` to `1.82×` before Pro ever ran.
+2. **Older `DeepSeek-V4-Pro-0813` did not flip the monolith win — and lost outright to newer `V4.1-Flash-1214`:** Under identical settings, Pro cost **`7.1×–7.7×` more**, ran **`4.4×–5.6×` slower**, read **`1.7×–1.9×` more input tokens**, and was the only `low`-effort arm to regress.
+3. **Bigger model = less code, not better architecture by itself:** Pro wrote **`20%–24%` less new LOC** than Flash on *both* monolith and modular codebases, yet still kept the monolith completely unsplit (`2` files, `mi_min=0.00`) without a guide and left the inherited circular import untouched with a guide.
+4. **Even on a larger model, modularity still pays its coordination tax:** Every task touched `9–12` guided files vs. `1` monolith file, driving `2.28×` input tokens, `1.63×` cost, and `1.35×` wall time.
+
+---
+
+## Provenance & Limits
+
+| Field | Value |
+| --- | --- |
+| **Execution runner** | `agenttrial v0.4.0` (`9be138a`), `run-log/v2`, `treatment/v3` (`--log-http` enabled) |
+| **Migration & reporting runner** | `agenttrial v0.5.0` (`4608c33`), `treatment/v4` (`ADR-0009` cross-experiment `forked_from.experiment_id`) |
+| **Fork source** | `exp02-b2b-compact-py`: `unguided:run-01@task_17` (`4afac0d`) · `guided:run-01@task_17` (`ad1c18f`) |
+| **Suite snapshot** | `codebase-decay-b2b-retail-py-compact` (`sha256: 7bf00e1ab109...`, cloned identically from `exp02`) |
+| **Models (verified `2026-12-27`)** | `deepseek-flash` → `DeepSeek-V4.1-Flash-1214` · `deepseek-v4-pro` → `DeepSeek-V4-Pro-0813` *(older generation)* |
+| **Pricing (Sunday off-peak, USD / 1M)** | Flash: `$0.15 / $0.003 / $0.60` · Pro: `$0.66 / $0.022 / $1.98` *(verify against DeepSeek invoice before blog publication)* |
+| **Identical limits (all 4 arms)** | `temperature=0.0`, `reasoning_effort=low`, `max_iters=10`, `max_task_tokens=40000000`, `max_response_tokens=32768`, `step_cap=150`, `auto_smoke_retries=3`, `request_timeout=240.0`, `provider_retries=5` |
+| **Total spend (`T18..T19`, 4 arms)** | **`$1.8263`** (`$0.2195` Step 1 Flash + `$1.6068` Step 2 Pro), **`1h 16m`** total wall time, `0` stalls, `0` cap hits |
+| **Limits** | `n=1` per arm; `V4-Pro-0813` is an older generation than `V4.1-Flash-1214`; `T18..T19` tests late-decay extension only (not greenfield design or `T20..T23`). |
+| **Next / Closing** | Closed for `deepseek-v4-pro` (no flip triggered, so we did **not** extend to `T20..T23`). Future frontier-model tests (e.g., Claude Sonnet via OpenRouter) wait on adding explicit `cache_control` / cache-write pricing support in `agenttrial` first so repeated prefixes don't burn uncached input pricing. |
