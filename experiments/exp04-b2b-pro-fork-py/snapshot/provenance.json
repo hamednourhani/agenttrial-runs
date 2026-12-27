@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "experiment_id": "exp04-b2b-pro-fork-py",
+  "created_at": "2026-12-27T17:07:21Z",
+  "suite": {
+    "suite_id": "codebase-decay-b2b-retail-py-compact",
+    "suite_schema_version": "1",
+    "git_commit": "7bc629cbf3b78e75ba122a41aa5a74acd9b52010",
+    "git_dirty": false,
+    "sha256": "7bf00e1ab10937dabd308359381062ca66dc9c9c88cd2bc3d8f8fca92a4ef49b"
+  },
+  "runner": {
+    "name": "agenttrial",
+    "version": "0.5.0",
+    "git_commit": "4608c3387c767a99d13050ed61fddc97646f489d"
+  }
+}
