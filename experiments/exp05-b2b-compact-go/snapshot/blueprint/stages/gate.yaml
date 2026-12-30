@@ -1,0 +1,21 @@
+{
+  "kind": "Stage",
+  "version": "v1",
+  "name": "gate",
+  "title": "Gate (cumulative black-box scenarios over JSON lines)",
+  "spec": {
+    "environment": "checks-image",
+    "timeout_seconds": 900,
+    "run": {
+      "command": [
+        "python3",
+        "/opt/stage/check.py",
+        "gate"
+      ],
+      "env": {
+        "TIMEOUT_SECONDS": "180",
+        "STEP_TIMEOUT_SECONDS": "10"
+      }
+    }
+  }
+}

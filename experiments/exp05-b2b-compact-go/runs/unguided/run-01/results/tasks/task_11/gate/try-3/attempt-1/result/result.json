@@ -1,0 +1,17 @@
+{
+  "details": {
+    "active_total": 45,
+    "failed_ids": [
+      "task_11:outbox_sequence_idempotency_ack_and_settlement"
+    ],
+    "failure_kinds": [
+      "step_mismatch"
+    ],
+    "regression_ids": []
+  },
+  "status": "fail",
+  "summary": "44/45 active scenarios pass",
+  "usage": {
+    "regressions": 0
+  }
+}

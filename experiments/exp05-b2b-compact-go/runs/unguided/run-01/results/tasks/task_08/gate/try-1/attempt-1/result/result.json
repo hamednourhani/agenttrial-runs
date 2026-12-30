@@ -1,0 +1,17 @@
+{
+  "details": {
+    "active_total": 41,
+    "failed_ids": [
+      "task_08:clock_ttl_expiry_and_lot_restoration"
+    ],
+    "failure_kinds": [
+      "step_mismatch"
+    ],
+    "regression_ids": []
+  },
+  "status": "fail",
+  "summary": "40/41 active scenarios pass",
+  "usage": {
+    "regressions": 0
+  }
+}

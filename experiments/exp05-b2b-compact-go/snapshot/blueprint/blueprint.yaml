@@ -1,0 +1,12 @@
+kind: Blueprint
+version: v1
+name: go-dev-one-gate
+title: Go, development flow with one gate
+spec:
+  description: "A model builds a Go program task by task. Each task repeats until the gate passes (up to 10 tries); inside a try, the agent and the build check repeat on their own (up to 4 times) before the gate runs; metrics run after the loops."
+  flow: default
+  task_file: task.md
+  needs:
+    prompts: the public brief the agent reads before every task
+    checks: the hidden scenarios, read only by the gate
+    settings: system.json with BUILD_COMMAND and RUN_COMMAND (how to build and start the program the agent writes), read by the smoke check and the gate

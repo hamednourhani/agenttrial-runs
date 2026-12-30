@@ -1,0 +1,30 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 2432,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {},
+        "files_edited": {},
+        "files_read": {},
+        "missing_paths": {},
+        "tool_calls_by_name": {},
+        "truncated_responses": 1
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 16384,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 67038
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.041991792,
+    "steps": 0,
+    "tokens_in": 76820,
+    "tokens_out": 16384
+  }
+}

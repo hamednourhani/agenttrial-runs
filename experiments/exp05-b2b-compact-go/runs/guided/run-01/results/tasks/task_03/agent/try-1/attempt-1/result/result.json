@@ -1,0 +1,56 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 337152,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {},
+        "files_edited": {
+          "ARCHITECTURE.md": 3,
+          "app.go": 4,
+          "domain_allocation.go": 1,
+          "domain_transfer.go": 1,
+          "main.go": 1
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 1,
+          "app.go": 2,
+          "domain_affinity.go": 1,
+          "domain_allocation.go": 1,
+          "domain_dispatch.go": 1,
+          "domain_ledger.go": 1,
+          "domain_master.go": 1,
+          "domain_po.go": 2,
+          "domain_receiving.go": 1,
+          "domain_reconcile.go": 1,
+          "domain_transfer.go": 1,
+          "go.mod": 1,
+          "main.go": 2,
+          "protocol.go": 1
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 8,
+          "list_files": 1,
+          "read_file": 17,
+          "write_file": 2
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 10141,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 57513
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.030485112,
+    "steps": 28,
+    "tokens_in": 365462,
+    "tokens_out": 16641
+  }
+}

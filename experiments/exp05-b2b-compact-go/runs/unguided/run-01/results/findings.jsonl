@@ -1,0 +1,5 @@
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "key-prefix", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 9, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 3, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/main.go"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 2, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/task05.go"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 2, "kind": "secret", "label": "key-prefix", "stage": "redaction", "unit": "run", "where": "code/task06.go"}

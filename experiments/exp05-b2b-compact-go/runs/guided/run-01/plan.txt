@@ -1,0 +1,24 @@
+PLAN  codebase-decay-b2b-retail-go-compact-v1 / arm: guided  (frozen 19caa2093ca1)
+
+path            agent         smoke         gate          metrics       
+agent-state     write         -             -             -             
+checks          -             -             read          -             
+code            write         read          read          read          
+feedback        read          -             -             -             
+feedback/gate   -             -             write         -             
+feedback/smoke  -             write         -             -             
+prompts         read          -             -             -             
+settings        -             read          read          -             
+task.md         read          -             -             -             
+results from    -             -             -             -             
+
+stage           environment     takes from host
+agent           agent-image     net:bridge  AGENT_API_KEY
+smoke           checks-image    net:none  -
+gate            checks-image    net:none  -
+metrics         checks-image    net:none  -
+
+snapshot tracks (union of write folders): agent-state, code, feedback/gate, feedback/smoke
+warnings: 
+  - agent: network is 'bridge'
+  - agent: receives AGENT_API_KEY from the host environment

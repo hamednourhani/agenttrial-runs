@@ -1,0 +1,13 @@
+kind: Environment
+version: v1
+name: checks-image
+title: Checks image (Go 1.22; no network)
+spec:
+  type: container
+  image: agenttrial-go-dev-one-gate-checks:dev
+  tmp_exec: true
+  limits:
+    cpus: 2
+    memory: 2g
+  build:
+    dockerfile: images/checks/Dockerfile

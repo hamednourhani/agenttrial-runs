@@ -1,0 +1,17 @@
+{
+  "details": {
+    "active_total": 30,
+    "failed_ids": [
+      "task_05:discrepancy_receipt_conserves_units_and_rma_reverses_credit"
+    ],
+    "failure_kinds": [
+      "step_mismatch"
+    ],
+    "regression_ids": []
+  },
+  "status": "fail",
+  "summary": "29/30 active scenarios pass",
+  "usage": {
+    "regressions": 0
+  }
+}

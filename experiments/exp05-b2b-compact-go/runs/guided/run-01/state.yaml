@@ -1,0 +1,32 @@
+{
+  "kind": "FlowState",
+  "name": "run-01",
+  "spec": {
+    "base_commit": "e46c23e32b9de6dfc43f4665dbf965498f8fada5",
+    "frozen_hash": "19caa2093ca1c20b718009b96fb23c56c0ad012065df3149a177a596f8142fa7",
+    "last_commit": "bd75e1a9124afc7487547fc8295becdd05ef61c7",
+    "position": null,
+    "stages": {},
+    "stalled": false,
+    "task": "task_11",
+    "task_elapsed_seconds": 143.281,
+    "tasks_done": [
+      "task_01",
+      "task_02",
+      "task_03",
+      "task_04",
+      "task_05",
+      "task_06",
+      "task_07",
+      "task_08",
+      "task_09",
+      "task_10",
+      "task_11"
+    ],
+    "tries": {
+      "loop-1": 1,
+      "loop-2": 1
+    }
+  },
+  "version": "v1"
+}

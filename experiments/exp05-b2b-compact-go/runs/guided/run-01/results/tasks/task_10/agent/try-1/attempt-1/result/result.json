@@ -1,0 +1,66 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 9032576,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {},
+        "files_edited": {
+          "ARCHITECTURE.md": 10,
+          "app.go": 5,
+          "domain_actor.go": 1,
+          "domain_credit.go": 4,
+          "domain_crossdock.go": 1,
+          "domain_lots.go": 4,
+          "domain_po.go": 15,
+          "domain_po_lifecycle.go": 6,
+          "domain_rma.go": 3,
+          "domain_vmi.go": 2,
+          "main.go": 1
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 2,
+          "app.go": 3,
+          "domain_actor.go": 2,
+          "domain_affinity.go": 1,
+          "domain_clock.go": 1,
+          "domain_credit.go": 2,
+          "domain_crossdock.go": 2,
+          "domain_lots.go": 6,
+          "domain_master.go": 1,
+          "domain_packs.go": 1,
+          "domain_po.go": 11,
+          "domain_po_lifecycle.go": 8,
+          "domain_rma.go": 3,
+          "domain_vmi.go": 3,
+          "go.mod": 1,
+          "main.go": 2,
+          "protocol.go": 1
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 51,
+          "list_files": 1,
+          "read_file": 50,
+          "search_files": 8,
+          "write_file": 1
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 24377,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 246978
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.14961075599999998,
+    "steps": 111,
+    "tokens_in": 9129095,
+    "tokens_out": 55383
+  }
+}

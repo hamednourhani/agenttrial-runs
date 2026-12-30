@@ -1,0 +1,13 @@
+{
+  "details": {
+    "files_by_extension": {
+      ".go": 15,
+      ".md": 1,
+      ".mod": 1
+    },
+    "total_files": 17,
+    "total_lines": 2856
+  },
+  "status": "pass",
+  "summary": "metrics collected"
+}
