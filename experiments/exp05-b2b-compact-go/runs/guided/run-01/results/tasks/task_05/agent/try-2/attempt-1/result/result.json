@@ -1,0 +1,38 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 335616,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {},
+        "files_edited": {
+          "ARCHITECTURE.md": 1,
+          "domain_rma.go": 4
+        },
+        "files_read": {
+          "domain_rma.go": 3
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 5,
+          "read_file": 3
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 867,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 13920
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.015496896,
+    "steps": 8,
+    "tokens_in": 371160,
+    "tokens_out": 2350
+  }
+}

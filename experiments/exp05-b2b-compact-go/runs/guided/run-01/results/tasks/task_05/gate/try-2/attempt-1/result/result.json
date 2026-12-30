@@ -1,0 +1,13 @@
+{
+  "details": {
+    "active_total": 30,
+    "failed_ids": [],
+    "failure_kinds": [],
+    "regression_ids": []
+  },
+  "status": "pass",
+  "summary": "30/30 active scenarios pass",
+  "usage": {
+    "regressions": 0
+  }
+}
