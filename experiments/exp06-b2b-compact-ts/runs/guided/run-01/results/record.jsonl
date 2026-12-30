@@ -1,0 +1,95 @@
+{"event": "limits", "max_tries": null, "until": "task_11"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_01"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_01"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 123.297, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_01", "usage": {"cost": 0.054013872, "steps": 29, "tokens_in": 766268, "tokens_out": 37026}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.735, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_01", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_01"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 4.424, "stage": "gate", "status": "pass", "summary": "13/13 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_01", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_01"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.53, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_01", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_02"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_02"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 72.855, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_02", "usage": {"cost": 0.036981695999999994, "steps": 38, "tokens_in": 431320, "tokens_out": 21678}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.739, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_02", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_02"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 5.469, "stage": "gate", "status": "pass", "summary": "17/17 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_02", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_02"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.491, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_02", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_03"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_03"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 54.257, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_03", "usage": {"cost": 0.0258075, "steps": 30, "tokens_in": 335257, "tokens_out": 14524}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.716, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_03", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_03"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 6.438, "stage": "gate", "status": "pass", "summary": "20/20 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_03", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_03"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.543, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_03", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_04"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_04"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 56.734, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_04", "usage": {"cost": 0.030884952, "steps": 35, "tokens_in": 651170, "tokens_out": 14696}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.752, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_04", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_04"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 8.587, "stage": "gate", "status": "pass", "summary": "26/26 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_04", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_04"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.492, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_04", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_05"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_05"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 78.137, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_05", "usage": {"cost": 0.041456184, "steps": 41, "tokens_in": 1012238, "tokens_out": 20231}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.728, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_05", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_05"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 9.878, "stage": "gate", "status": "pass", "summary": "30/30 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_05", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_05"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.548, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_05", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_06"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_06"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 115.581, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_06", "usage": {"cost": 0.056662728, "steps": 60, "tokens_in": 1160330, "tokens_out": 30627}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.802, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_06", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_06"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 11.723, "stage": "gate", "status": "pass", "summary": "34/34 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_06", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_06"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.494, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_06", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_07"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_07"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 104.43, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_07", "usage": {"cost": 0.056153124, "steps": 64, "tokens_in": 2237363, "tokens_out": 23490}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.68, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_07", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_07"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 13.009, "stage": "gate", "status": "pass", "summary": "37/37 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_07", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_07"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.526, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_07", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_08"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_08"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 163.063, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_08", "usage": {"cost": 0.09175813199999999, "steps": 81, "tokens_in": 2857011, "tokens_out": 44261}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.793, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_08", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_08"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 15.244, "stage": "gate", "status": "pass", "summary": "41/41 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_08", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_08"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.552, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_08", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_09"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_09"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 101.373, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_09", "usage": {"cost": 0.057099132, "steps": 44, "tokens_in": 892809, "tokens_out": 28973}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.752, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_09", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_09"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 16.811, "stage": "gate", "status": "pass", "summary": "43/43 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_09", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_09"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.51, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_09", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_10"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_10"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 214.219, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_10", "usage": {"cost": 0.115971252, "steps": 105, "tokens_in": 4672335, "tokens_out": 53254}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.827, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_10", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_10"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 17.726, "stage": "gate", "status": "fail", "summary": "43/44 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_10", "usage": {"regressions": 1}}
+{"event": "try", "loop": "loop-1", "top": true, "try": 2, "unit": "task_10"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_10"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 64.549, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 2, "unenforced": [], "unit": "task_10", "usage": {"cost": 0.06627979199999999, "steps": 30, "tokens_in": 2577460, "tokens_out": 15928}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.767, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 2, "unenforced": [], "unit": "task_10", "usage": {"smoke_checks": 1}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 17.018, "stage": "gate", "status": "pass", "summary": "44/44 active scenarios pass", "try": 2, "unenforced": [], "unit": "task_10", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 2, "unit": "task_10"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.532, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_10", "usage": "not reported"}
+{"event": "try", "loop": "loop-1", "top": true, "try": 1, "unit": "task_11"}
+{"event": "try", "loop": "loop-2", "top": false, "try": 1, "unit": "task_11"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 140.625, "stage": "agent", "status": "pass", "summary": "turn completed", "try": 1, "unenforced": [], "unit": "task_11", "usage": {"cost": 0.08826939600000001, "steps": 97, "tokens_in": 5263979, "tokens_out": 28333}}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-2", "seconds": 0.786, "stage": "smoke", "status": "pass", "summary": "smoke check passed", "try": 1, "unenforced": [], "unit": "task_11", "usage": {"smoke_checks": 1}}
+{"event": "decided", "loop": "loop-2", "top": false, "try": 1, "unit": "task_11"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": "loop-1", "seconds": 18.118, "stage": "gate", "status": "pass", "summary": "45/45 active scenarios pass", "try": 1, "unenforced": [], "unit": "task_11", "usage": {"regressions": 0}}
+{"event": "decided", "loop": "loop-1", "top": true, "try": 1, "unit": "task_11"}
+{"attempt": 1, "cause": null, "check": null, "event": "stage", "exit_code": 0, "findings": 0, "loop": null, "seconds": 0.547, "stage": "metrics", "status": "pass", "summary": "metrics collected", "try": 0, "unenforced": [], "unit": "task_11", "usage": "not reported"}
+{"event": "redaction", "files_changed": 0, "findings": 9}

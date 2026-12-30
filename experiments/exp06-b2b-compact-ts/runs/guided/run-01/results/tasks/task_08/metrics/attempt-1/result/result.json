@@ -1,0 +1,12 @@
+{
+  "details": {
+    "files_by_extension": {
+      ".md": 1,
+      ".ts": 31
+    },
+    "total_files": 32,
+    "total_lines": 4897
+  },
+  "status": "pass",
+  "summary": "metrics collected"
+}

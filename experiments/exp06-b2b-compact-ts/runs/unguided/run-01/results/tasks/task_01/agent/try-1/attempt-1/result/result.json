@@ -1,0 +1,45 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 387072,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "write_file": 1
+        },
+        "files_edited": {
+          "src/core.ts": 2,
+          "src/handlers.ts": 1,
+          "src/main.ts": 3
+        },
+        "files_read": {
+          "src/core.ts": 2,
+          "src/handlers.ts": 2,
+          "src/main.ts": 1
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 3,
+          "list_files": 1,
+          "read_file": 5,
+          "write_file": 4
+        },
+        "truncated_responses": 1
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 16732,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 102051
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.042180432000000004,
+    "steps": 13,
+    "tokens_in": 402468,
+    "tokens_out": 29366
+  }
+}

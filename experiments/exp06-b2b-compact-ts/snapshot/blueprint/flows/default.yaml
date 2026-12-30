@@ -1,0 +1,23 @@
+kind: Flow
+version: v1
+name: default
+spec:
+  task:
+    - loop:
+        max_tries: 10
+        stages:
+          - loop:
+              max_tries: 4
+              stages:
+                - stage: agent
+                  read: [task.md, prompts, feedback]
+                  write: [code, agent-state]
+                - stage: smoke
+                  read: [code, settings]
+                  write: [feedback/smoke]
+          - stage: gate
+            read: [code, checks, settings]
+            write: [feedback/gate]
+    - stage: metrics
+      read: [code]
+      write: []

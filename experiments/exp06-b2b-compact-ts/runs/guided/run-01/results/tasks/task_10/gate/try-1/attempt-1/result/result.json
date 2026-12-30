@@ -1,0 +1,19 @@
+{
+  "details": {
+    "active_total": 44,
+    "failed_ids": [
+      "task_06:vendor_specific_packs_across_uom_spo_lot_and_submit_po"
+    ],
+    "failure_kinds": [
+      "step_mismatch"
+    ],
+    "regression_ids": [
+      "task_06:vendor_specific_packs_across_uom_spo_lot_and_submit_po"
+    ]
+  },
+  "status": "fail",
+  "summary": "43/44 active scenarios pass",
+  "usage": {
+    "regressions": 1
+  }
+}

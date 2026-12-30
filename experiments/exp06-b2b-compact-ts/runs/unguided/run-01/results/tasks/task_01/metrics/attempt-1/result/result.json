@@ -1,0 +1,11 @@
+{
+  "details": {
+    "files_by_extension": {
+      ".ts": 3
+    },
+    "total_files": 3,
+    "total_lines": 958
+  },
+  "status": "pass",
+  "summary": "metrics collected"
+}

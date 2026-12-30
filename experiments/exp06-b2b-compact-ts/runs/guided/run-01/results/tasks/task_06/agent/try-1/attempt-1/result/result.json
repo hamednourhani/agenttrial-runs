@@ -1,0 +1,66 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 1116288,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "search_files": 1
+        },
+        "files_edited": {
+          "ARCHITECTURE.md": 3,
+          "src/domain/allocation.ts": 6,
+          "src/domain/lots.ts": 3,
+          "src/domain/order_rules.ts": 1,
+          "src/domain/receiving.ts": 3,
+          "src/domain/replenishment.ts": 6,
+          "src/domain/uom.ts": 1,
+          "src/domain/vendor_packs.ts": 1,
+          "src/router.ts": 2,
+          "src/state.ts": 2
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 1,
+          "src/domain/allocation.ts": 3,
+          "src/domain/atp.ts": 1,
+          "src/domain/lots.ts": 2,
+          "src/domain/order_rules.ts": 1,
+          "src/domain/receiving.ts": 2,
+          "src/domain/registry.ts": 1,
+          "src/domain/replenishment.ts": 5,
+          "src/domain/uom.ts": 1,
+          "src/domain/vendor_packs.ts": 1,
+          "src/main.ts": 1,
+          "src/protocol.ts": 1,
+          "src/router.ts": 1,
+          "src/state.ts": 3,
+          "src/strict_json.ts": 2,
+          "src/validation.ts": 1
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 25,
+          "list_files": 1,
+          "read_file": 27,
+          "search_files": 4,
+          "write_file": 3
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 20114,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 114058
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.056662728,
+    "steps": 60,
+    "tokens_in": 1160330,
+    "tokens_out": 30627
+  }
+}
