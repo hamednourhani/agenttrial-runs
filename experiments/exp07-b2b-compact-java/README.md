@@ -2,7 +2,7 @@
 
 ## Setup
 
-- **Suite:** `codebase-decay-b2b-retail-java-compact-v1` (local branch `feat/b2b-compact-v1-go-ts-java` @ `81226b0`)
+- **Suite:** [`codebase-decay-b2b-retail-java-compact-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-java-compact-v1) (in `agenttrial-suites`, added by its PR #12)
 - **Blueprint:** `java-dev-one-gate`
 - **Runner:** `agenttrial==1.0.0`
 - **Model alias:** `deepseek-flash` (served version `DeepSeek-V4.1-Flash-1214`, checked 2026-12-30 UTC)
