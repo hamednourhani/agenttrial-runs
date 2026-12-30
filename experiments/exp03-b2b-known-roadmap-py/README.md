@@ -1,5 +1,7 @@
 # `exp03-b2b-known-roadmap-py` — Context & Guide Factor Screen (`T01..T11`)
 
+> **Made with agenttrial 0.3.0.** Open, resume or fork it with agenttrial 0.7.x (`pip install "agenttrial>=0.7,<1"`). agenttrial 1.0 recognizes this run, names the version, and refuses to read it.
+
 Controlled **follow-up** to [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/README.md) on the exact same frozen [`codebase-decay-b2b-retail-py-compact`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-py-compact) suite snapshot (`7bf00e1ab109`), same model (`deepseek-flash` → `DeepSeek-V4.1-Flash-1214`), same Sunday off-peak pricing, and identical operational limits.
 
 In [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/README.md), blind `unguided` built a single-file monolith (`7,666` LOC `system.py` at `T23`, `$0.6906`, `40.3 min`), while `guided` (83-line `guided_v2_guide.md`) maintained `46` `.py` modules at **`1.81x` cost** (`$1.2489`, `66.7 min`, `2.78x` input tokens). This experiment asks a sharper follow-up question: **which exact pieces of context drive modularity, cost, and reliability — and can we get `guided`'s structure at `unguided`'s price?**

@@ -1,0 +1,16 @@
+{
+  "kind": "Stage",
+  "version": "v1",
+  "name": "metrics",
+  "title": "Code size (never gates)",
+  "spec": {
+    "environment": "checks-image",
+    "timeout_seconds": 600,
+    "run": {
+      "command": [
+        "python3",
+        "/opt/stage/metrics.py"
+      ]
+    }
+  }
+}

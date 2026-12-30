@@ -1,5 +1,7 @@
 # `exp01-b2b-py` - 3-Arm Analysis (`unguided`, `guided`, `guided-v2`)
 
+> **Made with agenttrial 0.1.0.** Open, resume or fork it with agenttrial 0.7.x (`pip install "agenttrial>=0.7,<1"`). agenttrial 1.0 recognizes this run, names the version, and refuses to read it.
+
 ## Overview & Arms
 
 This directory holds the full 37-task (`68/68` active black-box scenarios) `exp01-b2b-py` experiment of [`codebase-decay-b2b-retail-py`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-py), run with **`agenttrial`** against `deepseek-flash` (`temperature=0.0`, pricing `$0.28` uncached input / `$0.028` cached input / `$0.42` output per 1M tokens).

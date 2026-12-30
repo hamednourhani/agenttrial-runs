@@ -1,0 +1,60 @@
+kind: Suite
+version: v2
+name: codebase-decay-b2b-retail-java-compact-v1
+spec:
+  description: B2B Retail Supply Chain (Java, 23 tasks, compact)
+  blueprint: java-dev-one-gate
+  tasks:
+  - id: task_01
+    file: tasks/task_01.md
+  - id: task_02
+    file: tasks/task_02.md
+  - id: task_03
+    file: tasks/task_03.md
+  - id: task_04
+    file: tasks/task_04.md
+  - id: task_05
+    file: tasks/task_05.md
+  - id: task_06
+    file: tasks/task_06.md
+  - id: task_07
+    file: tasks/task_07.md
+  - id: task_08
+    file: tasks/task_08.md
+  - id: task_09
+    file: tasks/task_09.md
+  - id: task_10
+    file: tasks/task_10.md
+  - id: task_11
+    file: tasks/task_11.md
+  - id: task_12
+    file: tasks/task_12.md
+  - id: task_13
+    file: tasks/task_13.md
+  - id: task_14
+    file: tasks/task_14.md
+  - id: task_15
+    file: tasks/task_15.md
+  - id: task_16
+    file: tasks/task_16.md
+  - id: task_17
+    file: tasks/task_17.md
+  - id: task_18
+    file: tasks/task_18.md
+  - id: task_19
+    file: tasks/task_19.md
+  - id: task_20
+    file: tasks/task_20.md
+  - id: task_21
+    file: tasks/task_21.md
+  - id: task_22
+    file: tasks/task_22.md
+  - id: task_23
+    file: tasks/task_23.md
+  files:
+  - from: prompts
+    to: prompts
+  - from: files/checks
+    to: checks
+  - from: files/settings
+    to: settings

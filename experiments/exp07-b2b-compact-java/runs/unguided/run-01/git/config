@@ -1,0 +1,6 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	worktree = /home/dev/Workspace/agenttrial-runs/experiments/exp07-b2b-compact-java/workspaces/unguided/run-01

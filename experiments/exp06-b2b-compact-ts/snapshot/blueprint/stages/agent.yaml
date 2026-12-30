@@ -1,0 +1,22 @@
+kind: Stage
+version: v1
+name: agent
+title: Coding agent (OpenAI-compatible chat API, six file tools)
+spec:
+  environment: agent-image
+  timeout_seconds: 3600
+  run:
+    command: [python, /opt/stage/agent.py]
+    env:
+      AGENT: direct_api
+      TEMPERATURE: "0.0"
+      MAX_RESPONSE_TOKENS: "16384"
+      STEP_CAP: "150"
+      MAX_TASK_TOKENS: "20000000"
+      REQUEST_TIMEOUT: "240"
+      PROVIDER_RETRIES: "5"
+    pass_env: [AGENT_API_KEY]
+    network: bridge
+  retry:
+    max_attempts: 2
+    when: [error, timeout]

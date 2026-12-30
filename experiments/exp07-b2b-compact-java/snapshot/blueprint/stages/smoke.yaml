@@ -1,0 +1,20 @@
+{
+  "kind": "Stage",
+  "version": "v1",
+  "name": "smoke",
+  "title": "Smoke check: does the Java 21 with Gradle 8 program build?",
+  "spec": {
+    "environment": "checks-image",
+    "timeout_seconds": 900,
+    "run": {
+      "command": [
+        "python3",
+        "/opt/stage/check.py",
+        "smoke"
+      ],
+      "env": {
+        "TIMEOUT_SECONDS": "300"
+      }
+    }
+  }
+}

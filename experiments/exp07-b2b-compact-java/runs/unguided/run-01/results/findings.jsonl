@@ -1,0 +1,5 @@
+{"attempt": 0, "check": "RT_SCRUB", "count": 30, "kind": "secret", "label": "key-prefix", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 5, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 11, "kind": "secret", "label": "key-prefix", "stage": "redaction", "unit": "run", "where": "code/src/main/java/Json.java"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/main/java/Json.java"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/main/java/Main.java"}

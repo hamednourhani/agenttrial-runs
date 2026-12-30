@@ -1,0 +1,6 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	worktree = /home/dev/Workspace/agenttrial-runs/experiments/exp05-b2b-compact-go/workspaces/unguided/run-01

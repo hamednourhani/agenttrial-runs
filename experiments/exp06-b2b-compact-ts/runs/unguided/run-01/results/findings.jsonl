@@ -1,0 +1,2 @@
+{"attempt": 0, "check": "RT_SCRUB", "count": 4, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 2, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/main.ts"}
