@@ -1,0 +1,51 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 2096384,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "search_files": 2
+        },
+        "files_edited": {
+          "src/auth.ts": 1,
+          "src/core.ts": 1,
+          "src/handlers.ts": 17,
+          "src/main.ts": 2,
+          "src/outbox.ts": 1,
+          "src/vmi.ts": 2
+        },
+        "files_read": {
+          "src/auth.ts": 1,
+          "src/core.ts": 4,
+          "src/handlers.ts": 16,
+          "src/main.ts": 3,
+          "src/vmi.ts": 2
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 23,
+          "list_files": 1,
+          "read_file": 26,
+          "search_files": 7,
+          "write_file": 1
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 16177,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 116252
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.058319004,
+    "steps": 58,
+    "tokens_in": 2147373,
+    "tokens_out": 25370
+  }
+}

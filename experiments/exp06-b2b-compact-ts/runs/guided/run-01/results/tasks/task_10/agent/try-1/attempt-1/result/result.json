@@ -1,0 +1,72 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 4590592,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "search_files": 1
+        },
+        "files_edited": {
+          "ARCHITECTURE.md": 11,
+          "src/domain/credit.ts": 1,
+          "src/domain/cross_dock.ts": 4,
+          "src/domain/lots.ts": 4,
+          "src/domain/po_lifecycle.ts": 5,
+          "src/domain/po_release.ts": 3,
+          "src/domain/registry.ts": 1,
+          "src/domain/replenishment.ts": 11,
+          "src/domain/rma.ts": 4,
+          "src/domain/vmi.ts": 2,
+          "src/router.ts": 2,
+          "src/state.ts": 4
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 2,
+          "src/domain/auth.ts": 1,
+          "src/domain/credit.ts": 1,
+          "src/domain/cross_dock.ts": 2,
+          "src/domain/expiry.ts": 1,
+          "src/domain/ledger.ts": 1,
+          "src/domain/lots.ts": 4,
+          "src/domain/po_lifecycle.ts": 5,
+          "src/domain/po_release.ts": 2,
+          "src/domain/registry.ts": 1,
+          "src/domain/replenishment.ts": 8,
+          "src/domain/rma.ts": 3,
+          "src/domain/uom.ts": 1,
+          "src/domain/vendor_packs.ts": 1,
+          "src/domain/vmi.ts": 2,
+          "src/main.ts": 1,
+          "src/protocol.ts": 1,
+          "src/router.ts": 2,
+          "src/state.ts": 2,
+          "src/validation.ts": 1
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 51,
+          "list_files": 1,
+          "read_file": 42,
+          "search_files": 10,
+          "write_file": 1
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 31894,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 212722
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.115971252,
+    "steps": 105,
+    "tokens_in": 4672335,
+    "tokens_out": 53254
+  }
+}

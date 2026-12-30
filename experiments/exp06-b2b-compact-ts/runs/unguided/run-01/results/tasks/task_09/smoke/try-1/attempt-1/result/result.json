@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "summary": "smoke check passed",
+  "usage": {
+    "smoke_checks": 1
+  }
+}

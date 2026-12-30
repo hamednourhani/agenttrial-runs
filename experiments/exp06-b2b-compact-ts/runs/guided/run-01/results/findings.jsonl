@@ -1,0 +1,9 @@
+{"attempt": 0, "check": "RT_SCRUB", "count": 11, "kind": "secret", "label": "key-prefix", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 14, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/domain/ledger.ts"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/domain/replenishment.ts"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 3, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/domain/store_receipts.ts"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/domain/vmi.ts"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 4, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/domain/wms.ts"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 11, "kind": "secret", "label": "key-prefix", "stage": "redaction", "unit": "run", "where": "code/src/strict_json.ts"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 2, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/strict_json.ts"}

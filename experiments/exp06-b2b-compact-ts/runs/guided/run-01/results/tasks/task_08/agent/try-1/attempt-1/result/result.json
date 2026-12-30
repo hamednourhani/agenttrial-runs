@@ -1,0 +1,74 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 2783872,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {},
+        "files_edited": {
+          "ARCHITECTURE.md": 3,
+          "src/domain/allocation.ts": 4,
+          "src/domain/atp.ts": 4,
+          "src/domain/clock.ts": 2,
+          "src/domain/expiry.ts": 3,
+          "src/domain/lots.ts": 5,
+          "src/domain/po_lifecycle.ts": 1,
+          "src/domain/po_release.ts": 1,
+          "src/domain/replenishment.ts": 5,
+          "src/router.ts": 2,
+          "src/state.ts": 3
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 3,
+          "src/domain/allocation.ts": 4,
+          "src/domain/atp.ts": 2,
+          "src/domain/buckets.ts": 1,
+          "src/domain/clock.ts": 1,
+          "src/domain/cross_dock.ts": 1,
+          "src/domain/dates.ts": 1,
+          "src/domain/expiry.ts": 1,
+          "src/domain/freeze.ts": 1,
+          "src/domain/ledger.ts": 1,
+          "src/domain/lots.ts": 5,
+          "src/domain/order_rules.ts": 1,
+          "src/domain/po_lifecycle.ts": 2,
+          "src/domain/po_release.ts": 1,
+          "src/domain/registry.ts": 1,
+          "src/domain/replenishment.ts": 5,
+          "src/domain/uom.ts": 1,
+          "src/domain/vendor_packs.ts": 1,
+          "src/domain/wms.ts": 1,
+          "src/main.ts": 1,
+          "src/protocol.ts": 1,
+          "src/router.ts": 2,
+          "src/state.ts": 2,
+          "src/strict_json.ts": 1,
+          "src/validation.ts": 1
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 29,
+          "list_files": 1,
+          "read_file": 42,
+          "search_files": 5,
+          "write_file": 4
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 27559,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 161736
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.09175813199999999,
+    "steps": 81,
+    "tokens_in": 2857011,
+    "tokens_out": 44261
+  }
+}

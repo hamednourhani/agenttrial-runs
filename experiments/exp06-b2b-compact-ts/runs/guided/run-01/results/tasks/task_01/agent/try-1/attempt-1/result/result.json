@@ -1,0 +1,64 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 749312,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "read_file": 1,
+          "write_file": 1
+        },
+        "files_edited": {
+          "ARCHITECTURE.md": 1,
+          "src/domain/buckets.ts": 1,
+          "src/domain/ledger.ts": 1,
+          "src/domain/receiving.ts": 1,
+          "src/domain/registry.ts": 1,
+          "src/domain/replenishment.ts": 1,
+          "src/domain/uom.ts": 3,
+          "src/domain/wms.ts": 1,
+          "src/main.ts": 1,
+          "src/protocol.ts": 1,
+          "src/router.ts": 1,
+          "src/state.ts": 1,
+          "src/strict_json.ts": 1,
+          "src/validation.ts": 1
+        },
+        "files_read": {
+          "src/domain/ledger.ts": 1,
+          "src/domain/receiving.ts": 1,
+          "src/domain/replenishment.ts": 1,
+          "src/domain/uom.ts": 1,
+          "src/main.ts": 1,
+          "src/strict_json.ts": 2,
+          "src/validation.ts": 1
+        },
+        "missing_paths": {
+          "ARCHITECTURE.md": 1
+        },
+        "tool_calls_by_name": {
+          "edit_file": 2,
+          "list_files": 2,
+          "read_file": 9,
+          "search_files": 1,
+          "write_file": 15
+        },
+        "truncated_responses": 1
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 20317,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 121807
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.054013872,
+    "steps": 29,
+    "tokens_in": 766268,
+    "tokens_out": 37026
+  }
+}

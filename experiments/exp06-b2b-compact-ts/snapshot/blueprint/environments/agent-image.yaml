@@ -1,0 +1,12 @@
+kind: Environment
+version: v1
+name: agent-image
+title: Agent image (needs the network to reach the model provider)
+spec:
+  type: container
+  image: agenttrial-typescript-dev-one-gate-agent:dev
+  limits:
+    cpus: 2
+    memory: 2g
+  build:
+    dockerfile: images/agent/Dockerfile

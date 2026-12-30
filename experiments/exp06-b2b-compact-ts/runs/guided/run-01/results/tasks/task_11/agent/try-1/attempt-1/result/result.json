@@ -1,0 +1,79 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 5186816,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {},
+        "files_edited": {
+          "ARCHITECTURE.md": 5,
+          "src/domain/auth.ts": 1,
+          "src/domain/cross_dock.ts": 4,
+          "src/domain/discrepancies.ts": 3,
+          "src/domain/expiry.ts": 2,
+          "src/domain/lots.ts": 3,
+          "src/domain/outbox.ts": 3,
+          "src/domain/po_lifecycle.ts": 3,
+          "src/domain/receiving.ts": 2,
+          "src/domain/replenishment.ts": 4,
+          "src/domain/rma.ts": 3,
+          "src/domain/settlement.ts": 1,
+          "src/domain/store_receipts.ts": 2,
+          "src/domain/vmi.ts": 3,
+          "src/domain/wms.ts": 2,
+          "src/router.ts": 2,
+          "src/state.ts": 2,
+          "src/validation.ts": 1
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 2,
+          "src/domain/auth.ts": 3,
+          "src/domain/credit.ts": 1,
+          "src/domain/cross_dock.ts": 4,
+          "src/domain/discrepancies.ts": 3,
+          "src/domain/expiry.ts": 2,
+          "src/domain/lots.ts": 2,
+          "src/domain/outbox.ts": 1,
+          "src/domain/po_lifecycle.ts": 4,
+          "src/domain/po_release.ts": 1,
+          "src/domain/receiving.ts": 2,
+          "src/domain/registry.ts": 1,
+          "src/domain/replenishment.ts": 3,
+          "src/domain/rma.ts": 2,
+          "src/domain/store_receipts.ts": 2,
+          "src/domain/vmi.ts": 2,
+          "src/domain/wms.ts": 2,
+          "src/main.ts": 1,
+          "src/protocol.ts": 1,
+          "src/router.ts": 2,
+          "src/state.ts": 3,
+          "src/strict_json.ts": 1,
+          "src/validation.ts": 2
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 44,
+          "list_files": 1,
+          "read_file": 47,
+          "search_files": 3,
+          "write_file": 2
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 14081,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 139273
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.08826939600000001,
+    "steps": 97,
+    "tokens_in": 5263979,
+    "tokens_out": 28333
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "Stage",
+  "version": "v1",
+  "name": "smoke",
+  "title": "Smoke check: does the TypeScript (Node.js 24, types stripped, no build step) program build?",
+  "spec": {
+    "environment": "checks-image",
+    "timeout_seconds": 900,
+    "run": {
+      "command": [
+        "python3",
+        "/opt/stage/check.py",
+        "smoke"
+      ],
+      "env": {
+        "TIMEOUT_SECONDS": "120"
+      }
+    }
+  }
+}

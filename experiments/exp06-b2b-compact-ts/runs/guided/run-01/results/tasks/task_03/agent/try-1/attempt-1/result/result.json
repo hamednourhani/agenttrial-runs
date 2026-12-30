@@ -1,0 +1,60 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 313600,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {},
+        "files_edited": {
+          "ARCHITECTURE.md": 3,
+          "src/domain/allocation.ts": 1,
+          "src/domain/buckets.ts": 1,
+          "src/domain/transfers.ts": 1,
+          "src/router.ts": 2,
+          "src/state.ts": 2
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 1,
+          "src/domain/allocation.ts": 1,
+          "src/domain/buckets.ts": 1,
+          "src/domain/freeze.ts": 1,
+          "src/domain/ledger.ts": 1,
+          "src/domain/reconciliation.ts": 1,
+          "src/domain/registry.ts": 1,
+          "src/domain/replenishment.ts": 1,
+          "src/domain/transfers.ts": 1,
+          "src/domain/uom.ts": 1,
+          "src/domain/wms.ts": 1,
+          "src/main.ts": 1,
+          "src/protocol.ts": 1,
+          "src/router.ts": 2,
+          "src/state.ts": 2,
+          "src/validation.ts": 1
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 8,
+          "list_files": 1,
+          "read_file": 18,
+          "search_files": 1,
+          "write_file": 2
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 7732,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 52941
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.0258075,
+    "steps": 30,
+    "tokens_in": 335257,
+    "tokens_out": 14524
+  }
+}

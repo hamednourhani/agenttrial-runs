@@ -1,0 +1,13 @@
+kind: Environment
+version: v1
+name: checks-image
+title: Checks image (TypeScript (Node.js 24, types stripped, no build step); no network)
+spec:
+  type: container
+  image: agenttrial-typescript-dev-one-gate-checks:dev
+  tmp_exec: true
+  limits:
+    cpus: 2
+    memory: 2g
+  build:
+    dockerfile: images/checks/Dockerfile
