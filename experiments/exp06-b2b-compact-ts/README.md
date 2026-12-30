@@ -4,7 +4,7 @@
 > **Version.** This run was made with agenttrial 1.0.0. It can be read, resumed and forked with agenttrial 1.0.x.
 > The reports and files here are plain text and need no tool to read.
 
-Controlled **cross-language replication** of the Python `hints-only-with-map` finding from [`exp03-b2b-known-roadmap-py`](../exp03-b2b-known-roadmap-py/README.md) in **TypeScript (Node.js 24, erasable types, no build step)** using the [`codebase-decay-b2b-retail-ts-compact-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-ts-compact-v1) suite ([PR #12](https://github.com/hamednourhani/agenttrial-suites/pull/12), `suite_sha256`: `dc2b7df640d4`) on the [`typescript-dev-one-gate`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/longitudinal/typescript-dev-one-gate) blueprint.
+Controlled **cross-language replication** of the Python `hints-only-with-map` finding from [`exp03-b2b-known-roadmap-py`](../exp03-b2b-known-roadmap-py/README.md) in **TypeScript (Node.js 24, erasable types, no build step)** using the [`codebase-decay-b2b-retail-ts-compact-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-ts-compact-v1) suite (`suite_sha256`: `dc2b7df640d4`) on the [`typescript-dev-one-gate`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/longitudinal/typescript-dev-one-gate) blueprint.
 
 In [`exp03-b2b-known-roadmap-py`](../exp03-b2b-known-roadmap-py/README.md), adding 4 lightweight structure hints plus a living `ARCHITECTURE.md` (`hints-only-with-map`) produced `31` cohesive Python modules at `+7.5%` cost vs. blind `exp02:unguided` (`$0.3203` vs. `$0.2980` off-peak) and `-31.7%` vs. the heavy 83-line `exp02:guided` guide. This experiment tests whether that **same minimal guide** delivers modular structure at near-baseline cost in **TypeScript** speaking JSON lines over stdin/stdout.
 
@@ -207,7 +207,7 @@ xychart-beta horizontal
 | Field | Value |
 | --- | --- |
 | **Runner** | `agenttrial==1.0.0` |
-| **Suite snapshot** | [`codebase-decay-b2b-retail-ts-compact-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-ts-compact-v1) ([PR #12](https://github.com/hamednourhani/agenttrial-suites/pull/12), `suite_sha256: dc2b7df640d4`) - full hashes in [`provenance.yaml`](provenance.yaml) |
+| **Suite snapshot** | [`codebase-decay-b2b-retail-ts-compact-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-ts-compact-v1) (`agenttrial-suites` @ `29c0567`, `suite_sha256: dc2b7df640d4`) - full hashes in [`provenance.yaml`](provenance.yaml) |
 | **Blueprint** | [`typescript-dev-one-gate`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/longitudinal/typescript-dev-one-gate) |
 | **Model** | `deepseek-flash` -> `DeepSeek-V4.1-Flash-1214` (checked `2026-12-30 UTC`) |
 | **Pricing table (USD / 1M)** | Uniform Wednesday peak table: `$0.30` uncached · `$0.006` cached · `$1.20` output (off-peak equiv = `peak / 2`) |
