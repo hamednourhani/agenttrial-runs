@@ -1,0 +1,66 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 1584512,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "edit_file": 1
+        },
+        "files_edited": {
+          "ARCHITECTURE.md": 4,
+          "src/main/java/App.java": 2,
+          "src/main/java/AtpModule.java": 1,
+          "src/main/java/DcTransferModule.java": 3,
+          "src/main/java/IsoDate.java": 1,
+          "src/main/java/LotModule.java": 2,
+          "src/main/java/PurchasingModule.java": 1,
+          "src/main/java/ReceivingModule.java": 2,
+          "src/main/java/StockLedger.java": 1
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 3,
+          "build.gradle": 1,
+          "src/main/java/ApiException.java": 1,
+          "src/main/java/App.java": 2,
+          "src/main/java/AtpModule.java": 1,
+          "src/main/java/CatalogModule.java": 1,
+          "src/main/java/DcTransferModule.java": 3,
+          "src/main/java/FairShareModule.java": 1,
+          "src/main/java/Json.java": 2,
+          "src/main/java/LedgerModule.java": 1,
+          "src/main/java/LotModule.java": 3,
+          "src/main/java/PurchasingModule.java": 3,
+          "src/main/java/ReceivingModule.java": 2,
+          "src/main/java/ReconciliationModule.java": 1,
+          "src/main/java/Req.java": 1,
+          "src/main/java/StockLedger.java": 1,
+          "src/main/java/Units.java": 1,
+          "src/main/java/WmsModule.java": 1
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 15,
+          "list_files": 1,
+          "read_file": 29,
+          "write_file": 3
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 13833,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 97545
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.050118671999999996,
+    "steps": 48,
+    "tokens_in": 1624424,
+    "tokens_out": 23865
+  }
+}

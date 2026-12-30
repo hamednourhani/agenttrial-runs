@@ -1,0 +1,40 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 2002304,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "search_files": 1
+        },
+        "files_edited": {
+          "src/main/java/Main.java": 20
+        },
+        "files_read": {
+          "src/main/java/Main.java": 12
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 20,
+          "read_file": 12,
+          "search_files": 3
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 21389,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 137953
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.067566024,
+    "steps": 35,
+    "tokens_in": 2056482,
+    "tokens_out": 32749
+  }
+}

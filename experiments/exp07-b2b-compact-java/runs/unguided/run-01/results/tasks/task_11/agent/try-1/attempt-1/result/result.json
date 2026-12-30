@@ -1,0 +1,44 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 1668864,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "search_files": 1
+        },
+        "files_edited": {
+          "src/main/java/Main.java": 25
+        },
+        "files_read": {
+          "build.gradle": 1,
+          "src/main/java/Json.java": 1,
+          "src/main/java/JsonParser.java": 1,
+          "src/main/java/Main.java": 17
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 25,
+          "list_files": 1,
+          "read_file": 20,
+          "search_files": 5
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 13878,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 95107
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.057172884,
+    "steps": 51,
+    "tokens_in": 1731887,
+    "tokens_out": 23544
+  }
+}

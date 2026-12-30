@@ -1,0 +1,13 @@
+{
+  "details": {
+    "files_by_extension": {
+      ".gradle": 1,
+      ".java": 26,
+      ".md": 1
+    },
+    "total_files": 28,
+    "total_lines": 4715
+  },
+  "status": "pass",
+  "summary": "metrics collected"
+}
