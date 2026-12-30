@@ -1,6 +1,6 @@
 # `exp01-b2b-py` - 3-Arm Analysis (`unguided`, `guided`, `guided-v2`)
 
-> **Made with agenttrial 0.1.0.** Open, resume or fork it with agenttrial 0.7.x (`pip install "agenttrial>=0.7,<1"`). agenttrial 1.0 recognizes this run, names the version, and refuses to read it.
+> **Version note.** This run was made with agenttrial 0.1.0. It can **not** be run, resumed or forked with agenttrial 1.0, which refuses it and names this version. It can be read, resumed and forked with agenttrial 0.7.0 (or a later 0.7.x patch): `pip install "agenttrial>=0.7,<1"`. The reports and files here are plain text and need no tool to read.
 
 ## Overview & Arms
 

@@ -1,6 +1,6 @@
 # `exp03-b2b-known-roadmap-py` — Context & Guide Factor Screen (`T01..T11`)
 
-> **Made with agenttrial 0.3.0.** Open, resume or fork it with agenttrial 0.7.x (`pip install "agenttrial>=0.7,<1"`). agenttrial 1.0 recognizes this run, names the version, and refuses to read it.
+> **Version note.** This run was made with agenttrial 0.3.0. It can **not** be run, resumed or forked with agenttrial 1.0, which refuses it and names this version. It can be read, resumed and forked with agenttrial 0.7.0 (or a later 0.7.x patch): `pip install "agenttrial>=0.7,<1"`. The reports and files here are plain text and need no tool to read.
 
 Controlled **follow-up** to [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/README.md) on the exact same frozen [`codebase-decay-b2b-retail-py-compact`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-py-compact) suite snapshot (`7bf00e1ab109`), same model (`deepseek-flash` → `DeepSeek-V4.1-Flash-1214`), same Sunday off-peak pricing, and identical operational limits.
 
