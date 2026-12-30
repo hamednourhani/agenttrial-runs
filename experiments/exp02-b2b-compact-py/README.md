@@ -1,5 +1,10 @@
 # `exp02-b2b-compact-py` — Compact B2B Retail Baseline (`unguided` vs. `guided`)
 
+> [!NOTE]
+> **Version.** This run was made with agenttrial 0.3.0. It cannot be run, resumed or forked with agenttrial 1.0, which refuses it and names this version.
+> It can be read, resumed and forked with agenttrial 0.7.0 (or a later 0.7.x patch): `pip install "agenttrial>=0.7,<1"`.
+> The reports and files here are plain text and need no tool to read.
+
 Baseline run on [`codebase-decay-b2b-retail-py-compact`](https://github.com/hamednourhani/agenttrial-suites/tree/main/codebase-decay-b2b-retail-py-compact) (`23` tasks, `68` active scenarios) using `agenttrial v0.3.0` and `deepseek-flash` (`DeepSeek-V4.1-Flash-1214`, off-peak pricing). Both arms ran sequentially from one frozen snapshot (`7bc629c`), differing only in `guided_v2_guide.md`.
 
 **Artifacts:** [`REPORT.md`](REPORT.md) (verbatim runner output) · [`run-log.jsonl`](run-log.jsonl) (`147` `v2` events) · [`treatments/`](treatments/) · [`code/`](code/) · [`history/`](history/) (git bundles & SHA index)

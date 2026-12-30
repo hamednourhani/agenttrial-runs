@@ -1,5 +1,10 @@
 # `exp04-b2b-pro-fork-py` — Late-Decay Model Scaling (`deepseek-flash` vs. `deepseek-v4-pro`, `@task_17` Fork)
 
+> [!NOTE]
+> **Version.** This run was made with agenttrial 0.5.0. It cannot be run, resumed or forked with agenttrial 1.0, which refuses it and names this version.
+> It can be read, resumed and forked with agenttrial 0.7.0 (or a later 0.7.x patch): `pip install "agenttrial>=0.7,<1"`.
+> The reports and files here are plain text and need no tool to read.
+
 Standalone follow-up to [`exp02-b2b-compact-py`](../exp02-b2b-compact-py/) (**Backlog #6**) testing whether a larger reasoning model flips the monolith vs. modular cost/reliability trade-off once the codebase is already large and cross-cutting. All 4 arms were **forked from `exp02-b2b-compact-py` at `task_17`** and executed **only `task_18..task_19`** (`60/60` cumulative active scenarios) using identical `agenttrial v0.4.0` settings (`reasoning_effort=low`, `32k` response cap, `40M` task token cap).
 
 **Artifacts:** [`REPORT.md`](REPORT.md) (verbatim `agenttrial v0.5.0` output) · [`run-log.jsonl`](run-log.jsonl) (`29` `v2` events) · [`treatments/`](treatments/) (`treatment/v4` with `forked_from.experiment_id: "exp02-b2b-compact-py"`) · [`code/`](code/) (code at `task_19`) · [`history/`](history/) (git bundles & SHA index)
