@@ -1,0 +1,64 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 2080640,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {
+          "search_files": 1
+        },
+        "files_edited": {
+          "ARCHITECTURE.md": 4,
+          "src/main/java/App.java": 2,
+          "src/main/java/AtpModule.java": 3,
+          "src/main/java/CrossDockModule.java": 1,
+          "src/main/java/PurchasingModule.java": 6,
+          "src/main/java/ReceivingModule.java": 2,
+          "src/main/java/StockLedger.java": 1,
+          "src/main/java/WmsModule.java": 2
+        },
+        "files_read": {
+          "ARCHITECTURE.md": 1,
+          "src/main/java/ApiException.java": 1,
+          "src/main/java/App.java": 2,
+          "src/main/java/AtpModule.java": 2,
+          "src/main/java/CatalogModule.java": 1,
+          "src/main/java/CrossDockModule.java": 1,
+          "src/main/java/IsoDate.java": 1,
+          "src/main/java/Json.java": 2,
+          "src/main/java/LotModule.java": 1,
+          "src/main/java/PurchasingModule.java": 6,
+          "src/main/java/ReceivingModule.java": 2,
+          "src/main/java/Req.java": 1,
+          "src/main/java/StockLedger.java": 1,
+          "src/main/java/StoreReceiptModule.java": 1,
+          "src/main/java/Units.java": 1,
+          "src/main/java/WmsModule.java": 3
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 20,
+          "list_files": 1,
+          "read_file": 27,
+          "search_files": 6,
+          "write_file": 1
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 15691,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 111012
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cost": 0.060033239999999995,
+    "steps": 55,
+    "tokens_in": 2132090,
+    "tokens_out": 26762
+  }
+}

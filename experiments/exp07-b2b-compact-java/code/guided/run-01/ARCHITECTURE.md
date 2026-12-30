@@ -1,0 +1,150 @@
+# ARCHITECTURE
+
+Single-process, in-memory Java 21 CLI: one JSON request per stdin line, one JSON response per stdout line. No files, no network, no third-party libraries.
+
+## Module Map
+
+- `build.gradle` -> Gradle build (java plugin only, offline-friendly).
+- `src/main/java/Main.java` -> entry point; stdin line loop, writes/flushes one response line per request.
+- `src/main/java/App.java` -> thin routing layer; `op` -> domain handler, renders `ok`/`data` or `ok`/`error` and never crashes.
+- `src/main/java/Json.java` -> self-contained JSON parser/serializer (keeps number literal text for strict-integer checks).
+- `src/main/java/ApiException.java` -> shared error type + error code constants.
+- `src/main/java/Req.java` -> shared request validation boundary (non-empty strings, strict integral numbers, lists, nested objects).
+- `src/main/java/Units.java` -> UOM validation and EACH/CASE/PALLET conversion to Each.
+- `src/main/java/IsoDate.java` -> strict 10-char "YYYY-MM-DD" calendar-date validation, chronological compare and calendar-day arithmetic.
+- `src/main/java/CatalogModule.java` -> master data (supplier, dc, store, sku), vendor pack registry, SKU order rules (order multiple + supplier MOQs), UOM conversion lookup, store default `credit_limit`.
+- `src/main/java/CreditModule.java` -> per-`(store_id, supplier_id)` credit buckets: limit overrides, cumulative usage, atomic headroom checks and floored refunds (`set_supplier_credit` / `get_supplier_credit`).
+- `src/main/java/StockLedger.java` -> append-only double-entry ledger, bucket balances (materialized), ledger replay totals, movement id registry.
+- `src/main/java/ReconciliationModule.java` -> balance drift injection, reconciliation with SKU-location freeze registry, projection rebuild.
+- `src/main/java/RoutingModule.java` -> store-to-DC affinity priority lists and eligible (non-frozen) DC selection.
+- `src/main/java/LedgerModule.java` -> stock-in / stock-out / balance / export operations.
+- `src/main/java/PurchasingModule.java` -> store replenishment PO submission (credit, routing, freeze guards, atomic reserve, deterministic split/backorder children) and PO lookup.
+- `src/main/java/ReceivingModule.java` -> supplier POs (create/acknowledge) and DC dock receiving (GRN).
+- `src/main/java/WmsModule.java` -> WMS dispatch ingestion with event_id/idempotency_key idempotency; owns dispatch shipment ids and pending out-of-order receipts.
+- `src/main/java/StoreReceiptModule.java` -> store receipt ingestion (normal and out-of-order) with event_id/idempotency_key idempotency.
+- `src/main/java/DiscrepancyModule.java` -> store discrepancy receipts (good / damaged / short) into store on-hand and `LOSS:UNSELLABLE`.
+- `src/main/java/RmaModule.java` -> reverse logistics: create RMA into DC quarantine, dispose (RESTOCK / RETURN_TO_VENDOR) and reverse store credit.
+- `src/main/java/DcTransferModule.java` -> inter-DC stock transfers through the `IN_TRANSIT_INTER_DC` bucket (initiate/complete/get).
+- `src/main/java/FairShareModule.java` -> tier-weighted fair-share rationing of DC available stock across competing stores.
+- `src/main/java/LotModule.java` -> lot registry with expiry dates: lot receipts, FEFO eligible-lot reservation, expired-lot quarantine to `LOSS:EXPIRED`.
+- `src/main/java/AtpModule.java` -> read-only cross-echelon available-to-promise synthesis (ledger, supplier POs, transfers, backorders, lots).
+- `src/main/java/CrossDockModule.java` -> dock-to-staging cross-docking of inbound deliveries onto BACKORDERED store POs, plus cross-dock ATP.
+- `src/main/java/BusinessClock.java` -> single monotonic ISO date ("today"); optional as_of_date defaulting and TTL arithmetic helpers.
+- `src/main/java/ClockModule.java` -> `set_clock` / `get_clock` / `advance_clock`, including the deterministic reservation expiry sweep.
+- `src/main/java/PoLifecycleModule.java` -> `cancel_po` / `amend_po` and the shared reservation-release primitive used by expiry.
+- `src/main/java/AuthModule.java` -> cross-cutting optional `actor` parsing and the operation permission matrix, enforced before any handler runs.
+- `src/main/java/VmiModule.java` -> vendor-managed inventory: VMI configs, store consumption reporting and consumption-capped replenishment POs.
+- `src/main/java/OutboxModule.java` -> append-only, gap-free event outbox (`get_outbox` / `ack_outbox`) and the read-side settlement summary (`get_settlement`).
+
+## Operation Index
+
+- `register_supplier` -> `CatalogModule.registerSupplier`
+- `register_dc` -> `CatalogModule.registerDc`
+- `register_store` -> `CatalogModule.registerStore`
+- `register_sku` -> `CatalogModule.registerSku`
+- `register_vendor_pack` -> `CatalogModule.registerVendorPack`
+- `set_sku_order_rules` -> `CatalogModule.setSkuOrderRules`
+- `convert_uom` -> `CatalogModule.convertUom`
+- `get_entity` -> `CatalogModule.getEntity`
+- `stock_in` -> `LedgerModule.stockIn`
+- `stock_out` -> `LedgerModule.stockOut`
+- `get_balance` -> `LedgerModule.getBalance`
+- `export_ledger` -> `LedgerModule.exportLedger`
+- `submit_po` -> `PurchasingModule.submitPo`
+- `get_po` -> `PurchasingModule.getPo`
+- `create_supplier_po` -> `ReceivingModule.createSupplierPo`
+- `acknowledge_supplier_po` -> `ReceivingModule.acknowledgeSupplierPo`
+- `receive_supplier_goods` -> `ReceivingModule.receiveSupplierGoods`
+- `ingest_wms_dispatch` -> `WmsModule.ingestWmsDispatch`
+- `ingest_store_receipt` -> `StoreReceiptModule.ingestStoreReceipt`
+- `record_store_discrepancy_receipt` -> `DiscrepancyModule.recordStoreDiscrepancyReceipt`
+- `create_rma` -> `RmaModule.createRma`
+- `dispose_rma` -> `RmaModule.disposeRma`
+- `inject_balance_drift` -> `ReconciliationModule.injectBalanceDrift`
+- `reconcile_sku` -> `ReconciliationModule.reconcileSku`
+- `rebuild_projection` -> `ReconciliationModule.rebuildProjection`
+- `set_store_dc_affinity` -> `RoutingModule.setStoreDcAffinity`
+- `initiate_dc_transfer` -> `DcTransferModule.initiateDcTransfer`
+- `complete_dc_transfer` -> `DcTransferModule.completeDcTransfer`
+- `get_transfer` -> `DcTransferModule.getTransfer`
+- `allocate_fair_share` -> `FairShareModule.allocateFairShare`
+- `receive_lot` -> `LotModule.receiveLot`
+- `reserve_fefo_po` -> `LotModule.reserveFefoPo`
+- `quarantine_expired_lots` -> `LotModule.quarantineExpiredLots`
+- `get_atp` -> `AtpModule.getAtp`
+- `receive_cross_dock` -> `CrossDockModule.receiveCrossDock`
+- `get_cross_dock_atp` -> `CrossDockModule.getCrossDockAtp`
+- `cancel_po` -> `PoLifecycleModule.cancelPo`
+- `amend_po` -> `PoLifecycleModule.amendPo`
+- `release_allocation` -> `FairShareModule.releaseAllocation`
+- `set_clock` -> `ClockModule.setClock`
+- `get_clock` -> `ClockModule.getClock`
+- `advance_clock` -> `ClockModule.advanceClock`
+- `set_vmi_config` -> `VmiModule.setVmiConfig`
+- `report_store_consumption` -> `VmiModule.reportStoreConsumption`
+- `vmi_replenish` -> `VmiModule.vmiReplenish`
+- `set_supplier_credit` -> `CreditModule.setSupplierCredit`
+- `get_supplier_credit` -> `CreditModule.getSupplierCredit`
+- `get_outbox` -> `OutboxModule.getOutbox`
+- `ack_outbox` -> `OutboxModule.ackOutbox`
+- `get_settlement` -> `OutboxModule.getSettlement`
+
+## Core Invariants & Key Decisions
+
+- Strict integral values: only `Json.JsonNumber` whose raw literal has no `.`/`e`/`E` and fits a `long` is accepted; booleans, strings, null and floats (even `100.0`) are rejected (`Req.strictLong`).
+- Identifier strings are trimmed before validation/storage/lookup; empty-after-trim is rejected.
+- Buckets: `EXTERNAL_VENDOR`, `DC:<dc_id>:AVAILABLE`, `DC:<dc_id>:RESERVED`, `DC:<dc_id>:QUARANTINE`, `DC:<dc_id>:INBOUND_DOCK`, `DC:<dc_id>:OUTBOUND_STAGING`, `STORE:<store_id>:ON_HAND`, `IN_TRANSIT`, `IN_TRANSIT_INTER_DC`, `OUTBOUND_CONSUMED`, `LOSS:UNSELLABLE`, `VENDOR_CREDIT:<supplier_id>` (`StockLedger` factories).
+- Ledger history is append-only; movements are never edited or deleted and balances are derived by applying each movement at append time.
+- Movement ids are globally unique: caller-supplied ids are rejected on collision, internal ids come from `StockLedger.nextAutoMovementId()` (prefixed `AUTO-MOV-`, skips any used id).
+- All-or-nothing operations (submit_po, receive_supplier_goods, ingest_wms_dispatch) validate fully before touching ledger, credit, or stored state.
+- Store credit is held per `(store_id, supplier_id)` bucket (`CreditModule`): a bucket's limit is the store's registered `credit_limit` until `set_supplier_credit` overrides it (`credit_used` is untouched); all buckets of a store start at `credit_used = 0`.
+- A PO line's supplier is `line.supplier_id` when provided, else the SKU's registered default `supplier_id`; multi-line POs sum cost per supplier and check every touched bucket's headroom atomically before charging any bucket (with `allow_split`, the full requested cost per supplier is checked but only the immediately reserved portion per supplier is charged).
+- Every reservation path charges its own bucket: `submit_po`/`amend_po` per line supplier, `reserve_fefo_po` (optional `supplier_id`, else SKU default), `receive_cross_dock` the SPO's supplier, `vmi_replenish` the config supplier. Each PO records its per-supplier charge and per-`(sku, supplier)` line attribution in `PurchasingModule` side registries so refunds hit the exact buckets charged.
+- Every refund path (`cancel_po`, `amend_po`, clock expiry, `dispose_rma`) returns money to the bucket(s) originally charged, floored at `0`; `dispose_rma` refunds the RMA SKU's default supplier bucket and reports `store_credit_used` as the sum of `credit_used` across all of that store's suppliers.
+- Only successful WMS dispatches are cached (under both `event_id` and `idempotency_key`) and replays return the original response data verbatim.
+- Response payloads always use `long`/int values so JSON output never contains decimals.
+- Drift simulation mutates only materialized balances (`StockLedger.setBalance`); the ledger stays append-only and `replayedBalance` derives truth from movements.
+- Reconciliation compares materialized vs replayed for `DC:<dc>:AVAILABLE` and `DC:<dc>:RESERVED`; any divergence freezes the `(dc_id, sku_id)` location, blocking `submit_po` there (`INVALID_STATE`) until `rebuild_projection`.
+- `dc_id` on `submit_po` is optional: when omitted/null, `RoutingModule` picks from the store affinity list (non-frozen, fully fulfillable for default; largest immediate fill for `allow_split`); no affinity configured is a `VALIDATION_ERROR`.
+- Inter-DC transfers move stock `DC:<from>:AVAILABLE` -> `IN_TRANSIT_INTER_DC` on initiate and `IN_TRANSIT_INTER_DC` -> `DC:<to>:AVAILABLE` on complete; transfers are single-use (COMPLETED cannot be re-completed) and both endpoints honour the `(dc_id, sku_id)` freeze registry (`INVALID_STATE`).
+- Fair-share allocation converts every request to Each, distributes scarce stock in whole-Each rounds proportional to tier weight (FLAGSHIP 3 / STANDARD 2 / OUTLET 1) against the pool at round start, then hands leftover single Each units to unsatisfied stores by `(-tier_weight, store_id)`; successful grants move `DC:<dc>:AVAILABLE` -> `DC:<dc>:RESERVED`.
+- `allow_split` is a strict optional boolean (absent -> `false`, present must be `true`/`false`); splits produce `"<po_id>-A"` (RESERVED) and `"<po_id>-B"` (BACKORDERED) children with the root `po_id` in `SPLIT` status; only immediate stock moves and only immediate cost is charged.
+- `LOSS:EXPIRED` is the bucket for expiry write-offs; dates are strict 10-char `YYYY-MM-DD` real calendar days (`IsoDate`), never trimmed.
+- A lot is expired iff `expiry_date <= as_of_date`; only lots with `expiry_date > as_of_date` and `available_each > 0` are FEFO-eligible (earliest expiry first, ties by `lot_id` ascending).
+- Lots are keyed globally by `lot_id`; lot operations are atomic (the whole FEFO plan is validated before any ledger/lot/credit/PO change) and never reserve untracked stock.
+- `reserve_fefo_po` registers its PO in the shared `PurchasingModule` registry (status `RESERVED`, `lines=[{sku_id, quantity_each}]`), so `get_po` and `ingest_wms_dispatch` work unchanged; `po_id` is unique across that registry.
+- `get_atp` is strictly read-only: `available_each` = ledger `AVAILABLE` balance minus `available_each` of lots expired on `as_of_date`; `net_atp_each` = available + inbound supplier POs (CREATED/ACKNOWLEDGED/PARTIALLY_RECEIVED) + in-transit inter-DC transfers - backordered POs; expired lots are hidden from `lots`.
+- Store receipts converge regardless of arrival order: `DISPATCHED` receipts move `IN_TRANSIT` -> `STORE:<store>:ON_HAND`; a receipt for a `RESERVED` PO appends nothing and sets `RECEIPT_PENDING_DISPATCH`, and the later dispatch runs both legs (reserved -> in transit -> store) to `DELIVERED`; `IN_TRANSIT` never goes negative.
+- `ingest_store_receipt` and `ingest_wms_dispatch` keep separate idempotency caches (both `event_id` and `idempotency_key`, successes only); replays return the original data verbatim.
+- Discrepancy receipts conserve units: `good_each` to store on-hand, `damaged_each + short_each` to `LOSS:UNSELLABLE`; only positive legs are appended; PO becomes `DELIVERED_WITH_DISCREPANCY` iff loss > 0.
+- RMAs move `STORE:<store>:ON_HAND` -> `DC:<dc>:QUARANTINE`; `RESTOCK` (freeze-guarded) returns units to `DC:<dc>:AVAILABLE`, `RETURN_TO_VENDOR` to `VENDOR_CREDIT:<supplier_id>`; disposal refunds the RMA SKU's default supplier credit bucket (floored at 0) and reports `store_credit_used` as the sum of `credit_used` over all suppliers of that store.
+- Vendor pack resolution (`CatalogModule.resolvePack`): omitted/null `supplier_id` -> SKU default `(units_per_case, cases_per_pallet)`; a provided `supplier_id` must be the SKU default supplier or a registered vendor pack for `(sku_id, supplier_id)`, otherwise the request is rejected before any state/ledger change. Vendor packs cannot be registered for the SKU's default supplier or twice for the same pair (`DUPLICATE`).
+- Operations honouring the vendor pack override: `convert_uom`, `receive_lot`, `reserve_fefo_po`, `submit_po`/`amend_po` lines; `create_supplier_po` / `receive_supplier_goods` always use the supplier PO's own `supplier_id` pack.
+- SKU order rules (`CatalogModule.Sku`): `order_multiple_each` defaults to 1, per-`(sku, supplier)` `moq_each` defaults to 1; `set_sku_order_rules` updates either setting while preserving the other and returns `{sku_id, order_multiple_each, supplier_moqs}`.
+- `order_multiple_each` enforcement: `submit_po` aggregated per-SKU totals (and `reserve_fefo_po` / each `allocate_fair_share` request) must be exact multiples; with `allow_split`, immediate fill is floored to a whole multiple (`immediate = (min(max(0,available), requested) // mult) * mult`, affinity `selectMaxFill` compares those floored sums); fair-share allocates in whole `mult` units (`pool_units = available // mult`, `req_units = requested // mult`) and any leftover `< mult` stays in `DC:<dc>:AVAILABLE`.
+- `create_supplier_po` enforces supplier PO rules on the converted `ordered_each`: it must be `>= moq_each` for `(sku_id, supplier_id)` and an exact multiple of that supplier's `units_per_case` (whole supplier cases only); failures reject atomically.
+- Cross-docking (`receive_cross_dock`) appends exactly two movements, `EXTERNAL_VENDOR` -> `DC:<dc>:INBOUND_DOCK` then `DC:<dc>:INBOUND_DOCK` -> `DC:<dc>:OUTBOUND_STAGING`; `DC:<dc>:AVAILABLE` is never touched. GRN ids are shared with `receive_supplier_goods`, and SPO settlement (received_each/status) uses the same supplier PO registry.
+- Cross-dock targets must be `BACKORDERED` POs at the SPO's DC with exactly one line for the SPO's SKU and a non-frozen `(dc_id, sku_id)`. Full cross-dock (`quantity_each == line.quantity_each`) flips the target PO to `STAGED` (`staged_po_id = target_po_id`, `remaining_backorder_each = 0`); a partial one creates child `"<target>-CD-<n>"` (STAGED, n starting at 1 per target) and shrinks the target line, keeping it `BACKORDERED` with `total_cost = remaining * unit_price`.
+- PO unit prices are kept in a side registry in `PurchasingModule` (not in the PO payload) so cross-docking can price the staged PO and the credit charge without changing `get_po`'s shape.
+- `ingest_wms_dispatch` accepts `STAGED` POs, moving each line `DC:<dc>:OUTBOUND_STAGING` -> `IN_TRANSIT`; idempotency caches and response shape are unchanged.
+- `get_cross_dock_atp` reports non-expired `available_each` (AVAILABLE minus lots expired on `as_of_date`), `staged_each` (OUTBOUND_STAGING), `inbound_dock_each` (INBOUND_DOCK) and the same `net_atp_each` formula as `get_atp` (staged stock excluded).
+- Side state never enters the PO payload: unit prices, split parent/child links (`linkChild`), FEFO-lot markers and per-PO `expires_at` live in registries inside `PurchasingModule`, so `get_po`'s shape is unchanged.
+- `cancel_po` is allowed only from `RESERVED`, `STAGED`, `BACKORDERED`, `SPLIT`, `PARTIALLY_CANCELLED`; everything else (including a second cancel) is `INVALID_STATE` with zero side effects. `RESERVED` returns `DC:<dc>:RESERVED` -> `AVAILABLE` (+ FEFO lot restore), `STAGED` returns `OUTBOUND_STAGING` -> `AVAILABLE`, `BACKORDERED` moves nothing; `RESERVED`/`STAGED` refund the exact `(store, supplier)` bucket(s) the PO charged (floored at 0).
+- Cancelling a `SPLIT`/`PARTIALLY_CANCELLED` root cascade-cancels every non-cancelled child atomically (any uncancellable child rejects the whole request). Cancelling a child refreshes the root to `CANCELLED` when all children are `CANCELLED`, else `PARTIALLY_CANCELLED`.
+- `amend_po` is decrease-only on a `RESERVED` non-FEFO leaf PO: new SKUs, increases, non-multiples, a zero resulting total and a zero net reduction are all rejected atomically; omitted SKUs drop to 0 and zero-quantity lines disappear, keeping existing SKU order; the shrink is attributed to the PO's recorded per-supplier lines (first-seen supplier order) so each bucket is refunded exactly its released quantity * unit price.
+- `CreditModule.set_supplier_credit` requires an `ADMIN`/`SYSTEM` actor, registered `store_id` + `supplier_id` and a strict int `credit_limit >= 0`; `get_supplier_credit` is read-only (actor ignored) and returns `credit_limit`, `credit_used` and `available_credit = credit_limit - credit_used`.
+- Reservation TTLs (`ttl_days`, strict int >= 1, requires a set clock) store `expires_at = current_clock + ttl_days`; on a split the TTL attaches to the `RESERVED` child `-A` only.
+- The business clock is monotonic (`set_clock` and `advance_clock` reject backwards moves); only `advance_clock` sweeps expiries, in `(expires_at, id)` order across RESERVED POs and active allocations, using the same release semantics as `cancel_po` plus `EXPIRED` status (and root status refresh: all-EXPIRED -> `EXPIRED`, all-CANCELLED -> `CANCELLED`, else `PARTIALLY_CANCELLED`).
+- `as_of_date` is optional on `reserve_fefo_po`, `quarantine_expired_lots`, `get_cross_dock_atp` and `get_atp`: explicit wins, otherwise the clock date; the first three reject when both are unset, while `get_atp` keeps the legacy no-expiry-filter behaviour when the clock is unset.
+- Fair-share allocations keep their granted store slices so `release_allocation` (and clock expiry) can move them back from `DC:<dc>:RESERVED` to `DC:<dc>:AVAILABLE`; unknown ids are `NOT_FOUND`, already released/expired ones are `INVALID_STATE`.
+- "Active reservation" means PO status exactly `RESERVED`: `RECEIPT_PENDING_DISPATCH`, `DISPATCHED`, `CANCELLED` and `EXPIRED` POs never expire and `ingest_wms_dispatch` rejects new events for the last two (cached replays of successful events are unaffected).
+- Actor authorization (`AuthModule.enforce`) runs in `App.handleLine` after op lookup and before the handler, so unauthorized or malformed-actor requests have zero ledger/credit/state side effects; read-only ops ignore `actor`. Absent/`null` actor defaults to `SYSTEM`. Actor shape/type errors are `VALIDATION_ERROR`; disallowed actors or mismatched scopes are `FORBIDDEN`.
+- Permission matrix: `SYSTEM`/`ADMIN` allow everything; `STORE` only `submit_po`, `reserve_fefo_po`, `cancel_po`, `amend_po`, `ingest_store_receipt`, `create_rma`, `report_store_consumption` when `actor.id` equals the request `store_id` or the target PO's `store_id`; `SUPPLIER` only `create_supplier_po`, `acknowledge_supplier_po`, `receive_supplier_goods`, `receive_cross_dock`, `vmi_replenish` when `actor.id` equals the request `supplier_id` or the SPO's `supplier_id`; `WMS` only `ingest_wms_dispatch`, `ingest_store_receipt`, `stock_in`, `stock_out`, `receive_lot`, `quarantine_expired_lots`, `initiate_dc_transfer`, `complete_dc_transfer`; every other mutating op is `ADMIN`/`SYSTEM` only.
+- VMI configs are keyed by `(supplier_id, store_id, sku_id)` and replaced on re-set; `supplier_id` must be the SKU's default supplier or a registered vendor pack, and `store_id`/`dc_id` must be registered.
+- Store consumption accumulates per `(store_id, sku_id, day)`; `vmi_replenish` sums `[as_of_date - 6 days, as_of_date]` as `trailing_7d_each` and caps with `max_replenish_each = (trailing_7d_each * cover_days) // 7`.
+- `vmi_replenish` rejects (atomically) over-cap quantities, non-multiples of `order_multiple_each`, frozen `(dc_id, sku_id)`, insufficient `DC:<dc>:AVAILABLE`, and insufficient store credit; success reserves AVAILABLE -> RESERVED, charges `credit_used`, and registers a normal `RESERVED` PO (unit price recorded) usable by `get_po`, `ingest_wms_dispatch` and `cancel_po`.
+- Event outbox (`OutboxModule`, a dedicated cross-cutting module injected into every emitting domain module): every successful transition appends exactly one event `{seq, event_type, entity_id, store_id, dc_id, sku_id, quantity_each, amount}` with strictly gap-free `seq` starting at 1; failed calls and idempotent replays emit nothing (events are appended only after all validation and state mutation succeeded).
+- Event triggers: `PO_RESERVED` (`submit_po` immediate qty/cost - the `-A` child when a split actually reserves, `reserve_fefo_po`, `vmi_replenish`), `PO_STAGED` (`receive_cross_dock`, the staged PO), `PO_CANCELLED` (one per leaf PO actually cancelled, including cascade children), `PO_AMENDED` (`amend_po`), `PO_EXPIRED` (clock expiry sweep, per expired PO), `PO_DISPATCHED` (`ingest_wms_dispatch`, qty + PO `total_cost`), `GOODS_RECEIVED` (`ingest_store_receipt` when the PO becomes `DELIVERED`), `DISCREPANCY_RECORDED` (`record_store_discrepancy_receipt`, loss qty and `loss * unit_price`), `RMA_CREATED`/`RMA_DISPOSED` (RMA qty and `total_credit`), `SPO_RECEIVED` (`receive_supplier_goods`, qty and `amount=0`).
+- `entity_id` names the entity the transition applies to: PO events use the PO id (the staged PO for cross-docking, the leaf PO for cancellation), RMA events the `rma_id`, `SPO_RECEIVED` the `spo_id`; `sku_id` is the PO/receipt SKU when the event covers a single SKU, otherwise `null`.
+- `get_outbox` pages by `after_seq` (default 0) and `limit` (default 100) and reports `last_seq`/`acked_seq`; `ack_outbox` is ADMIN/SYSTEM only and enforces monotonic `acked_seq <= seq <= last_seq` (read-only ops and the ack cursor never delete or filter events).
+- `get_settlement` requires a registered store and derives `dispatched_cost` (`PO_DISPATCHED`), `rma_credits` (`RMA_DISPOSED`) and `discrepancy_credits` (`DISCREPANCY_RECORDED`) from that store's outbox events; `net_payable = dispatched_cost - rma_credits - discrepancy_credits`.

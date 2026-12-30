@@ -1,0 +1,7 @@
+{"attempt": 0, "check": "RT_SCRUB", "count": 9, "kind": "secret", "label": "key-prefix", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 4, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "agent-state/messages.json"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 9, "kind": "secret", "label": "key-prefix", "stage": "redaction", "unit": "run", "where": "code/src/main/java/Json.java"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/main/java/Json.java"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/main/java/StoreReceiptModule.java"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/main/java/VmiModule.java"}
+{"attempt": 0, "check": "RT_SCRUB", "count": 1, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "code/src/main/java/WmsModule.java"}

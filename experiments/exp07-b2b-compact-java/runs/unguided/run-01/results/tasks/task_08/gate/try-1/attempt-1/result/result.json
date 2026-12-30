@@ -1,0 +1,20 @@
+{
+  "details": {
+    "active_total": 41,
+    "failed_ids": [
+      "task_08:cancel_reserved_fefo_staged_and_split_pos",
+      "task_08:amend_po_release_allocation_and_dispatch_guards",
+      "task_08:clock_ttl_expiry_and_lot_restoration",
+      "task_08:optional_as_of_date_and_split_ttl"
+    ],
+    "failure_kinds": [
+      "step_mismatch"
+    ],
+    "regression_ids": []
+  },
+  "status": "fail",
+  "summary": "37/41 active scenarios pass",
+  "usage": {
+    "regressions": 0
+  }
+}

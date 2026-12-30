@@ -1,0 +1,13 @@
+kind: Environment
+version: v1
+name: checks-image
+title: Checks image (Java 21 with Gradle 8; no network)
+spec:
+  type: container
+  image: agenttrial-java-dev-one-gate-checks:dev
+  tmp_exec: true
+  limits:
+    cpus: 2
+    memory: 3g
+  build:
+    dockerfile: images/checks/Dockerfile
