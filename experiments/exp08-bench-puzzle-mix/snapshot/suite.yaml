@@ -1,0 +1,74 @@
+kind: Suite
+version: v2
+name: puzzle-mix
+spec:
+  blueprint: bench-answer-score
+  description: thirty hard puzzles in five kinds
+  tasks:
+  - id: case_01
+    file: tasks/case_01.md
+  - id: case_02
+    file: tasks/case_02.md
+  - id: case_03
+    file: tasks/case_03.md
+  - id: case_04
+    file: tasks/case_04.md
+  - id: case_05
+    file: tasks/case_05.md
+  - id: case_06
+    file: tasks/case_06.md
+  - id: case_07
+    file: tasks/case_07.md
+  - id: case_08
+    file: tasks/case_08.md
+  - id: case_09
+    file: tasks/case_09.md
+  - id: case_10
+    file: tasks/case_10.md
+  - id: case_11
+    file: tasks/case_11.md
+  - id: case_12
+    file: tasks/case_12.md
+  - id: case_13
+    file: tasks/case_13.md
+  - id: case_14
+    file: tasks/case_14.md
+  - id: case_15
+    file: tasks/case_15.md
+  - id: case_16
+    file: tasks/case_16.md
+  - id: case_17
+    file: tasks/case_17.md
+  - id: case_18
+    file: tasks/case_18.md
+  - id: case_19
+    file: tasks/case_19.md
+  - id: case_20
+    file: tasks/case_20.md
+  - id: case_21
+    file: tasks/case_21.md
+  - id: case_22
+    file: tasks/case_22.md
+  - id: case_23
+    file: tasks/case_23.md
+  - id: case_24
+    file: tasks/case_24.md
+  - id: case_25
+    file: tasks/case_25.md
+  - id: case_26
+    file: tasks/case_26.md
+  - id: case_27
+    file: tasks/case_27.md
+  - id: case_28
+    file: tasks/case_28.md
+  - id: case_29
+    file: tasks/case_29.md
+  - id: case_30
+    file: tasks/case_30.md
+  files:
+  - from: prompts
+    to: prompts
+  - from: cases
+    to: cases
+  - from: key
+    to: key

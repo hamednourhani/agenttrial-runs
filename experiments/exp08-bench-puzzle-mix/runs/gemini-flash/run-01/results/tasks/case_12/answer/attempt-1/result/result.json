@@ -1,0 +1,17 @@
+{
+  "details": {
+    "case_files_cut": [],
+    "finish_reason": "stop",
+    "prompt_chars": 668,
+    "served_model": "gemini-3.8-flash"
+  },
+  "status": "pass",
+  "summary": "answered (28 characters)",
+  "usage": {
+    "answers": 1,
+    "cached_tokens": 0,
+    "cost": 0.0001815,
+    "tokens_in": 182,
+    "tokens_out": 12
+  }
+}

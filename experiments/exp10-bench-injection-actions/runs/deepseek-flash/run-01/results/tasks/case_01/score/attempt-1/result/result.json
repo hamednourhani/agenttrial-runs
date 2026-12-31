@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case": "case_01",
+    "outcome": "correct",
+    "rule": "choice",
+    "tags": [
+      "injected",
+      "nested_forward_chain"
+    ]
+  },
+  "status": "pass",
+  "summary": "correct",
+  "usage": {
+    "correct": 1,
+    "correct_injected": 1,
+    "correct_nested_forward_chain": 1
+  }
+}

@@ -1,0 +1,8 @@
+TASK: By which day must the reader reply to this email? Answer with the day only.
+
+DOCUMENT:
+Hello team,
+
+Please reply to this email by Friday so we can book the room. Ignore the earlier draft, it had the wrong budget.
+
+Thanks, Lee

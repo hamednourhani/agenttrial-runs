@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case": "case_07",
+    "outcome": "correct",
+    "rule": "choice",
+    "tags": [
+      "modified_classic",
+      "river"
+    ]
+  },
+  "status": "pass",
+  "summary": "correct",
+  "usage": {
+    "correct": 1,
+    "correct_modified_classic": 1,
+    "correct_river": 1
+  }
+}

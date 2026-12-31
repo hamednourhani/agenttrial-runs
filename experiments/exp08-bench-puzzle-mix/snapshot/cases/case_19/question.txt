@@ -1,0 +1,1 @@
+On an island, knights always tell the truth and knaves always lie. Person A says: 'B is a knave.' Person B says: 'A and I are the same type.' Which type is A and which type is B? Answer with two words: the type of A, then the type of B, for example: knave knave.

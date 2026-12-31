@@ -1,0 +1,1 @@
+A song is in D major. Starting on the note D, go up a major third, then from that note go up a minor third. Which note do you reach? Answer with the note name only, for example C or F#.

@@ -1,0 +1,11 @@
+kind: Stage
+version: v1
+name: score
+title: Score (compares the answer with the hidden key; no model, no network, never gates)
+spec:
+  environment: bench-image
+  timeout_seconds: 300
+  run:
+    command: [python, /opt/stage/score.py]
+    env:
+      DEFAULT_WITHIN: "5"

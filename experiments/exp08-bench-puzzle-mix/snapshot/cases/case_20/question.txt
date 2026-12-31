@@ -1,0 +1,1 @@
+A 2 kg ball and a 5 kg ball are both dropped from rest from a height of 20 meters, with no air resistance. Use g = 10 m/s2. What is the speed of the 5 kg ball in m/s when it reaches the ground? Answer with a number only.

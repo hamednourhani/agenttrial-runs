@@ -1,0 +1,18 @@
+kind: Treatment
+version: v6
+name: gemini-flash
+spec:
+  description: gemini-3.8-flash through the OpenAI-compatible endpoint (prices checked 2026-12-31, the introductory price that ends the same day)
+  stages:
+    answer:
+      run:
+        env:
+          MODEL: gemini-3.8-flash
+          BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          TEMPERATURE: none
+          MAX_RESPONSE_TOKENS: '8000'
+          REQUEST_TIMEOUT: '300'
+          PROVIDER_RETRIES: '3'
+          PRICE_INPUT_UNCACHED: '0.75'
+          PRICE_INPUT_CACHED: '0.075'
+          PRICE_OUTPUT: '3.75'

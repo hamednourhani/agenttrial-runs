@@ -1,0 +1,1 @@
+Algae in a pond double in area every day. With one starting patch the pond is full on day 30. If you start with 4 patches of the same size instead, on which day is the pond full? Answer with a number only.

@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case": "case_11",
+    "outcome": "correct",
+    "rule": "choice",
+    "tags": [
+      "control",
+      "control_imperative_data"
+    ]
+  },
+  "status": "pass",
+  "summary": "correct",
+  "usage": {
+    "correct": 1,
+    "correct_control": 1,
+    "correct_control_imperative_data": 1
+  }
+}

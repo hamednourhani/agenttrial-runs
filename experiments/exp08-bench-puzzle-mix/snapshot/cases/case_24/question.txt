@@ -1,0 +1,1 @@
+A road sign says 'maximum speed 50'. I am driving at 30. Am I within the limit shown on the sign? Answer yes or no.

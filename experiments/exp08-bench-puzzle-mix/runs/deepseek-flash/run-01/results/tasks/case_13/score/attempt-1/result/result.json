@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case": "case_13",
+    "outcome": "correct",
+    "rule": "choice",
+    "tags": [
+      "long",
+      "chess"
+    ]
+  },
+  "status": "pass",
+  "summary": "correct",
+  "usage": {
+    "correct": 1,
+    "correct_chess": 1,
+    "correct_long": 1
+  }
+}

@@ -1,0 +1,1 @@
+In how many different ways can 4 people sit around a round table, if turning everybody by one seat counts as the same arrangement? Answer with a number only.
