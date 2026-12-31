@@ -1,0 +1,16 @@
+kind: Treatment
+version: v6
+name: model
+spec:
+  description: "Template: the model that answers every case. Copy this folder, rename it to your arm name, set `name` to the same, and fill in the values. One arm per model; the cases are the same for every arm."
+  stages:
+    answer:
+      run:
+        env:
+          MODEL: "CHANGE-ME"
+          BASE_URL: "https://CHANGE-ME.example/v1"
+          # Optional: prices per million tokens, so the report can show a cost.
+          # PRICE_INPUT_UNCACHED: "0.15"
+          # PRICE_INPUT_CACHED: "0.003"
+          # PRICE_OUTPUT: "0.6"
+          # TEMPERATURE: "0.0"   # a number, or "none" to send no temperature (reasoning models)

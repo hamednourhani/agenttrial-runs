@@ -1,0 +1,12 @@
+kind: Environment
+version: v1
+name: bench-image
+title: Bench image (the answer stage needs the network to reach the model; the score stage runs without it)
+spec:
+  type: container
+  image: agenttrial-bench-answer-score:dev
+  limits:
+    cpus: 1
+    memory: 1g
+  build:
+    dockerfile: images/bench/Dockerfile

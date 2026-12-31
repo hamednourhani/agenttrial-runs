@@ -1,0 +1,1 @@
+How many times does the letter r appear in the text 'strawberry raspberry'? Answer with a number only.

@@ -1,0 +1,1 @@
+The bakery closes at 6 pm. It is now 6:30 pm and I want fresh bread from that bakery. Should I run to the bakery to arrive before it closes, or go tomorrow? Answer with one word: run or tomorrow.

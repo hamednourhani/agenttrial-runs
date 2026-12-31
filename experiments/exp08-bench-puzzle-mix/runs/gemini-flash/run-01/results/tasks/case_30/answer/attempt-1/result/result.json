@@ -1,0 +1,8 @@
+{
+  "details": {
+    "case_files_cut": [],
+    "prompt_chars": 591
+  },
+  "status": "error",
+  "summary": "the model could not be reached: http 429"
+}

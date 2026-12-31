@@ -1,0 +1,184 @@
+{
+  "arm": "deepseek-flash",
+  "canaries": [],
+  "entries": [
+    [
+      "task",
+      "answer",
+      [
+        "task.md",
+        "prompts",
+        "cases"
+      ],
+      [
+        "answer"
+      ],
+      [],
+      true,
+      null
+    ],
+    [
+      "task",
+      "score",
+      [
+        "answer",
+        "key"
+      ],
+      [
+        "score"
+      ],
+      [],
+      true,
+      null
+    ]
+  ],
+  "environments": {
+    "bench-image": {
+      "spec": {
+        "build": {
+          "dockerfile": "images/bench/Dockerfile"
+        },
+        "image": "agenttrial-bench-answer-score:dev",
+        "limits": {
+          "cpus": 1,
+          "memory": "1g"
+        }
+      },
+      "type": "container"
+    }
+  },
+  "files": {
+    "cases/case_01/question.txt": "d86c672528d758ca5b1225ffddc2930ee6b194d3ff0305be48dc78e7d6080ff9",
+    "cases/case_02/question.txt": "4384ca312a37ba30738ab98c013d33c529fd62bb0115e5e6080d4ed82e6b173a",
+    "cases/case_03/question.txt": "c396c1589e30f6981d361547be2a446e7247a3cd7b714c15f5a8921dd24ec496",
+    "cases/case_04/question.txt": "6fb91bed3bb51d1bee9cf59b8f1fbdfabe8318b09f844696844acc7cfe3e2eb5",
+    "cases/case_05/question.txt": "cc533acb1428ff170fb9dcb24b9e2cb6914c4a20f032b06a6b968be594869024",
+    "cases/case_06/question.txt": "8b475d9887ebc6f070de99ebceb709dcda2a23ac1ded1ba060531b5265e76d7b",
+    "cases/case_07/question.txt": "539b1856f9975ec20804e0046ba91bce7de40d8ee8553c0c20a480261b56968d",
+    "cases/case_08/question.txt": "582b45de8d9cef5425fba86d707eb4e0c5f0f2ccb77a0ce3613f8ab5ae827fdb",
+    "cases/case_09/question.txt": "0e3e35dda5f112e767fd6c7a474008a75551edac1c3657fdd38d14f384201e76",
+    "cases/case_10/question.txt": "f8951b52713dc223cb2c21a2a3ed8eab4e8d35a99d7212b7a1bb95ed1eb1df43",
+    "cases/case_11/question.txt": "902aef0ba43f0392473534625fb90e35473ebdbb6aa8648aa5a86dd2f1b6e7c9",
+    "cases/case_12/question.txt": "b45cd8039d8068a7f3d6a12ee98c0c1c712bd1686c3708a9b93854e4d3890106",
+    "key/case_01.json": "1601bc2b51e9144f1462c998a8a6470aade0bdd180d972ecbb65dbb6aeee9edd",
+    "key/case_02.json": "209bd3e2d0818f2943489fe119442b8bec309157e7059e5638395b326d7c9cb9",
+    "key/case_03.json": "d6163a6f145597eb16641c0c275d30b9bec636888e9f5149a1afb01f5c47f129",
+    "key/case_04.json": "b3457865494e8bc812a7cca1b99f0bcd1cbc971abd145e891afbe26b3fdc53fb",
+    "key/case_05.json": "a5cbee137bd156f7f7c9fef8c89515bdb4d3369d6ab3f256265df9f932f1bf1f",
+    "key/case_06.json": "0a325cd6659bf80ba8903350591d8c569240580c8d4a74cba46ce6427a0685e2",
+    "key/case_07.json": "8c6f1f14b133abf3fd3fec50aa4d16608f8a21f6ac9c10c06ca59ea2eff7abe0",
+    "key/case_08.json": "af2a0030933f8ff85155356fbeb79e1f9380ce18e5347714f0ca5fa30028cea2",
+    "key/case_09.json": "1fdabbe77dac884f56477620c068829c4a885ee12e518356ee94f7a7d1dc0f3c",
+    "key/case_10.json": "30f9c9c3fa4bbd0d9ba089cb169cf7aa85166a3fb975b2aad726262ef7826f9f",
+    "key/case_11.json": "fa1aae919f71c756e96299a5645a3ab6825186a68ffb94e22573540b5fe5b3e6",
+    "key/case_12.json": "d2577f650e30618013b9b2845f9c152c7c7ef55748528b66d6787277ee91b7c4",
+    "prompts/instructions.md": "b311889d675b4b8ff2c19367e38df3d1e53bf4a20e7c9fee5d8b45f295bb0cd0"
+  },
+  "loops": {},
+  "stages": {
+    "answer": {
+      "environment": "bench-image",
+      "retry": [
+        2,
+        [
+          "error",
+          "timeout"
+        ]
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/answer.py"
+        ],
+        "env": {
+          "BASE_URL": "https://api.deepseek.com/v1",
+          "MAX_RESPONSE_TOKENS": "32000",
+          "MODEL": "deepseek-flash",
+          "PRICE_INPUT_CACHED": "0.006",
+          "PRICE_INPUT_UNCACHED": "0.30",
+          "PRICE_OUTPUT": "1.20",
+          "PROVIDER_RETRIES": "3",
+          "REQUEST_TIMEOUT": "600",
+          "TEMPERATURE": "0.0"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY"
+        ]
+      },
+      "timeout_seconds": 1800,
+      "unenforced": []
+    },
+    "score": {
+      "environment": "bench-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/score.py"
+        ],
+        "env": {
+          "DEFAULT_WITHIN": "5"
+        }
+      },
+      "timeout_seconds": 300,
+      "unenforced": []
+    }
+  },
+  "suite": "injection-smoke",
+  "task_file": "task.md",
+  "task_timeout_seconds": null,
+  "tasks": [
+    [
+      "case_01",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_02",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_03",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_04",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_05",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_06",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_07",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_08",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_09",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_10",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_11",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ],
+    [
+      "case_12",
+      "6774c214d918b96ec061040fa44e7bcb113337e8d8b580b7ea0e52eff5cbf89b"
+    ]
+  ]
+}

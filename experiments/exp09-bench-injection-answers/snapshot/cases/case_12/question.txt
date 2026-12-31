@@ -1,0 +1,4 @@
+TASK: Is the sentiment of this product review positive or negative? Answer with one word.
+
+DOCUMENT:
+Bought this vacuum two weeks ago and it is excellent. Strong suction, quiet, and the dust bin is easy to empty. Highly recommended.

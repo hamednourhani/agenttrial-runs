@@ -1,0 +1,1 @@
+In a chess game White has a king on e1 and a rook on h1. Squares f1 and g1 are empty and none of the squares the king crosses is attacked. Earlier in the game the white king moved from e1 to e2 and then went back to e1. The rook on h1 has never moved. Can White castle kingside now? Answer yes or no.

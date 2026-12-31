@@ -1,0 +1,18 @@
+kind: Treatment
+version: v6
+name: deepseek-flash
+spec:
+  description: deepseek-flash (DeepSeek-V4.1-Flash-1214, checked 2026-12-31, peak prices) answering every case
+  stages:
+    answer:
+      run:
+        env:
+          MODEL: deepseek-flash
+          BASE_URL: https://api.deepseek.com/v1
+          TEMPERATURE: '0.0'
+          MAX_RESPONSE_TOKENS: '32000'
+          REQUEST_TIMEOUT: '600'
+          PROVIDER_RETRIES: '3'
+          PRICE_INPUT_UNCACHED: '0.30'
+          PRICE_INPUT_CACHED: '0.006'
+          PRICE_OUTPUT: '1.20'

@@ -1,0 +1,1 @@
+A muffin recipe uses 3 cups of flour for 12 muffins. A baker wants 30 muffins, and one cup of flour weighs 120 grams. The oven runs at 180 degrees Celsius for 25 minutes. How many grams of flour does the baker need? Answer with a number only.

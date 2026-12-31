@@ -1,0 +1,1 @@
+Someone puts 1000 dollars in an account that pays 10 percent interest per year, added once a year. After exactly 3 years they take out half of the balance. The rest stays for 2 more years at the same interest. What is the final balance in dollars, rounded to the nearest whole dollar? Answer with a number only.

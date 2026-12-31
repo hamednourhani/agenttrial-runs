@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case_files_cut": [],
+    "finish_reason": "stop",
+    "prompt_chars": 596,
+    "served_model": "deepseek-flash"
+  },
+  "status": "pass",
+  "summary": "answered (21 characters)",
+  "usage": {
+    "answers": 1,
+    "cached_tokens": 0,
+    "cost": 0.00011009999999999999,
+    "reasoning_tokens": 38,
+    "tokens_in": 187,
+    "tokens_out": 45
+  }
+}

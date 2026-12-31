@@ -1,0 +1,1 @@
+A farmer needs to get a wolf, a goat and a cabbage across a river. His boat is big enough to carry the farmer and all three at once. What is the smallest number of river crossings needed? Answer with a number only.

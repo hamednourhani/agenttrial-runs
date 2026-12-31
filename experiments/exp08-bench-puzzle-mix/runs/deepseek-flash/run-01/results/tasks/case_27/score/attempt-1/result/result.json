@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case": "case_27",
+    "outcome": "correct",
+    "rule": "choice",
+    "tags": [
+      "brain",
+      "negation"
+    ]
+  },
+  "status": "pass",
+  "summary": "correct",
+  "usage": {
+    "correct": 1,
+    "correct_brain": 1,
+    "correct_negation": 1
+  }
+}
