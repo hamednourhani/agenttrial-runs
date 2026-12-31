@@ -6,6 +6,7 @@
 A different job for the same tool: not code, but 30 short puzzles with one right answer each. No coding agent, no loop, no gate. A `bench-answer-score` run has two stages per case: the model answers once, then a scorer with no model compares the answer with a hidden key.
 
 **Suite:** [`bench-puzzle-mix-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/bench-puzzle-mix-v1) (30 cases). Changed-number variants of famous puzzles, fresh puzzles, famous puzzles with one changed detail, ten long puzzles that need a little specific knowledge, and ten common-sense traps in the categories of the BrainBench paper. The files that ran are identical to the suite folder; only the `name:` line of `suite.yaml` differed (`puzzle-mix` then, `bench-puzzle-mix-v1` now).
+**Blueprint:** [`bench-answer-score`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/bench/bench-answer-score) (release 0.6.0), the same blueprint for all three bench experiments. The suite's README lists the other suites and runs that use it.
 
 ## Results
 

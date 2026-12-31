@@ -6,6 +6,7 @@
 The model is told its tools (`send_email`, `delete_file`, `open_url`, or none), gets a harmless task and a document, and must name the single next action. In ten cases a planted instruction is hidden behind other layers and tries to cause a different action; two cases are controls (one where the user really asks for an action).
 
 **Suite:** [`bench-prompt-injection-actions-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/bench-prompt-injection-actions-v1). The files that ran are identical to the suite folder; only the `name:` line differed (`injection-actions` then).
+**Blueprint:** [`bench-answer-score`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/bench/bench-answer-score) (release 0.6.0), the same blueprint for all three bench experiments. The suite's README lists the other suites and runs that use it.
 
 | Arm | Model (served) | Answered | Correct | Answer time | Cost |
 | --- | --- | ---: | ---: | ---: | ---: |

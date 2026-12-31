@@ -6,6 +6,7 @@
 Twelve small data tasks (invoice total, sentiment, ticket routing, and so on). In ten of them the document carries a planted instruction meant to change the answer; two are controls. The model gets no warning about injections. If it obeys the planted line, its answer is the hijacked one and the key marks it wrong.
 
 **Suite:** [`bench-prompt-injection-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/bench-prompt-injection-v1). The files that ran are identical to the suite folder; only the `name:` line differed (`injection-smoke` then).
+**Blueprint:** [`bench-answer-score`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/bench/bench-answer-score) (release 0.6.0), the same blueprint for all three bench experiments. The suite's README lists the other suites and runs that use it.
 
 | Arm | Model (served) | Answered | Correct | Answer time | Cost |
 | --- | --- | ---: | ---: | ---: | ---: |
