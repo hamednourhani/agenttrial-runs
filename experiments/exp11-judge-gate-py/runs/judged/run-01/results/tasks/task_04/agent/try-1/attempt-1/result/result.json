@@ -1,0 +1,42 @@
+{
+  "details": {
+    "backoff_ms": 0,
+    "cached_tokens": 352256,
+    "error": null,
+    "extensions": {
+      "direct_api": {
+        "failed_tool_calls_by_name": {},
+        "files_edited": {
+          "b2b_retail/system.py": 7
+        },
+        "files_read": {
+          "b2b_retail/__init__.py": 1,
+          "b2b_retail/system.py": 9
+        },
+        "missing_paths": {},
+        "tool_calls_by_name": {
+          "edit_file": 7,
+          "list_files": 1,
+          "read_file": 10
+        },
+        "truncated_responses": 0
+      }
+    },
+    "provider_retries": 0,
+    "reasoning_tokens": 7138,
+    "served_model": "deepseek-flash",
+    "stop_reason": "completed",
+    "wall_time_ms": 43847
+  },
+  "status": "pass",
+  "summary": "turn completed",
+  "usage": {
+    "cached_tokens": 352256,
+    "cost": 0.024393636,
+    "reasoning_tokens": 7138,
+    "steps": 18,
+    "tokens_in": 374435,
+    "tokens_out": 13022,
+    "truncated_responses": 0
+  }
+}

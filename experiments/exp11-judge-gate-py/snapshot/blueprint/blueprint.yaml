@@ -1,0 +1,13 @@
+kind: Blueprint
+version: v1
+name: python-dev-judge-gate
+title: Python, development flow with an LLM judge before the gate
+spec:
+  description: "A model builds a Python package task by task, like python-dev-one-gate. In every try, after the build check passes, a second model (the judge) reads the code, the task and the list of expected scenarios and writes down what it thinks is wrong; then the hidden gate runs. The judge only records: it never gates and the agent never sees it, so the measurement of the judge is clean."
+  flow: default
+  task_file: task.md
+  needs:
+    prompts: the public brief the agent reads before every task
+    checks: the hidden scenarios, read only by the gate
+    expected: one short file per task (expected/task_XX.md) listing the scenarios the gate will run, by id and name only, read only by the judge
+    settings: system.json with facts about the program the agent writes (PACKAGE, TARGET, INVARIANT_HOOK), read by the smoke check and the gate

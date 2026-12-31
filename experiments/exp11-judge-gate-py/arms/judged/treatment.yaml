@@ -1,0 +1,28 @@
+kind: Treatment
+version: v6
+name: judged
+spec:
+  description: Unguided coder and judge, both deepseek-flash (DeepSeek-V4.1-Flash-1214, checked 2026-12-31, peak prices)
+  stages:
+    agent:
+      run:
+        env:
+          MODEL: deepseek-flash
+          BASE_URL: https://api.deepseek.com/v1
+          TEMPERATURE: '0.0'
+          MAX_RESPONSE_TOKENS: '16384'
+          MAX_TASK_TOKENS: '20000000'
+          STEP_CAP: '150'
+          REQUEST_TIMEOUT: '240'
+          PROVIDER_RETRIES: '5'
+          PRICE_INPUT_UNCACHED: '0.30'
+          PRICE_INPUT_CACHED: '0.006'
+          PRICE_OUTPUT: '1.20'
+    judge:
+      run:
+        env:
+          MODEL: deepseek-flash
+          BASE_URL: https://api.deepseek.com/v1
+          PRICE_INPUT_UNCACHED: '0.30'
+          PRICE_INPUT_CACHED: '0.006'
+          PRICE_OUTPUT: '1.20'

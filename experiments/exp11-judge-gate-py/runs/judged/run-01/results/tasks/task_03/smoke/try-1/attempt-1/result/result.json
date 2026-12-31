@@ -1,0 +1,11 @@
+{
+  "details": {
+    "kind": "ok",
+    "wall_time_ms": 342
+  },
+  "status": "pass",
+  "summary": "smoke check passed",
+  "usage": {
+    "smoke_checks": 1
+  }
+}

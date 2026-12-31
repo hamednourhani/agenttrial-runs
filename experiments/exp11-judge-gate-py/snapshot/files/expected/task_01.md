@@ -1,0 +1,15 @@
+# Scenarios the gate runs from this task on (ids only)
+
+- task_01:happy_path_registration_and_lookup
+- task_01:uom_conversions_integral
+- task_01:reject_duplicates_and_empty_strings
+- task_01:reject_unknown_refs_and_invalid_enums
+- task_01:reject_non_integral_and_invalid_quantities
+- task_01:instance_isolation
+- task_01:stock_in_out_balance_and_export
+- task_01:reject_negative_duplicate_and_invalid_movements
+- task_01:po_reserves_stock_and_consumes_credit
+- task_01:po_atomic_rollback_and_repeated_sku_aggregation
+- task_01:global_credit_limit_shared_across_suppliers
+- task_01:supplier_po_ack_partial_and_full_receipt
+- task_01:wms_dispatch_and_idempotent_replays

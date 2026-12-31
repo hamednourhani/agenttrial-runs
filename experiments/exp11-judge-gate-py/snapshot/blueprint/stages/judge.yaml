@@ -1,0 +1,16 @@
+kind: Stage
+version: v1
+name: judge
+title: Judge (a second model reviews the code against the expected scenarios; records only, never gates)
+spec:
+  environment: agent-image
+  timeout_seconds: 900
+  run:
+    command: [python, /opt/stage/judge.py]
+    env:
+      TEMPERATURE: "0.0"
+      MAX_RESPONSE_TOKENS: "32000"
+      REQUEST_TIMEOUT: "240"
+      PROVIDER_RETRIES: "3"
+    pass_env: [AGENT_API_KEY]
+    network: bridge

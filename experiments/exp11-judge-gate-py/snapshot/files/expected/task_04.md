@@ -1,0 +1,8 @@
+# Scenarios the gate runs from this task on (ids only)
+
+- task_04:fefo_reserves_earliest_eligible_lots_and_dispatches
+- task_04:reject_bad_dates_untracked_stock_and_insufficient_credit_atomically
+- task_04:reject_lot_ops_when_sku_frozen
+- task_04:atp_synthesizes_po_transfer_and_backorder_subsystems
+- task_04:atp_excludes_expired_lots_with_as_of_date
+- task_04:atp_rejects_unknown_entities_and_bad_date

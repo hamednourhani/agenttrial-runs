@@ -1,0 +1,5 @@
+{
+  "PACKAGE": "b2b_retail",
+  "TARGET": "b2b_retail:create_system",
+  "INVARIANT_HOOK": "hooks.py:check_ledger_invariants"
+}

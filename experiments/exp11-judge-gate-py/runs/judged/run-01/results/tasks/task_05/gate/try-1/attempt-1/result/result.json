@@ -1,0 +1,16 @@
+{
+  "details": {
+    "active_passed": 30,
+    "active_total": 30,
+    "failed_ids": [],
+    "failure_kinds": [],
+    "feedback_truncated": null,
+    "regression_ids": [],
+    "wall_time_ms": 463
+  },
+  "status": "pass",
+  "summary": "30/30 active scenarios pass",
+  "usage": {
+    "regressions": 0
+  }
+}

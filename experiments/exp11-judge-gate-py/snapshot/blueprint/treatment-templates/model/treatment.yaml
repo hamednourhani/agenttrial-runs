@@ -1,0 +1,29 @@
+kind: Treatment
+version: v6
+name: model
+spec:
+  description: "Template: run the agent stage against an OpenAI-compatible endpoint. Copy this folder, rename it to your arm name, set `name` to the same, and fill in the values."
+  stages:
+    agent:
+      run:
+        env:
+          MODEL: "CHANGE-ME"
+          BASE_URL: "https://CHANGE-ME.example/v1"
+          # Optional: prices per million tokens, so the report can show a cost.
+          # PRICE_INPUT_UNCACHED: "0.15"
+          # PRICE_INPUT_CACHED: "0.003"
+          # PRICE_OUTPUT: "0.6"
+          # TEMPERATURE: "0.0"   # a number, or "none" to send no temperature (reasoning models); empty is an error
+    # The judge is a second model. It may be another model than the agent, and it must be set:
+    # without MODEL and BASE_URL the judge records "available: false" and judges nothing.
+    judge:
+      run:
+        env:
+          MODEL: "CHANGE-ME"
+          BASE_URL: "https://CHANGE-ME.example/v1"
+          # PRICE_INPUT_UNCACHED: "0.15"
+          # PRICE_INPUT_CACHED: "0.003"
+          # PRICE_OUTPUT: "0.6"
+  # Optional: files copied into the agent's workspace, for example a context guide.
+  # files:
+  #   - {from: context, to: prompts/context}

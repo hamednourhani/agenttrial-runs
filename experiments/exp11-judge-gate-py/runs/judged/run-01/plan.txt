@@ -1,0 +1,29 @@
+PLAN  codebase-decay-b2b-retail-py-judge-v1 / arm: judged  (frozen d5bcdb442a2f)
+
+path            agent         smoke         judge         gate          metrics       
+agent-state     write         -             -             -             -             
+checks          -             -             -             read          -             
+code            write         read          read          read          read          
+expected        -             -             read          -             -             
+feedback        read          -             -             -             -             
+feedback/gate   -             -             -             write         -             
+feedback/smoke  -             write         -             -             -             
+judge           -             -             write         -             -             
+prompts         read          -             -             -             -             
+settings        -             read          -             read          -             
+task.md         read          -             read          -             -             
+results from    -             -             -             -             -             
+
+stage           environment     takes from host
+agent           agent-image     net:bridge  AGENT_API_KEY
+smoke           checks-image    net:none  -
+judge           agent-image     net:bridge  AGENT_API_KEY
+gate            checks-image    net:none  -
+metrics         checks-image    net:none  -
+
+snapshot tracks (union of write folders): agent-state, code, feedback/gate, feedback/smoke, judge
+warnings: 
+  - agent: network is 'bridge'
+  - agent: receives AGENT_API_KEY from the host environment
+  - judge: network is 'bridge'
+  - judge: receives AGENT_API_KEY from the host environment

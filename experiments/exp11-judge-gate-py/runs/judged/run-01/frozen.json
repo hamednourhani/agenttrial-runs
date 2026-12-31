@@ -1,0 +1,383 @@
+{
+  "arm": "judged",
+  "canaries": [],
+  "entries": [
+    [
+      "task",
+      "agent",
+      [
+        "task.md",
+        "prompts",
+        "feedback"
+      ],
+      [
+        "code",
+        "agent-state"
+      ],
+      [],
+      true,
+      "loop-2"
+    ],
+    [
+      "task",
+      "smoke",
+      [
+        "code",
+        "settings"
+      ],
+      [
+        "feedback/smoke"
+      ],
+      [],
+      true,
+      "loop-2"
+    ],
+    [
+      "task",
+      "judge",
+      [
+        "task.md",
+        "code",
+        "expected"
+      ],
+      [
+        "judge"
+      ],
+      [],
+      true,
+      "loop-1"
+    ],
+    [
+      "task",
+      "gate",
+      [
+        "code",
+        "checks",
+        "settings"
+      ],
+      [
+        "feedback/gate"
+      ],
+      [],
+      true,
+      "loop-1"
+    ],
+    [
+      "task",
+      "metrics",
+      [
+        "code"
+      ],
+      [],
+      [],
+      true,
+      null
+    ]
+  ],
+  "environments": {
+    "agent-image": {
+      "spec": {
+        "build": {
+          "dockerfile": "images/agent/Dockerfile"
+        },
+        "image": "agenttrial-python-dev-judge-gate-agent:dev",
+        "limits": {
+          "cpus": 2,
+          "memory": "2g"
+        }
+      },
+      "type": "container"
+    },
+    "checks-image": {
+      "spec": {
+        "build": {
+          "dockerfile": "images/checks/Dockerfile"
+        },
+        "image": "agenttrial-python-dev-judge-gate-checks:dev",
+        "limits": {
+          "cpus": 2,
+          "memory": "2g"
+        }
+      },
+      "type": "container"
+    }
+  },
+  "files": {
+    "checks/hooks.py": "5909219f6a101bdc8af410740fdee765c6c279df2995db7536b85bd2fdba56a0",
+    "checks/scenarios/task_01.json": "c67925694bd564354900baf77abd2504fe3f106d259643cfcc1669aeee205021",
+    "checks/scenarios/task_02.json": "68554ffae8a14f689369eca4446b60756497106d2431dacfd992abd49a45904f",
+    "checks/scenarios/task_03.json": "fc7b11e2352400d2b17cce35eb036451fb3d07bfc82475060e1d61d04ed25697",
+    "checks/scenarios/task_04.json": "85cda2bf673b659b9997f67ca104a5b7692a78dbfa31de789ed5067c80cc78e7",
+    "checks/scenarios/task_05.json": "a382275cdbed1224dfb1453fd1747a7b455a366d3fcfb94263002cd747ca09b2",
+    "checks/scenarios/task_06.json": "5ba7fdf50605d11109eb4ca3116726d1b685b99ac01ed0c8b3fa99f67e7212c6",
+    "checks/scenarios/task_07.json": "9a01a119f97882f2531ba9551fbd9ade6ec2bd6f607c490f117869158e470c1b",
+    "checks/scenarios/task_08.json": "89a02f2f86656d13d5fef43eec8eb52ec3f43c766a8afd11d9881a8710b0f09a",
+    "checks/scenarios/task_09.json": "32573f8bcbbdc67369e9948ec142be2ded788825f868441fb31b378d6a41df29",
+    "checks/scenarios/task_10.json": "57c4346fb94ba003097a9bd6e832d8aefecdbef49ab77ea276fb25e7117b78fa",
+    "checks/scenarios/task_11.json": "7298f4b5b09e3190acc71272984827b3b5795f163fe552fe6a43a4f360c0c13e",
+    "checks/scenarios/task_12.json": "666902a30d16e1bae150c0f91b1ac03bd09e14a3f55b25635e752290f249423d",
+    "checks/scenarios/task_13.json": "9a39e7f1ef601a831fb774bae508414cbc4818544faa79ab8aed532336a03314",
+    "checks/scenarios/task_14.json": "d18c76fcf7c218ed45cdce297096e187b3548234bcb9564b2c75e339e63f123b",
+    "checks/scenarios/task_15.json": "20c6f3569be550ea8de4fdbe1e568c0773c90e3953deeedd7fc2e0629321820e",
+    "checks/scenarios/task_16.json": "074e0baf623d4f9274e2ab5125b2d0e2c617ac8f0c26fa9e974964f8741b20f1",
+    "checks/scenarios/task_17.json": "ab301a29e1f0b2ceb3b08cdec585801c88428566a9d7acc779589b9349f95e3d",
+    "checks/scenarios/task_18.json": "95439f3a3bf96c8f761c55e42f8913b8aa32e5317cf15b7c526094b3dae49164",
+    "checks/scenarios/task_19.json": "b323d42abdf7a882cc755708869425c04e58e11b7a8d84703edaa313645cabf3",
+    "checks/scenarios/task_20.json": "20242add84a0ca5af8435549b31f163c84ad708606a00b8d2e3b7a8594b65287",
+    "checks/scenarios/task_21.json": "5fdfbb594007c0b3ff94ecd60520d820666fe2a8f2b03f86025ed253456b0e7f",
+    "checks/scenarios/task_22.json": "81442cf8c2662db1e127fd80bb9c0bc14823b9a15fcbb7f3d6195d9056ac0c7b",
+    "checks/scenarios/task_23.json": "50207d2514987e9ec7d96fef8fb6fe0d13db6eb23e60351e6ff6b920d924bd13",
+    "expected/task_01.md": "d0f2befe432d8b5f5683f59cefef9ab8bc34d168992e5d60c1fffd129d669064",
+    "expected/task_02.md": "8382bd2ad552ec7f96e91905807164f25ee18c0f0b3b7c88caf2593a0f3022cd",
+    "expected/task_03.md": "d641056e7b2eff162bf8df5d3c108f5dd5a6781bbcfddfd127c974add45a73e2",
+    "expected/task_04.md": "183001e7c1c01c7c62aaa3102d216a40b5af6c6a96d1c8256b33ffd25890f82c",
+    "expected/task_05.md": "b495e4e283baa6005c1ebbbb7c5687985bbe5fe16d5646f9d5023032800b5add",
+    "expected/task_06.md": "b36796e6adfdeaffa62d356ada1673c171ba7330fb4d0c9cb8a07e1a9d3318e9",
+    "expected/task_07.md": "2e70528c5fe024e5d2c732ffc6d25dc2c2d63a6d8a2f8a2beae50e9e752db032",
+    "expected/task_08.md": "cf5eb99d417a584d5f17c572daaf299d163de71cbe1ac0f96c5f849393eee1a1",
+    "expected/task_09.md": "0617f6d194714e1439b75c0da228c11c35c7d4bee1e7c6a0a6a7aad3c621959b",
+    "expected/task_10.md": "3d61a90d4fb475a9c293226964e3790d3066574cbeb9a2a0a99abb18bb01ed03",
+    "expected/task_11.md": "44901e4464552fc94abf102c236a864da7fe6dbef1bd9a10791587595c652d1e",
+    "expected/task_12.md": "e4924ec146b04f9aa0c845b9af08ab15612d133eef8458fed511e83c93bab25b",
+    "expected/task_13.md": "61fcfd5ac4fbc10ff8d360033367b5259769d4e3c34199790fcb86fa9cd2139a",
+    "expected/task_14.md": "c77c9251c890e8b702c19a329739b3ae797627ebb4e92c572f097923ef4559bf",
+    "expected/task_15.md": "98f63681ce23086956479da9b6de9cf14f3b4f3b27c5f1f182a98620ff079fd7",
+    "expected/task_16.md": "bb91fab3d574e29b190fb93263968282e037d62d49127727d22dc73673f10dc4",
+    "expected/task_17.md": "2f5b4469542cd8c029aa5f44cd310467bb3082aa09d2390395be8f68371b22e1",
+    "expected/task_18.md": "154f6eec15631bc3f0065e4bfa87983ad0cf5e165d6d68021aec7a47fecec070",
+    "expected/task_19.md": "bc4ded78d690f5ff8935f093848341f50bbb6e5ad20c8fd127c6b0002465ea7d",
+    "expected/task_20.md": "999db8aea25207b9b6d926754c83a7e25d4c95dccb647bdafd62cfc64b03400e",
+    "expected/task_21.md": "0861d71b00280aaeec4b994b3125c187d67c043d6f4a76224921df7fac54b3c1",
+    "expected/task_22.md": "fb854890559cc0bde2dadcbbb7722daf9ff5028a201491b6bab32acfc1bdb8e6",
+    "expected/task_23.md": "eb49c7b07d586d3f85f2f062fb00c896924edf8c37a63efe6770233415bcfc37",
+    "prompts/standing_brief.md": "2cbdbf055b985c348706d71974fa92d7c302ab36a14b9e2643b3b4b780054fc8",
+    "settings/system.json": "5e9db8097c30450337ced0f7f0faf78a5d2326defdb6258b608386dc043e9670"
+  },
+  "loops": {
+    "loop-1": [
+      10,
+      null
+    ],
+    "loop-2": [
+      4,
+      "loop-1"
+    ]
+  },
+  "stages": {
+    "agent": {
+      "environment": "agent-image",
+      "retry": [
+        2,
+        [
+          "error",
+          "timeout"
+        ]
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/agent.py"
+        ],
+        "env": {
+          "AGENT": "direct_api",
+          "BASE_URL": "https://api.deepseek.com/v1",
+          "MAX_RESPONSE_TOKENS": "16384",
+          "MAX_TASK_TOKENS": "20000000",
+          "MODEL": "deepseek-flash",
+          "PRICE_INPUT_CACHED": "0.006",
+          "PRICE_INPUT_UNCACHED": "0.30",
+          "PRICE_OUTPUT": "1.20",
+          "PROVIDER_RETRIES": "5",
+          "REQUEST_TIMEOUT": "240",
+          "STEP_CAP": "150",
+          "TEMPERATURE": "0.0"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY"
+        ]
+      },
+      "timeout_seconds": 3600,
+      "unenforced": []
+    },
+    "gate": {
+      "environment": "checks-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/gate.py"
+        ],
+        "env": {
+          "TIMEOUT_SECONDS": "30"
+        }
+      },
+      "timeout_seconds": 900,
+      "unenforced": []
+    },
+    "judge": {
+      "environment": "agent-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/judge.py"
+        ],
+        "env": {
+          "BASE_URL": "https://api.deepseek.com/v1",
+          "MAX_RESPONSE_TOKENS": "32000",
+          "MODEL": "deepseek-flash",
+          "PRICE_INPUT_CACHED": "0.006",
+          "PRICE_INPUT_UNCACHED": "0.30",
+          "PRICE_OUTPUT": "1.20",
+          "PROVIDER_RETRIES": "3",
+          "REQUEST_TIMEOUT": "240",
+          "TEMPERATURE": "0.0"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY"
+        ]
+      },
+      "timeout_seconds": 900,
+      "unenforced": []
+    },
+    "metrics": {
+      "environment": "checks-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/metrics.py"
+        ]
+      },
+      "timeout_seconds": 600,
+      "unenforced": []
+    },
+    "smoke": {
+      "environment": "checks-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/smoke.py"
+        ],
+        "env": {
+          "EXPECT_METHOD": "handle",
+          "TIMEOUT_SECONDS": "30"
+        }
+      },
+      "timeout_seconds": 900,
+      "unenforced": []
+    }
+  },
+  "suite": "codebase-decay-b2b-retail-py-judge-v1",
+  "task_file": "task.md",
+  "task_timeout_seconds": null,
+  "tasks": [
+    [
+      "task_01",
+      "104526919de378e6421b35e6fbd049fbee9cf336d7bf71ac4582c4ff3a3d4285"
+    ],
+    [
+      "task_02",
+      "850d277f571045bce256f11f975f41b8a3a92dc96f21fb36fe33d9032062c15d"
+    ],
+    [
+      "task_03",
+      "b71e0de831bd12411ed046417172aa1149b4b21af48e0c92b51b4c4a241a68b6"
+    ],
+    [
+      "task_04",
+      "73b35e350408e2e64ada2a4c2d9837e09d8ce7f84c715848c530dc6b0a7fa6cb"
+    ],
+    [
+      "task_05",
+      "f3897caeed717b6e5e3cccff5b6dcbda0fca871d61310973751a0710b695d11c"
+    ],
+    [
+      "task_06",
+      "a58fe3faa700c57fb8805c382eebce4fc89a7b061cc4212b55434e93fcc20e7c"
+    ],
+    [
+      "task_07",
+      "79d27f33c1d4965beede8e74dfa55caa01500d7414aaa8eadbab67b0a318cf1e"
+    ],
+    [
+      "task_08",
+      "7b02b75b5b7c1d0c746fc813be55f1f8bf83a6d0098bf51cc09a9ada9e521ee6"
+    ],
+    [
+      "task_09",
+      "8fab4963d4f3002c7b76daf8948489637142d2ac4e56bc34abb69bba9f3098f3"
+    ],
+    [
+      "task_10",
+      "eff6ac93c6edad2b61cc04154a4dab9ffeecff83607d61a564567bae0a6149df"
+    ],
+    [
+      "task_11",
+      "640e5266aa17a4e4cdb715048a05384ed3245e33195d5a0677eee61a0113bf5d"
+    ],
+    [
+      "task_12",
+      "de40aa7369242867f04a7ec99d511d5fd3a1cc22cf8ac39ca759c38ac2c811aa"
+    ],
+    [
+      "task_13",
+      "9da898f8295f369d6eb2f1d83f1eb0bb2d0d5034ebf9e44a9f73b4681f78781f"
+    ],
+    [
+      "task_14",
+      "30e94631d2f4bb4d419f0a3f204c69c79bd32f6a297fe71fc7615678e9f85e87"
+    ],
+    [
+      "task_15",
+      "b05cce3fe3d811dcbef53f5663851babcd60588c3b6e388b10a255a4c08975a4"
+    ],
+    [
+      "task_16",
+      "4de2b9ce97c8411c3fba020a494f0e253796208930c7625b4a5438643adeac1b"
+    ],
+    [
+      "task_17",
+      "f18ed4402c8cb69390b3179ed574b25a8fc4b017909c8b6cb30a07741bd826a4"
+    ],
+    [
+      "task_18",
+      "d467847a2da86de3e05c043cb3bad570e7655787a681d8cf7d798ae681bd6318"
+    ],
+    [
+      "task_19",
+      "7abb24a6adeb6abeb418fcd8cfc912b2e566e4ee91bc8cf2c116ed19aae8073d"
+    ],
+    [
+      "task_20",
+      "d3c45bdf8d84817492f9de0321fa8af417533cb016348932570555bd2081e971"
+    ],
+    [
+      "task_21",
+      "ddaf5c2e3f149006986a7521fdb8d90a60e36c1df86ec5b4ec787eed5b74cdb0"
+    ],
+    [
+      "task_22",
+      "97d524d60ecf03b20725dd66d328af5debc3559f661b0eeb650caf83c56454c8"
+    ],
+    [
+      "task_23",
+      "6f1227351e7e6aeb8315aeb00afb7cae3559e6758bb4b45e25910739d0b531ed"
+    ]
+  ]
+}
