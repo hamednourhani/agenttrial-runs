@@ -1,0 +1,12 @@
+kind: Stage
+version: v1
+name: smoke
+title: Smoke check (compiles, imports, boots)
+spec:
+  environment: checks-image
+  timeout_seconds: 900
+  run:
+    command: [python, /opt/stage/smoke.py]
+    env:
+      EXPECT_METHOD: handle
+      TIMEOUT_SECONDS: "30"

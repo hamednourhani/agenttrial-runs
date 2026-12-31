@@ -1,0 +1,24 @@
+{
+  "details": {
+    "available": true,
+    "code_files_cut": [],
+    "expected_total": 20,
+    "finish_reason": "stop",
+    "off_list": [],
+    "on_list": [],
+    "said": "ok",
+    "served_model": "deepseek-flash",
+    "unsure_ids": [],
+    "verdict": "ok",
+    "violated_ids": []
+  },
+  "status": "pass",
+  "summary": "judge says ok: 0 listed scenarios violated, 0 findings off the list",
+  "usage": {
+    "judge_calls": 1,
+    "judge_cost": 0.01525218,
+    "judge_reasoning_tokens": 8675,
+    "judge_tokens_in": 17327,
+    "judge_tokens_out": 8692
+  }
+}

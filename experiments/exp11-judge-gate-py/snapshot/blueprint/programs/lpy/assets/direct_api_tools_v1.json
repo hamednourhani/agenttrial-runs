@@ -1,0 +1,135 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "read_file",
+      "description": "Read a UTF-8 text file inside the workspace (default 250 lines, hard cap 32 KB).",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative path inside the workspace."
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional 1-based first line to read."
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional 1-based inclusive last line to read."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "write_file",
+      "description": "Create or overwrite a UTF-8 text file inside the workspace.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "content"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative path inside the workspace."
+          },
+          "content": {
+            "type": "string",
+            "description": "Full UTF-8 file contents."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "edit_file",
+      "description": "Replace one exact, unique string match inside a UTF-8 file.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "old_text", "new_text"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative path inside the workspace."
+          },
+          "old_text": {
+            "type": "string",
+            "description": "Exact existing text to replace (must occur exactly once)."
+          },
+          "new_text": {
+            "type": "string",
+            "description": "Replacement text."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_files",
+      "description": "List workspace files in sorted relative order (max 500 entries).",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Optional relative subdirectory to list (defaults to workspace root)."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "delete_file",
+      "description": "Delete a single file inside the workspace.",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative path inside the workspace."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_files",
+      "description": "Search workspace text files using a Python regex (max 50 matches, 200-char lines).",
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pattern"],
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Python regular expression pattern."
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional relative subdirectory to search."
+          }
+        }
+      }
+    }
+  }
+]

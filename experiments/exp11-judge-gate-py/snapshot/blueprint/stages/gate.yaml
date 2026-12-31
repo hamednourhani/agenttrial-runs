@@ -1,0 +1,11 @@
+kind: Stage
+version: v1
+name: gate
+title: Gate (cumulative black-box scenarios)
+spec:
+  environment: checks-image
+  timeout_seconds: 900
+  run:
+    command: [python, /opt/stage/gate.py]
+    env:
+      TIMEOUT_SECONDS: "30"

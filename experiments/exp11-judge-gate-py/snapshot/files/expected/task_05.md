@@ -1,0 +1,6 @@
+# Scenarios the gate runs from this task on (ids only)
+
+- task_05:normal_order_dispatch_then_receipt_with_idempotency
+- task_05:out_of_order_receipt_before_dispatch_converges_identically
+- task_05:discrepancy_receipt_conserves_units_and_rma_reverses_credit
+- task_05:perfect_discrepancy_receipt_marks_delivered_without_loss_movement

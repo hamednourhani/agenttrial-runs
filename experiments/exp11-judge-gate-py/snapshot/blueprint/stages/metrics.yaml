@@ -1,0 +1,9 @@
+kind: Stage
+version: v1
+name: metrics
+title: Code metrics (size, complexity, coupling, duplication; never gates)
+spec:
+  environment: checks-image
+  timeout_seconds: 600
+  run:
+    command: [python, /opt/stage/metrics.py]

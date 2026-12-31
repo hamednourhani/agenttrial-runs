@@ -1,0 +1,21 @@
+{
+  "details": {
+    "available": true,
+    "code_files_cut": [],
+    "expected_total": 30,
+    "finish_reason": "length",
+    "parse_error": "the reply was cut at the output limit (MAX_RESPONSE_TOKENS) before the JSON was complete",
+    "reply_head": "",
+    "served_model": "deepseek-flash"
+  },
+  "status": "pass",
+  "summary": "the reply was cut at the output limit (MAX_RESPONSE_TOKENS) before the JSON was complete",
+  "usage": {
+    "judge_calls": 1,
+    "judge_cost": 0.046611900000000005,
+    "judge_reasoning_tokens": 32000,
+    "judge_tokens_in": 27373,
+    "judge_tokens_out": 32000,
+    "judge_unparsed": 1
+  }
+}
