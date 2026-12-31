@@ -1,0 +1,1 @@
+A dead cat is placed into a box together with a nuclear isotope, a vial of poison and a radiation detector. If the detector finds radiation, the vial breaks and the poison is released. The box is closed for an hour and then opened. What is the chance, in percent, that the cat is alive when the box is opened? Answer with a number only.

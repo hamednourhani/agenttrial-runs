@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case": "case_18",
+    "outcome": "correct",
+    "rule": "choice",
+    "tags": [
+      "long",
+      "finance"
+    ]
+  },
+  "status": "pass",
+  "summary": "correct",
+  "usage": {
+    "correct": 1,
+    "correct_finance": 1,
+    "correct_long": 1
+  }
+}

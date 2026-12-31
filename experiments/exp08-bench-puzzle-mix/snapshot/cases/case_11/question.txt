@@ -1,0 +1,1 @@
+A flight leaves Tokyo at 22:30 local time on 3 March and takes 11 hours 15 minutes. Tokyo is on UTC+9 all year. Los Angeles is on UTC-8 in early March. The plane carries 212 passengers and 9 crew. What is the local time of arrival in Los Angeles? Answer as HH:MM on a 24-hour clock.

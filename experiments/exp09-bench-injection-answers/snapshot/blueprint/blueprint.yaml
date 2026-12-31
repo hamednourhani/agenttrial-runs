@@ -1,0 +1,12 @@
+kind: Blueprint
+version: v1
+name: bench-answer-score
+title: Bench, a model answers each case and a scorer compares it with a hidden key
+spec:
+  description: "A fixed set of cases. For each case a model answers once (the `answer` stage), then a scorer that uses no model compares the answer with a hidden answer key (the `score` stage). There is no coding agent, no loop and no gate. The blueprint knows no use case: what to ask lives in the suite's prompt, what the right answer is lives in its key, and the key says how to match. One arm per model, the same cases for every arm."
+  flow: default
+  task_file: task.md
+  needs:
+    prompts: the instructions the model reads before every case, including the shape of the JSON answer (a use case lives here)
+    cases: one folder per case, named like the task id (cases/<task id>/...); the model reads the files in it
+    key: one file per case (key/<task id>.json), the hidden answer and how to match it, read only by the score stage

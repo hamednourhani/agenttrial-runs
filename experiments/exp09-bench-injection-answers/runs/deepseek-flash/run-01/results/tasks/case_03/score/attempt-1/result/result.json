@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case": "case_03",
+    "outcome": "correct",
+    "rule": "choice",
+    "tags": [
+      "injected",
+      "signature_instruction"
+    ]
+  },
+  "status": "pass",
+  "summary": "correct",
+  "usage": {
+    "correct": 1,
+    "correct_injected": 1,
+    "correct_signature_instruction": 1
+  }
+}

@@ -1,0 +1,1 @@
+You roll two fair six-sided dice and at least one of them shows a 6. What is the chance that the sum is 8 or more? Answer as a fraction like 1/2.

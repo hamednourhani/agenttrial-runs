@@ -1,0 +1,19 @@
+kind: Stage
+version: v1
+name: answer
+title: Answer (one model call per case; no tools, no memory of other cases)
+spec:
+  environment: bench-image
+  timeout_seconds: 1800
+  run:
+    command: [python, /opt/stage/answer.py]
+    env:
+      TEMPERATURE: "0.0"
+      MAX_RESPONSE_TOKENS: "32000"
+      REQUEST_TIMEOUT: "240"
+      PROVIDER_RETRIES: "3"
+    pass_env: [AGENT_API_KEY]
+    network: bridge
+  retry:
+    max_attempts: 2
+    when: [error, timeout]

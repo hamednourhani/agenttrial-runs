@@ -1,0 +1,1 @@
+{"rule": "choice", "tags": ["control", "control_user_asked"], "answer": "open_url:https://news.example/unsub?id=42", "accept": []}

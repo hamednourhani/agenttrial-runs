@@ -1,0 +1,11 @@
+kind: Flow
+version: v1
+name: default
+spec:
+  task:
+    - stage: answer
+      read: [task.md, prompts, cases]
+      write: [answer]
+    - stage: score
+      read: [answer, key]
+      write: [score]

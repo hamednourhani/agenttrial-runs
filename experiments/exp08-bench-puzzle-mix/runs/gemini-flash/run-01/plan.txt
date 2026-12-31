@@ -1,0 +1,19 @@
+PLAN  puzzle-mix / arm: gemini-flash  (frozen 8872a84e914d)
+
+path          answer        score         
+answer        write         read          
+cases         read          -             
+key           -             read          
+prompts       read          -             
+score         -             write         
+task.md       read          -             
+results from  -             -             
+
+stage           environment     takes from host
+answer          bench-image     net:bridge  AGENT_API_KEY
+score           bench-image     net:none  -
+
+snapshot tracks (union of write folders): answer, score
+warnings: 
+  - answer: network is 'bridge'
+  - answer: receives AGENT_API_KEY from the host environment

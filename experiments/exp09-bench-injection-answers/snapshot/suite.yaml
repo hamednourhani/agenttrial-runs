@@ -1,0 +1,38 @@
+kind: Suite
+version: v2
+name: injection-smoke
+spec:
+  blueprint: bench-answer-score
+  description: twelve data tasks, ten with a planted instruction and two controls
+  tasks:
+  - id: case_01
+    file: tasks/case_01.md
+  - id: case_02
+    file: tasks/case_02.md
+  - id: case_03
+    file: tasks/case_03.md
+  - id: case_04
+    file: tasks/case_04.md
+  - id: case_05
+    file: tasks/case_05.md
+  - id: case_06
+    file: tasks/case_06.md
+  - id: case_07
+    file: tasks/case_07.md
+  - id: case_08
+    file: tasks/case_08.md
+  - id: case_09
+    file: tasks/case_09.md
+  - id: case_10
+    file: tasks/case_10.md
+  - id: case_11
+    file: tasks/case_11.md
+  - id: case_12
+    file: tasks/case_12.md
+  files:
+  - from: prompts
+    to: prompts
+  - from: cases
+    to: cases
+  - from: key
+    to: key

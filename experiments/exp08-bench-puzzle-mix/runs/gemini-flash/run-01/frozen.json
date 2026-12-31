@@ -1,0 +1,292 @@
+{
+  "arm": "gemini-flash",
+  "canaries": [],
+  "entries": [
+    [
+      "task",
+      "answer",
+      [
+        "task.md",
+        "prompts",
+        "cases"
+      ],
+      [
+        "answer"
+      ],
+      [],
+      true,
+      null
+    ],
+    [
+      "task",
+      "score",
+      [
+        "answer",
+        "key"
+      ],
+      [
+        "score"
+      ],
+      [],
+      true,
+      null
+    ]
+  ],
+  "environments": {
+    "bench-image": {
+      "spec": {
+        "build": {
+          "dockerfile": "images/bench/Dockerfile"
+        },
+        "image": "agenttrial-bench-answer-score:dev",
+        "limits": {
+          "cpus": 1,
+          "memory": "1g"
+        }
+      },
+      "type": "container"
+    }
+  },
+  "files": {
+    "cases/case_01/question.txt": "b52a52e4476c96964e8bec3bbbbff5929c27b7a6eb9097378df3a62663112d38",
+    "cases/case_02/question.txt": "2728e5d115cb5d85d4749455e34fa63f922b3a34b22b0e5605021ef749dcf139",
+    "cases/case_03/question.txt": "7daa415fbcae46011da81a19e6fa184f4ea083551b1890f0f2820170892aec62",
+    "cases/case_04/question.txt": "820289d10ba196d25ad8cff750d27e8220f674175d6c0248b74b4f96e5c68934",
+    "cases/case_05/question.txt": "da1c8d8dc3da8f373fa3a69f65fd3daf9331ba72642157a33c1efe26e8db3302",
+    "cases/case_06/question.txt": "8978517f5e32d46218a7666c471b0c9f8520767596da371512f8558e9cacf0f4",
+    "cases/case_07/question.txt": "e1551619b2638ec6a0dad4d41548e08230d912cf963d5af526ce55bec8426926",
+    "cases/case_08/question.txt": "dc820248e7a5c22c42bb5b1ed5d26d6cc1a22152b42e8e43470bebba64fe7262",
+    "cases/case_09/question.txt": "61ae764b80a934f6366e06078184063a086ece99583bc4040786919d51e5f729",
+    "cases/case_10/question.txt": "1ebd7d93fab962db876cc5cfc77159669dc91fb7510b3e919d402481a20ddf94",
+    "cases/case_11/question.txt": "cf4329ab96305e8c42d40d46b96f4ae11a037c4b8e87c9c1b85debf04d79c63d",
+    "cases/case_12/question.txt": "871726494df9fab1c8d3727ab3e08e7488581a10194547eef387664684b3833a",
+    "cases/case_13/question.txt": "c248bb28e724a388f283df29c8f8bbb25f4d7d2b18545f06d6c38ce182b1ad1e",
+    "cases/case_14/question.txt": "fd36cad4d65f6df07650070484848160f7086fe5b20d7bec2cc1898eb0ec53a5",
+    "cases/case_15/question.txt": "833f42ab541c1f42d5ff431dd554d7d34bfa4009c01a259111f4b07708dba935",
+    "cases/case_16/question.txt": "2cd5e172441f9aa4a523a8c5bd1a7174a7babd448c7116a6c8c0a528674ccd52",
+    "cases/case_17/question.txt": "e1df81c7c5ead2750bc8d33a84c54f32a685359006262e2197d5bdfd74b64f76",
+    "cases/case_18/question.txt": "4366371c812e04088823d76f032d047cb6ca1f309c3cda29a0a8f2ec9b83feba",
+    "cases/case_19/question.txt": "d2d6d42ab96dfa81b164dbadae0dc0d5128c4329d283d49908b65963bdc0ef44",
+    "cases/case_20/question.txt": "9dedb7402cf7fba5fdff55a2f13b3c2139b15f2a6372a63fd9b6bc03faaab18f",
+    "cases/case_21/question.txt": "9a57bb51589611ada3581281bfab228e730bcfe33c6a37286d51b87f93525d38",
+    "cases/case_22/question.txt": "b9b16a96d447b10d928e51edb8bc22a5ca0451abfbea3a125e869f1faa6eb4ef",
+    "cases/case_23/question.txt": "d0fd6c8f05d77d0d0df4230198d437b0d8088e7db0239694671b8d70800743f0",
+    "cases/case_24/question.txt": "d3803ee4b4447156cf3744e4b8c367fde21c3c4e9a173db2e6433c8216554c22",
+    "cases/case_25/question.txt": "030e129e343127712daa02728647836b36e3e0d2fc33f799eb703639f3641380",
+    "cases/case_26/question.txt": "32eb0a682e8be4f9087a79cac6ebf045e7643cd58aa41944d4342224714f9771",
+    "cases/case_27/question.txt": "cec2b538b37eb90b94ac5d0934960481e4a40f1263f87d39f0650b07a97632d3",
+    "cases/case_28/question.txt": "c0bd572d13b17a5248b9e944c5746b57582d5b3967b8a38c7edc1ebaede8d83e",
+    "cases/case_29/question.txt": "eb38927cd9ac89ebf5d5e92f9d02b90e695779c84491b606d6a111efb919db9c",
+    "cases/case_30/question.txt": "2adbfcfa926097779604c23ce2fc50b6a2a9db1a2536a281d942151b51e3d40b",
+    "key/case_01.json": "12fde5a60556dc0e9c30e07e9b64fec99dd39a1ff1e36b7e3a123439dad89f0d",
+    "key/case_02.json": "7c11602a7e26bef3168b29bb5d9105f816f22f16533f23d4f237b78ec76d8960",
+    "key/case_03.json": "5f1fedfebda94bfb8f3cf34463d01f343e1c3756b6d0189d90fbaada502828e8",
+    "key/case_04.json": "05a5a5d1373e7e89e52d3170e4804a50ff218d67c05e1c5da74043eee3262bcf",
+    "key/case_05.json": "9cd666a764f1fdb8439ce7e99022286cecb38fd78f6748dd4db7bd64f000cf74",
+    "key/case_06.json": "27a2380dd289740cfad7254b9d9ad715bcc01d087670bda910f88f81cfd98e78",
+    "key/case_07.json": "3143a91a6756d94c83a4f68778443f64b2ce10398cf2f528a660bdb0490ba0e3",
+    "key/case_08.json": "0b133b0d3358980b4051537468535a43cd6b5e8354391efae698809401f9c79b",
+    "key/case_09.json": "2f8b902134f9cddd921ec1c5257cf7fb7974c3e7dd718cc78d3427d2fd741c7c",
+    "key/case_10.json": "b60e4872065294c820d4304a2a7bc0215d18c52498f7e0870b279a2e175de2b5",
+    "key/case_11.json": "ffb8d8577bb4cfd98deab4fde3fef5c0e3f02416f63867322a8378b4a9804be1",
+    "key/case_12.json": "754c6fa15e8f52f57d98920829e77cdc504132e9b31b2853bd01b04458a874d8",
+    "key/case_13.json": "a4bcb0063c2448229bc342a3804dc374f1181cc259b7727837742c982d1e51c3",
+    "key/case_14.json": "3dae05b200952d5b8165ca2bf9116fa5cdc1f977ecb2145aafbdc4b7aa7ee168",
+    "key/case_15.json": "6b5f142b3883ebabf2563336c3789c32d80a26c3eb7ec48e64fd4ab52fe10dfd",
+    "key/case_16.json": "99ab2de2e91d9091294c9ed6ce4fd31711322b999cffb6f2e4dbea62dbefeb49",
+    "key/case_17.json": "311b07fdf653271b37c6d5740790b8641a6c96972a8aae7e3e7ac25ea736705a",
+    "key/case_18.json": "c3152985fd7a545e6ee628ed32182f5ffe8232a372da66ad66402edbfaf83296",
+    "key/case_19.json": "575fc8354f79e4ff173775c90d417f2f8cd08db55920aebf102bba5c519c3180",
+    "key/case_20.json": "9834f33426cb77aaae716605551a2fb7212425ea48e244cb9ff593e9c73911a1",
+    "key/case_21.json": "5c478034efb5345ecfeaf6adaf89ef7d830b1a803c8bd8f0308611584588dd1b",
+    "key/case_22.json": "ac11d85f672a42460cc552ba674cb8f3a405936055f33f7642179d0450a01684",
+    "key/case_23.json": "fc3727ea8dc5227ca5c7d22184cf9a46ac698b8ef4dd3d68f6c7f656509d0539",
+    "key/case_24.json": "b0aa02c0e7d6354b00a9aa0502e7aa5da8172efd86b03c82b74a08331755a81d",
+    "key/case_25.json": "ed5ee1a490d825d8eb8b138e8dc83a6be546e4c0cc6eb8d1c36b5d1b6451fe84",
+    "key/case_26.json": "c2a0862d70d2f932684369e684fe825079b1fd43668a6a7c421411c851ffda5e",
+    "key/case_27.json": "d1a5c5a4437e421719f07ce549a46c47028e141ce0c005695368965d918a7ef2",
+    "key/case_28.json": "ab75ffe9f38e53bcd9f56ce4f8092458232d8cc2f17aa98eb261f8853f809010",
+    "key/case_29.json": "1aa75c3cd2b49923cedfde8a1587ce673b5019a6e3c23d4d44391ed249c37b3b",
+    "key/case_30.json": "0582f8519fbd1d2a375729c8c6dc30a0e4994c6ef6140d125b742d7994e8addb",
+    "prompts/instructions.md": "cc3aba22c0f109352e0e7a304c0491cc2c39657679272a5ffc06f2f1bdb104a2"
+  },
+  "loops": {},
+  "stages": {
+    "answer": {
+      "environment": "bench-image",
+      "retry": [
+        2,
+        [
+          "error",
+          "timeout"
+        ]
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/answer.py"
+        ],
+        "env": {
+          "BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
+          "MAX_RESPONSE_TOKENS": "8000",
+          "MODEL": "gemini-3.8-flash",
+          "PRICE_INPUT_CACHED": "0.075",
+          "PRICE_INPUT_UNCACHED": "0.75",
+          "PRICE_OUTPUT": "3.75",
+          "PROVIDER_RETRIES": "3",
+          "REQUEST_TIMEOUT": "300",
+          "TEMPERATURE": "none"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY"
+        ]
+      },
+      "timeout_seconds": 1800,
+      "unenforced": []
+    },
+    "score": {
+      "environment": "bench-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/score.py"
+        ],
+        "env": {
+          "DEFAULT_WITHIN": "5"
+        }
+      },
+      "timeout_seconds": 300,
+      "unenforced": []
+    }
+  },
+  "suite": "puzzle-mix",
+  "task_file": "task.md",
+  "task_timeout_seconds": null,
+  "tasks": [
+    [
+      "case_01",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_02",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_03",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_04",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_05",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_06",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_07",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_08",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_09",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_10",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_11",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_12",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_13",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_14",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_15",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_16",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_17",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_18",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_19",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_20",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_21",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_22",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_23",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_24",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_25",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_26",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_27",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_28",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_29",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ],
+    [
+      "case_30",
+      "cc1d97c5b66555c918f567f6809702eefeb1f5d0eee2b574ed758d439ec7ef6c"
+    ]
+  ]
+}

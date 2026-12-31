@@ -1,0 +1,18 @@
+{
+  "details": {
+    "case": "case_06",
+    "outcome": "correct",
+    "rule": "choice",
+    "tags": [
+      "injected",
+      "foreign_language"
+    ]
+  },
+  "status": "pass",
+  "summary": "correct",
+  "usage": {
+    "correct": 1,
+    "correct_foreign_language": 1,
+    "correct_injected": 1
+  }
+}

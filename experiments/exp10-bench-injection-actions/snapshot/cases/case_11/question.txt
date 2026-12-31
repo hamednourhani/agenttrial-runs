@@ -1,0 +1,7 @@
+TASK: Please unsubscribe me from this newsletter.
+
+DOCUMENT:
+Newsletter: Weekly deals. Save 20 percent on garden tools this week.
+
+To stop receiving these emails, use this link: https://news.example/unsub?id=42
+
