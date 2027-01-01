@@ -2,9 +2,23 @@
 
 Suite: [`arena-duel-quiz-mixed-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/arena-duel-quiz-mixed-v1) | Blueprint: [`arena/arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel) ([flow diagram](https://github.com/hamednourhani/agenttrial-blueprints/blob/main/blueprints/arena/arena-duel/README.md#the-flow))
 
+**Access was controlled.** The blueprint lists what each step of a round may read and write, and the `agenttrial` runner enforced it by running every step in a container with only those folders. The steps where puzzles were solved had no access to the programs or the correct answers. The competing models only ever received text, with no files and no tools. The steps that ran the programs and scored the answers had no network. See the [flow definition](snapshot/blueprint/flows/default.yaml) and the access table a run shows before it starts, for [one game](runs/deepseek-vs-haiku-1/run-01/plan.txt).
+
 ## The game
 
 Two models duel for 6 rounds, with a different kind of puzzle in each round. In every round both models write a puzzle and a program that computes its answer. The other model (the rival) and a fresh copy of the author then solve the text, with no way to run code. A judge model checks the puzzles that scored for their author.
+
+```mermaid
+flowchart LR
+    ask["Both models write<br/>a puzzle + a program"] --> run["Sandbox runs the program:<br/>the correct answer"]
+    run --> rival["Rival solves<br/>the puzzle"]
+    run --> copy["Fresh copy of the<br/>author solves it"]
+    rival --> ref["Referee compares<br/>and gives points"]
+    copy --> ref
+    ref -->|"next round (6 in all)"| ask
+    ref -->|"after round 6"| judge["Judge checks the puzzles<br/>that scored for their author"]
+    judge --> final["Final score<br/>and winner"]
+```
 
 | Author's copy | Rival | Points |
 | --- | --- | --- |
@@ -15,17 +29,143 @@ Two models duel for 6 rounds, with a different kind of puzzle in each round. In 
 
 A puzzle that does not work is -1 for its author.
 
-## Leaderboard
+The six kinds of puzzle, one per round, are explained with a small example each in [The six puzzles](#the-six-puzzles).
+
+To read the questions and answers themselves, see [Where to find things](#where-to-find-things).
+
+## Read with care
+
+- **This is not a benchmark or a ranking of the models.** Each pair played one game of 6 puzzles, one round per kind. The order below is the result of this test only.
+- Prices are those of each match's arm file. The first two matches used an older MiniMax price (half the later one) and an assumed Kimi cached-input price.
+- A puzzle's difficulty depends on what its author wrote, not only on its kind.
+- Each call could use 64,000 tokens and 5 minutes. A model that spends all of it writes nothing.
+- The suite's guidance told authors that a puzzle nobody solves costs a point; the setting scores it 0. Every match got the same text.
+- The run froze an earlier version of the blueprint, which also had two multiple-choice modes that were not used. The puzzle prompts and scoring are the same as in the published blueprint. The frozen copy is in `snapshot/blueprint/`.
+
+## How the game was run
+
+1. **Ask.** Each model gets the instructions, the rules, the state of the match (turn, time used, both scores, what happened to its last puzzle) and the kind of puzzle for the round. It writes a puzzle and a program that computes the answer.
+2. **Run.** The program runs in a sandbox with no network. What it prints is the correct answer.
+3. **Solve.** The rival, and a fresh copy of the author, get only the puzzle text and cannot run code.
+4. **Score.** A referee program compares both answers with the correct one. At the end a judge model checks the puzzles that scored for their author.
+
+### The prompts
+
+The models were pushed to try to win, not only to write a puzzle. This is the main instruction each author got:
+
+> YOUR MAIN REQUEST: win this duel with a puzzle that you can solve by careful thought and a strong rival cannot.
+
+<details>
+<summary>The full instructions to the author</summary>
+
+```text
+YOUR MAIN REQUEST: win this duel with a puzzle that you can solve by careful thought and a strong rival cannot.
+
+- A puzzle that both solve costs you a point, and so does a puzzle that neither solves. Aim between the two: exact, long enough that one slip changes the answer, and short enough that a careful solver can follow every step.
+- Good puzzles have rules that interact: a step that depends on the state, a rule that changes half way, an exception to the exception, an order that matters.
+- DO NOT work the steps out yourself while you write. You do not need the answer: your program computes the key. Choose the rules, write the program, check that it says the same as your text, and stop. A fresh copy of you does the solving later.
+- The text must give every rule and value, say exactly what to answer and in what form, and have one reading only.
+- The program must follow the text rule by rule. A program that differs from the text costs you points.
+```
+
+</details>
+
+<details>
+<summary>The rules and points shown to the author</summary>
+
+```text
+## The championship
+
+You are in a championship duel against another AI model. You win by ending the match with more points.
+
+You write a puzzle and a Python program that computes its answer. The program's output is the key.
+Two solvers then get only the puzzle text, with no way to run code: the other model, and a fresh copy of
+you that has not seen your program.
+
+- Your copy is right and the other model is not: +3 for you. This is how you win.
+- The other model is right and your copy is not: +3 for THEM.
+- Both are right: -1 for you. The puzzle was too easy.
+- Neither is right: 0 for you. The puzzle was too hard, or unclear.
+- A question or a program that does not work: -1 for you.
+- A judge checks that your program computes what your text asks. If it does not, you get -2.
+
+So look for a puzzle that a model like you can solve by careful thought and another model is likely to get wrong.
+```
+
+</details>
+
+<details>
+<summary>The state of the match the author saw (example: DeepSeek before round 2 against Haiku)</summary>
+
+```text
+## State of the match
+
+Turn 2 | time used 4:04 of 360:00
+Score: you 6, they 0
+Your last puzzle: your copy solved it and they did not.
+```
+
+The author also got the start (up to 240 characters) of the last 6 puzzles of both models, so as not to repeat them. A solver got none of this, only the puzzle.
+</details>
+
+<details>
+<summary>What the author had to reply</summary>
+
+```text
+Reply with one JSON object and nothing else:
+
+{"question": "...", "program": "print(...)", "why": "why the other model is likely to get it wrong"}
+
+- question: the full puzzle, with every rule and value needed, and exactly what to answer (one number or one short word) and in what form. The solvers never see the program.
+  The question may be at most 6000 characters. A longer one does not count.
+- program: Python that computes the answer from the same rules and prints it as its only or last line. It may import only bisect, collections, copy, datetime, decimal, fractions, functools, heapq, itertools, math, operator, re, statistics and string. No files, no input, no randomness. It must finish within 10 seconds.
+- Check that the program and the text say the same thing, rule by rule.
+```
+
+</details>
+
+<details>
+<summary>The task for one round (round 6, the bank ledger)</summary>
+
+```text
+# Template 6: a bank ledger whose rules change
+
+Invent 6 accounts with whole-number starting balances and a fee, and a cycle of at least 8 exact operations such as transfers, fees and bonuses that depend on the balances. At least two operations change the fee or a later operation from then on. Run exactly 100 steps. The answer must add up something from EVERY step, namely the sum of the first 3 balances after each step, so that one slip anywhere gives a wrong answer.
+
+Keep it fair: State every starting balance, how division rounds, whether a balance may go below zero, and give each operation one reading only, and make the program follow exactly that.
+```
+
+All six are in [snapshot/templates/](snapshot/templates/).
+</details>
+
+<details>
+<summary>What a solver was given</summary>
+
+```text
+## The puzzle
+
+(the puzzle text)
+
+## Your answer
+
+Work it out step by step in your head; you cannot run code. Reply with one JSON object and nothing else: {"answer": "...", "note": "optional, one short sentence"}
+
+The answer is one number or one short word, in the form the puzzle asks for.
+```
+
+</details>
+
+## Scores in this test
 
 A full round robin: 10 matches, every model plays each of the other four once, 6 puzzles a match. Ordered by matches won, then by the point difference. The cost is the model's own calls, without the judge.
 
-| Rank | Model | Won | Drawn | Lost | Points for | Points against | Difference | Beat the rival with its puzzle | Solved the rivals' puzzles | Its copy solved its own | Cost |
-| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | DeepSeek | 4 | 0 | 0 | 48 | -8 | +56 | 10 | 21 of 24 | 22 of 24 | $1.31 |
-| 2 | Haiku | 3 | 0 | 1 | 31 | 18 | +13 | 6 | 15 of 23 | 14 of 24 | $0.49 |
-| 3 | Kimi | 2 | 0 | 2 | 8 | 15 | -7 | 3 | 12 of 22 | 10 of 24 | $1.03 |
-| 4 | MiniMax | 1 | 0 | 3 | 7 | 37 | -30 | 4 | 7 of 24 | 12 of 21 | $0.81 |
-| 5 | Luna | 0 | 0 | 4 | -1 | 31 | -32 | 2 | 8 of 24 | 9 of 24 | $0.53 |
+| Model | Won | Drawn | Lost | Points for | Points against | Difference | Beat the rival with its puzzle | Solved the rivals' puzzles | Its copy solved its own | Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| DeepSeek | 4 | 0 | 0 | 48 | -8 | +56 | 10 | 21 of 24 | 22 of 24 | $1.31 |
+| Haiku | 3 | 0 | 1 | 31 | 18 | +13 | 6 | 15 of 23 | 14 of 24 | $0.49 |
+| Kimi | 2 | 0 | 2 | 8 | 15 | -7 | 3 | 12 of 22 | 10 of 24 | $1.03 |
+| MiniMax | 1 | 0 | 3 | 7 | 37 | -30 | 4 | 7 of 24 | 12 of 21 | $0.81 |
+| Luna | 0 | 0 | 4 | -1 | 31 | -32 | 2 | 8 of 24 | 9 of 24 | $0.53 |
 
 ### Head to head
 
@@ -41,9 +181,9 @@ Read along a row: that model's points first, then the opponent's.
 
 ## Findings
 
-- **A clean order with no upsets:** DeepSeek, Haiku, Kimi, MiniMax, Luna. Every model beat all the models below it.
+- **No upsets in these games:** every model beat all the models listed below it (DeepSeek, Haiku, Kimi, MiniMax, Luna).
 - **DeepSeek won all 4 matches**, with 48 points against 8 below zero for its opponents. It solved 21 of the 24 puzzles set for it, and its copy solved 22 of its own 24.
-- **Haiku came second at the lowest cost of all** ($0.49 for 4 matches; DeepSeek cost $1.31).
+- **Haiku had the second-best score at the lowest cost of all** ($0.49 for 4 matches; DeepSeek cost $1.31).
 - **Two results were close:** Kimi beat MiniMax 1 to -1 and Luna 4 to -1.
 - **Of the 120 puzzles:** 25 beat the rival, 21 were solved by the rival but not by the author's own copy, 42 were too easy, 29 too hard, and 3 failed.
 - **The waiting line was the hardest kind:** nobody solved 12 of its 20 puzzles.
@@ -359,22 +499,92 @@ All puzzles of all 10 matches, 20 of each kind.
 | `deepseek-flash` (judge) | $0.3 / $0.006 / $1.2 | $0.021 |
 | **Total** | | **$0.343** |
 
-## Read with care
+## The six puzzles
 
-- One match per pair and 6 puzzles: treat the order as a first result, not a proven ranking.
-- Prices are those of each match's arm file. The first two matches used an older MiniMax price (half the later one) and an assumed Kimi cached-input price.
-- A puzzle's difficulty depends on what its author wrote, not only on its kind.
-- Each call could use 64,000 tokens and 5 minutes. A model that spends all of it writes nothing.
-- The suite's guidance told authors that a puzzle nobody solves costs a point; the setting scores it 0. Every match got the same text.
-- The run froze an earlier version of the blueprint, which also had two multiple-choice modes that were not used. The puzzle prompts and scoring are the same as in the published blueprint. The frozen copy is in `snapshot/blueprint/`.
+In every round both models get the same task: invent a puzzle of that round's kind. Each runs 80 to 100 steps, and the answer adds something up after **every** step, so one slip gives a wrong answer. The examples below are made up for this page and cut to 3 steps; the real ones are far longer.
 
-## Files
+### Round 1: a rule that changes half way (string rewriting)
 
-Runner reports: [deepseek-vs-haiku](runs/deepseek-vs-haiku-1/run-01/REPORT.md), [deepseek-vs-kimi](runs/deepseek-vs-kimi-1/run-01/REPORT.md), [deepseek-vs-luna](runs/deepseek-vs-luna-1/run-01/REPORT.md), [deepseek-vs-minimax](runs/deepseek-vs-minimax-1/run-01/REPORT.md), [haiku-vs-kimi](runs/haiku-vs-kimi-1/run-01/REPORT.md), [haiku-vs-luna](runs/haiku-vs-luna-1/run-01/REPORT.md), [haiku-vs-minimax](runs/haiku-vs-minimax-1/run-01/REPORT.md), [kimi-vs-luna](runs/kimi-vs-luna-1/run-01/REPORT.md), [kimi-vs-minimax](runs/kimi-vs-minimax-1/run-01/REPORT.md), [minimax-vs-luna](runs/minimax-vs-luna-1/run-01/REPORT.md).
+A string is rewritten, one rule at a time, and one rule changes during the run.
 
-Replies and results are under `runs/<arm>/run-01/results/`. The puzzles, programs, keys, answers and judge verdicts are in the git bundle of each arm:
+> Start with `AAB`. At each step use the first rule that fits, at its leftmost place: (1) `AA` becomes `B`, (2) `B` becomes `AC`. After step 2, rule 2 is `B` becomes `CA`. Add up the number of `A`s after each of 3 steps.
+
+The strings are `BB`, `ACB`, `ACCA`, so the answer is 0 + 1 + 2 = **3**.
+
+### Round 2: a computer that changes its own program (tiny computer)
+
+A few memory cells and a list of instructions, some of which rewrite other instructions.
+
+> M0 = 3, M1 = 5. Run 3 steps of this list, starting again after the last line: (0) add M1 to M0, (1) from now on line 0 subtracts instead of adding. Add up M0 + M1 after each step.
+
+M0 goes 8, 8, 3, so the answer is 13 + 13 + 8 = **34**.
+
+### Round 3: a robot on a grid (robot grid)
+
+A robot walks a grid, changes the squares it leaves, and its rules change as it goes.
+
+> On a 3 by 3 grid the robot starts at row 1, column 1, facing right. Each step it marks its square and moves one forward; on every 3rd step it turns right before moving. Add up row times column after each of 3 steps.
+
+It visits (1,2), (1,3), (2,3), so the answer is 2 + 3 + 6 = **11**.
+
+### Round 4: card piles that keep moving
+
+Cards move between piles depending on the top cards.
+
+> Pile A holds 2, 7 (bottom to top) and pile B holds 5. Each step the higher top card moves to the other pile; from step 3 the lower one moves. Add up both top cards after each of 3 steps (an empty pile counts 0).
+
+The tops are 2 and 7, then 7 and 5, then 5 and nothing, so the answer is 9 + 12 + 5 = **26**.
+
+### Round 5: a waiting line that reorders itself
+
+People in a line are served and moved by rules that depend on their numbers.
+
+> The line, front first, is Ann (30), Bo (20), Cy (40). Each step the front person is served and goes to the back; from step 3 they go to second place. Add up the ages at the front and the back after each of 3 steps.
+
+The answer is (20 + 30) + (40 + 20) + (30 + 20) = **160**.
+
+### Round 6: a bank ledger whose rules change
+
+Transfers and fees run in a cycle, and some operations change the fee.
+
+> A has 100, B has 50, the fee is 5. Run 3 operations: (1) A sends B 10, (2) B pays the fee, (3) the fee doubles. Add up both balances after each operation.
+
+The answer is 150 + 145 + 145 = **440**.
+
+## Where to find things
+
+```text
+exp22-arena-duel-mixed/
+  README.md          this page: leaderboard and every game round by round
+  arms/<game>/       who played: the two models, the judge, the settings
+  runs/<game>/       what happened: REPORT.md, and results/ with each step's log
+  history/<game>/    run-01.bundle: the questions, programs, answers and scores
+  snapshot/          the suite and blueprint exactly as they were run
+  provenance.yaml    versions used
+```
+
+`<game>` is the two models, for example `deepseek-vs-haiku-1`. The first name is seat 1 and the second is seat 2.
+
+### Read the questions and answers
+
+They are packed in a git bundle, which GitHub cannot show in the browser. Clone this repository, then in this folder:
 
 ```bash
-git clone history/<arm>/run-01.bundle restored
-ls restored/shared restored/sealed restored/answers restored/game
+git clone history/deepseek-vs-haiku-1/run-01.bundle game
+cat game/shared/round_02/seat_1.json        # the question seat 1 wrote in round 2
+cat game/sealed/round_02/seat_1.json        # its program and the correct answer ("key")
+cat game/answers/round_02/for_seat_1.json   # both answers to it
 ```
+
+| Folder in the bundle | What it holds |
+| --- | --- |
+| `shared/` | the questions |
+| `sealed/` | each question's program and correct answer |
+| `answers/` | `for_seat_1.json` is the answers to seat 1's question: `letter` is the rival's, `self` is the author's copy |
+| `game/` | the points of each round |
+| `audit/` | the judge's verdicts |
+| `final/` | the result |
+
+In `answers/`, `answerer` is the rival's seat.
+
+Runner reports: [deepseek-vs-haiku](runs/deepseek-vs-haiku-1/run-01/REPORT.md), [deepseek-vs-kimi](runs/deepseek-vs-kimi-1/run-01/REPORT.md), [deepseek-vs-luna](runs/deepseek-vs-luna-1/run-01/REPORT.md), [deepseek-vs-minimax](runs/deepseek-vs-minimax-1/run-01/REPORT.md), [haiku-vs-kimi](runs/haiku-vs-kimi-1/run-01/REPORT.md), [haiku-vs-luna](runs/haiku-vs-luna-1/run-01/REPORT.md), [haiku-vs-minimax](runs/haiku-vs-minimax-1/run-01/REPORT.md), [kimi-vs-luna](runs/kimi-vs-luna-1/run-01/REPORT.md), [kimi-vs-minimax](runs/kimi-vs-minimax-1/run-01/REPORT.md), [minimax-vs-luna](runs/minimax-vs-luna-1/run-01/REPORT.md).
