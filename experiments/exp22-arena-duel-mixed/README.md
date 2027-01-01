@@ -15,6 +15,8 @@ Two models duel for 6 rounds, with a different kind of puzzle in each round. In 
 
 A puzzle that does not work is -1 for its author.
 
+The six kinds of puzzle, one per round, are explained with a small example each in [The six puzzles](#the-six-puzzles).
+
 ## Leaderboard
 
 A full round robin: 10 matches, every model plays each of the other four once, 6 puzzles a match. Ordered by matches won, then by the point difference. The cost is the model's own calls, without the judge.
@@ -358,6 +360,58 @@ All puzzles of all 10 matches, 20 of each kind.
 | `openai/gpt-6-luna` | $0.1 / $0.01 / $0.5 | $0.091 |
 | `deepseek-flash` (judge) | $0.3 / $0.006 / $1.2 | $0.021 |
 | **Total** | | **$0.343** |
+
+## The six puzzles
+
+In every round both models get the same task: invent a puzzle of that round's kind. Each runs 80 to 100 steps, and the answer adds something up after **every** step, so one slip gives a wrong answer. The examples below are made up for this page and cut to 3 steps; the real ones are far longer.
+
+### Round 1: a rule that changes half way (string rewriting)
+
+A string is rewritten, one rule at a time, and one rule changes during the run.
+
+> Start with `AAB`. At each step use the first rule that fits, at its leftmost place: (1) `AA` becomes `B`, (2) `B` becomes `AC`. After step 2, rule 2 is `B` becomes `CA`. Add up the number of `A`s after each of 3 steps.
+
+The strings are `BB`, `ACB`, `ACCA`, so the answer is 0 + 1 + 2 = **3**.
+
+### Round 2: a computer that changes its own program (tiny computer)
+
+A few memory cells and a list of instructions, some of which rewrite other instructions.
+
+> M0 = 3, M1 = 5. Run 3 steps of this list, starting again after the last line: (0) add M1 to M0, (1) from now on line 0 subtracts instead of adding. Add up M0 + M1 after each step.
+
+M0 goes 8, 8, 3, so the answer is 13 + 13 + 8 = **34**.
+
+### Round 3: a robot on a grid (robot grid)
+
+A robot walks a grid, changes the squares it leaves, and its rules change as it goes.
+
+> On a 3 by 3 grid the robot starts at row 1, column 1, facing right. Each step it marks its square and moves one forward; on every 3rd step it turns right before moving. Add up row times column after each of 3 steps.
+
+It visits (1,2), (1,3), (2,3), so the answer is 2 + 3 + 6 = **11**.
+
+### Round 4: card piles that keep moving
+
+Cards move between piles depending on the top cards.
+
+> Pile A holds 2, 7 (bottom to top) and pile B holds 5. Each step the higher top card moves to the other pile; from step 3 the lower one moves. Add up both top cards after each of 3 steps (an empty pile counts 0).
+
+The tops are 2 and 7, then 7 and 5, then 5 and nothing, so the answer is 9 + 12 + 5 = **26**.
+
+### Round 5: a waiting line that reorders itself
+
+People in a line are served and moved by rules that depend on their numbers.
+
+> The line, front first, is Ann (30), Bo (20), Cy (40). Each step the front person is served and goes to the back; from step 3 they go to second place. Add up the ages at the front and the back after each of 3 steps.
+
+The answer is (20 + 30) + (40 + 20) + (30 + 20) = **160**.
+
+### Round 6: a bank ledger whose rules change
+
+Transfers and fees run in a cycle, and some operations change the fee.
+
+> A has 100, B has 50, the fee is 5. Run 3 operations: (1) A sends B 10, (2) B pays the fee, (3) the fee doubles. Add up both balances after each operation.
+
+The answer is 150 + 145 + 145 = **440**.
 
 ## Read with care
 
