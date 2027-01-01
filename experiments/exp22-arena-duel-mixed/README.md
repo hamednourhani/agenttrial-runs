@@ -2,6 +2,8 @@
 
 Suite: [`arena-duel-quiz-mixed-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/arena-duel-quiz-mixed-v1) | Blueprint: [`arena/arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel) ([flow diagram](https://github.com/hamednourhani/agenttrial-blueprints/blob/main/blueprints/arena/arena-duel/README.md#the-flow))
 
+**Access was controlled.** The blueprint lists what each step of a round may read and write, and the `agenttrial` runner enforced it by running every step in a container with only those folders. The steps where puzzles were solved had no access to the programs or the correct answers. The competing models only ever received text, with no files and no tools. The steps that ran the programs and scored the answers had no network. See the [flow definition](snapshot/blueprint/flows/default.yaml) and the access table a run shows before it starts, for [one game](runs/deepseek-vs-haiku-1/run-01/plan.txt).
+
 ## The game
 
 Two models duel for 6 rounds, with a different kind of puzzle in each round. In every round both models write a puzzle and a program that computes its answer. The other model (the rival) and a fresh copy of the author then solve the text, with no way to run code. A judge model checks the puzzles that scored for their author.
