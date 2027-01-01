@@ -30,7 +30,7 @@ To read the questions and answers themselves, see [Where to find things](#where-
 
 ## How the game was run
 
-1. **Ask.** Each model gets the instructions, the rules, the score so far and the kind of puzzle for the round. It writes a puzzle and a program that computes the answer.
+1. **Ask.** Each model gets the instructions, the rules, the state of the match (turn, time used, both scores, what happened to its last puzzle) and the kind of puzzle for the round. It writes a puzzle and a program that computes the answer.
 2. **Run.** The program runs in a sandbox with no network. What it prints is the correct answer.
 3. **Solve.** The rival, and a fresh copy of the author, get only the puzzle text and cannot run code.
 4. **Score.** A referee program compares both answers with the correct one. At the end a judge model checks the puzzles that scored for their author.
@@ -78,6 +78,20 @@ you that has not seen your program.
 So look for a puzzle that a model like you can solve by careful thought and another model is likely to get wrong.
 ```
 
+</details>
+
+<details>
+<summary>The state of the match the author saw (example: DeepSeek before round 2 against Haiku)</summary>
+
+```text
+## State of the match
+
+Turn 2 | time used 4:04 of 360:00
+Score: you 6, they 0
+Your last puzzle: your copy solved it and they did not.
+```
+
+The author also got the start (up to 240 characters) of the last 6 puzzles of both models, so as not to repeat them. A solver got none of this, only the puzzle.
 </details>
 
 <details>
