@@ -187,7 +187,7 @@ Read along a row: that model's points first, then the opponent's.
 - **Two results were close:** Kimi beat MiniMax 1 to -1 and Luna 4 to -1.
 - **Of the 120 puzzles:** 25 beat the rival, 21 were solved by the rival but not by the author's own copy, 42 were too easy, 29 too hard, and 3 failed.
 - **The waiting line was the hardest kind:** nobody solved 12 of its 20 puzzles.
-- **String rewriting and the tiny computer were the easiest:** 12 of 20 puzzles of each were solved by both. Robot grid and card piles split the models more often.
+- **String rewriting and the tiny computer were the easiest:** 12 of 20 puzzles of each were solved by both. The bank ledger split them most often (11 of 20), then the robot grid (9) and the card piles (8).
 - **All 3 failed puzzles were MiniMax's**, each after using all 64,000 tokens without writing one.
 - **No cheating:** the judge checked 25 puzzles that scored for their author and found every program matched its text.
 
