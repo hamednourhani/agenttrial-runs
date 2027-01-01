@@ -8,6 +8,18 @@ Suite: [`arena-duel-quiz-mixed-v1`](https://github.com/hamednourhani/agenttrial-
 
 Two models duel for 6 rounds, with a different kind of puzzle in each round. In every round both models write a puzzle and a program that computes its answer. The other model (the rival) and a fresh copy of the author then solve the text, with no way to run code. A judge model checks the puzzles that scored for their author.
 
+```mermaid
+flowchart LR
+    ask["Both models write<br/>a puzzle + a program"] --> run["Sandbox runs the program:<br/>the correct answer"]
+    run --> rival["Rival solves<br/>the puzzle"]
+    run --> copy["Fresh copy of the<br/>author solves it"]
+    rival --> ref["Referee compares<br/>and gives points"]
+    copy --> ref
+    ref -->|"next round (6 in all)"| ask
+    ref -->|"after round 6"| judge["Judge checks the puzzles<br/>that scored for their author"]
+    judge --> final["Final score<br/>and winner"]
+```
+
 | Author's copy | Rival | Points |
 | --- | --- | --- |
 | right | wrong | author +3 |
