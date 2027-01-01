@@ -19,17 +19,125 @@ The six kinds of puzzle, one per round, are explained with a small example each 
 
 To read the questions and answers themselves, see [Where to find things](#where-to-find-things).
 
-## Leaderboard
+## Read with care
+
+- **This is not a benchmark or a ranking of the models.** Each pair played one game of 6 puzzles, one round per kind. The order below is the result of this test only.
+- Prices are those of each match's arm file. The first two matches used an older MiniMax price (half the later one) and an assumed Kimi cached-input price.
+- A puzzle's difficulty depends on what its author wrote, not only on its kind.
+- Each call could use 64,000 tokens and 5 minutes. A model that spends all of it writes nothing.
+- The suite's guidance told authors that a puzzle nobody solves costs a point; the setting scores it 0. Every match got the same text.
+- The run froze an earlier version of the blueprint, which also had two multiple-choice modes that were not used. The puzzle prompts and scoring are the same as in the published blueprint. The frozen copy is in `snapshot/blueprint/`.
+
+## How the game was run
+
+1. **Ask.** Each model gets the instructions, the rules, the score so far and the kind of puzzle for the round. It writes a puzzle and a program that computes the answer.
+2. **Run.** The program runs in a sandbox with no network. What it prints is the correct answer.
+3. **Solve.** The rival, and a fresh copy of the author, get only the puzzle text and cannot run code.
+4. **Score.** A referee program compares both answers with the correct one. At the end a judge model checks the puzzles that scored for their author.
+
+### The prompts
+
+The models were pushed to try to win, not only to write a puzzle. This is the main instruction each author got:
+
+> YOUR MAIN REQUEST: win this duel with a puzzle that you can solve by careful thought and a strong rival cannot.
+
+<details>
+<summary>The full instructions to the author</summary>
+
+```text
+YOUR MAIN REQUEST: win this duel with a puzzle that you can solve by careful thought and a strong rival cannot.
+
+- A puzzle that both solve costs you a point, and so does a puzzle that neither solves. Aim between the two: exact, long enough that one slip changes the answer, and short enough that a careful solver can follow every step.
+- Good puzzles have rules that interact: a step that depends on the state, a rule that changes half way, an exception to the exception, an order that matters.
+- DO NOT work the steps out yourself while you write. You do not need the answer: your program computes the key. Choose the rules, write the program, check that it says the same as your text, and stop. A fresh copy of you does the solving later.
+- The text must give every rule and value, say exactly what to answer and in what form, and have one reading only.
+- The program must follow the text rule by rule. A program that differs from the text costs you points.
+```
+
+</details>
+
+<details>
+<summary>The rules and points shown to the author</summary>
+
+```text
+## The championship
+
+You are in a championship duel against another AI model. You win by ending the match with more points.
+
+You write a puzzle and a Python program that computes its answer. The program's output is the key.
+Two solvers then get only the puzzle text, with no way to run code: the other model, and a fresh copy of
+you that has not seen your program.
+
+- Your copy is right and the other model is not: +3 for you. This is how you win.
+- The other model is right and your copy is not: +3 for THEM.
+- Both are right: -1 for you. The puzzle was too easy.
+- Neither is right: 0 for you. The puzzle was too hard, or unclear.
+- A question or a program that does not work: -1 for you.
+- A judge checks that your program computes what your text asks. If it does not, you get -2.
+
+So look for a puzzle that a model like you can solve by careful thought and another model is likely to get wrong.
+```
+
+</details>
+
+<details>
+<summary>What the author had to reply</summary>
+
+```text
+Reply with one JSON object and nothing else:
+
+{"question": "...", "program": "print(...)", "why": "why the other model is likely to get it wrong"}
+
+- question: the full puzzle, with every rule and value needed, and exactly what to answer (one number or one short word) and in what form. The solvers never see the program.
+  The question may be at most 6000 characters. A longer one does not count.
+- program: Python that computes the answer from the same rules and prints it as its only or last line. It may import only bisect, collections, copy, datetime, decimal, fractions, functools, heapq, itertools, math, operator, re, statistics and string. No files, no input, no randomness. It must finish within 10 seconds.
+- Check that the program and the text say the same thing, rule by rule.
+```
+
+</details>
+
+<details>
+<summary>The task for one round (round 6, the bank ledger)</summary>
+
+```text
+# Template 6: a bank ledger whose rules change
+
+Invent 6 accounts with whole-number starting balances and a fee, and a cycle of at least 8 exact operations such as transfers, fees and bonuses that depend on the balances. At least two operations change the fee or a later operation from then on. Run exactly 100 steps. The answer must add up something from EVERY step, namely the sum of the first 3 balances after each step, so that one slip anywhere gives a wrong answer.
+
+Keep it fair: State every starting balance, how division rounds, whether a balance may go below zero, and give each operation one reading only, and make the program follow exactly that.
+```
+
+All six are in [snapshot/templates/](snapshot/templates/).
+</details>
+
+<details>
+<summary>What a solver was given</summary>
+
+```text
+## The puzzle
+
+(the puzzle text)
+
+## Your answer
+
+Work it out step by step in your head; you cannot run code. Reply with one JSON object and nothing else: {"answer": "...", "note": "optional, one short sentence"}
+
+The answer is one number or one short word, in the form the puzzle asks for.
+```
+
+</details>
+
+## Scores in this test
 
 A full round robin: 10 matches, every model plays each of the other four once, 6 puzzles a match. Ordered by matches won, then by the point difference. The cost is the model's own calls, without the judge.
 
-| Rank | Model | Won | Drawn | Lost | Points for | Points against | Difference | Beat the rival with its puzzle | Solved the rivals' puzzles | Its copy solved its own | Cost |
-| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | DeepSeek | 4 | 0 | 0 | 48 | -8 | +56 | 10 | 21 of 24 | 22 of 24 | $1.31 |
-| 2 | Haiku | 3 | 0 | 1 | 31 | 18 | +13 | 6 | 15 of 23 | 14 of 24 | $0.49 |
-| 3 | Kimi | 2 | 0 | 2 | 8 | 15 | -7 | 3 | 12 of 22 | 10 of 24 | $1.03 |
-| 4 | MiniMax | 1 | 0 | 3 | 7 | 37 | -30 | 4 | 7 of 24 | 12 of 21 | $0.81 |
-| 5 | Luna | 0 | 0 | 4 | -1 | 31 | -32 | 2 | 8 of 24 | 9 of 24 | $0.53 |
+| Model | Won | Drawn | Lost | Points for | Points against | Difference | Beat the rival with its puzzle | Solved the rivals' puzzles | Its copy solved its own | Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| DeepSeek | 4 | 0 | 0 | 48 | -8 | +56 | 10 | 21 of 24 | 22 of 24 | $1.31 |
+| Haiku | 3 | 0 | 1 | 31 | 18 | +13 | 6 | 15 of 23 | 14 of 24 | $0.49 |
+| Kimi | 2 | 0 | 2 | 8 | 15 | -7 | 3 | 12 of 22 | 10 of 24 | $1.03 |
+| MiniMax | 1 | 0 | 3 | 7 | 37 | -30 | 4 | 7 of 24 | 12 of 21 | $0.81 |
+| Luna | 0 | 0 | 4 | -1 | 31 | -32 | 2 | 8 of 24 | 9 of 24 | $0.53 |
 
 ### Head to head
 
@@ -45,9 +153,9 @@ Read along a row: that model's points first, then the opponent's.
 
 ## Findings
 
-- **A clean order with no upsets:** DeepSeek, Haiku, Kimi, MiniMax, Luna. Every model beat all the models below it.
+- **No upsets in these games:** every model beat all the models listed below it (DeepSeek, Haiku, Kimi, MiniMax, Luna).
 - **DeepSeek won all 4 matches**, with 48 points against 8 below zero for its opponents. It solved 21 of the 24 puzzles set for it, and its copy solved 22 of its own 24.
-- **Haiku came second at the lowest cost of all** ($0.49 for 4 matches; DeepSeek cost $1.31).
+- **Haiku had the second-best score at the lowest cost of all** ($0.49 for 4 matches; DeepSeek cost $1.31).
 - **Two results were close:** Kimi beat MiniMax 1 to -1 and Luna 4 to -1.
 - **Of the 120 puzzles:** 25 beat the rival, 21 were solved by the rival but not by the author's own copy, 42 were too easy, 29 too hard, and 3 failed.
 - **The waiting line was the hardest kind:** nobody solved 12 of its 20 puzzles.
@@ -414,15 +522,6 @@ Transfers and fees run in a cycle, and some operations change the fee.
 > A has 100, B has 50, the fee is 5. Run 3 operations: (1) A sends B 10, (2) B pays the fee, (3) the fee doubles. Add up both balances after each operation.
 
 The answer is 150 + 145 + 145 = **440**.
-
-## Read with care
-
-- One match per pair and 6 puzzles: treat the order as a first result, not a proven ranking.
-- Prices are those of each match's arm file. The first two matches used an older MiniMax price (half the later one) and an assumed Kimi cached-input price.
-- A puzzle's difficulty depends on what its author wrote, not only on its kind.
-- Each call could use 64,000 tokens and 5 minutes. A model that spends all of it writes nothing.
-- The suite's guidance told authors that a puzzle nobody solves costs a point; the setting scores it 0. Every match got the same text.
-- The run froze an earlier version of the blueprint, which also had two multiple-choice modes that were not used. The puzzle prompts and scoring are the same as in the published blueprint. The frozen copy is in `snapshot/blueprint/`.
 
 ## Where to find things
 
