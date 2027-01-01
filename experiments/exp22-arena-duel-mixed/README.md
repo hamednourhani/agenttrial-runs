@@ -79,7 +79,7 @@ The judge checked 5 puzzles that scored for their author and found **no cheat**:
 
 ## Game: DeepSeek vs Haiku
 
-**DeepSeek 15, Haiku -3. Winner: **DeepSeek**.**
+**DeepSeek 15, Haiku -3. Winner: DeepSeek.**
 
 | Round | Puzzle | What happened | DeepSeek | Haiku |
 | ---: | --- | --- | ---: | ---: |
@@ -105,7 +105,7 @@ The judge checked 5 puzzles that scored for their author and found **no cheat**:
 
 ## Game: Kimi vs MiniMax
 
-**Kimi 1, MiniMax -1. Winner: **Kimi**.**
+**Kimi 1, MiniMax -1. Winner: Kimi.**
 
 | Round | Puzzle | What happened | Kimi | MiniMax |
 | ---: | --- | --- | ---: | ---: |
