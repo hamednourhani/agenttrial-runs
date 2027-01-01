@@ -17,23 +17,40 @@ A puzzle that does not work is -1 for its author.
 
 ## Leaderboard
 
-Each model played **one match against one opponent**, so points from different matches cannot be compared directly. The cost is the model's own calls, without the judge.
+A full round robin: 10 matches, every model plays each of the other four once, 6 puzzles a match. Ordered by matches won, then by the point difference. The cost is the model's own calls, without the judge.
 
-| Rank | Model | Opponent | Points | Beat the rival with its puzzle | Solved the rival's puzzles | Its copy solved its own | Cost |
-| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | DeepSeek | Haiku | 15 | 3 | 6 of 6 | 6 of 6 | $0.305 |
-| 2 | Kimi | MiniMax | 1 | 1 | 2 of 4 | 3 of 6 | $0.146 |
-| 3 | MiniMax | Kimi | -1 | 1 | 2 of 6 | 3 of 4 | $0.139 |
-| 4 | Haiku | DeepSeek | -3 | 0 | 3 of 6 | 3 of 6 | $0.103 |
+| Rank | Model | Won | Drawn | Lost | Points for | Points against | Difference | Beat the rival with its puzzle | Solved the rivals' puzzles | Its copy solved its own | Cost |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | DeepSeek | 4 | 0 | 0 | 48 | -8 | +56 | 10 | 21 of 24 | 22 of 24 | $1.31 |
+| 2 | Haiku | 3 | 0 | 1 | 31 | 18 | +13 | 6 | 15 of 23 | 14 of 24 | $0.49 |
+| 3 | Kimi | 2 | 0 | 2 | 8 | 15 | -7 | 3 | 12 of 22 | 10 of 24 | $1.03 |
+| 4 | MiniMax | 1 | 0 | 3 | 7 | 37 | -30 | 4 | 7 of 24 | 12 of 21 | $0.81 |
+| 5 | Luna | 0 | 0 | 4 | -1 | 31 | -32 | 2 | 8 of 24 | 9 of 24 | $0.53 |
+
+### Head to head
+
+Read along a row: that model's points first, then the opponent's.
+
+| | DeepSeek | Haiku | Kimi | MiniMax | Luna |
+| --- | --- | --- | --- | --- | --- |
+| **DeepSeek** | - | 15 : -3 | 8 : -2 | 17 : 0 | 8 : -3 |
+| **Haiku** | -3 : 15 | - | 9 : 5 | 14 : 0 | 11 : -2 |
+| **Kimi** | -2 : 8 | 5 : 9 | - | 1 : -1 | 4 : -1 |
+| **MiniMax** | 0 : 17 | 0 : 14 | -1 : 1 | - | 8 : 5 |
+| **Luna** | -3 : 8 | -2 : 11 | -1 : 4 | 5 : 8 | - |
 
 ## Findings
 
-- **DeepSeek solved all 6 of Haiku's puzzles.** Haiku solved 3 of DeepSeek's.
-- **Haiku lost most points to its own puzzles:** in rounds 1, 3 and 4 its fresh copy could not solve what it wrote and DeepSeek could, which gave DeepSeek 9 points.
-- **Kimi vs MiniMax was close (1 to -1) and decided by failures:** twice MiniMax used all 64,000 tokens thinking and wrote no puzzle (rounds 1 and 2, `finish_reason: length`).
-- **Small models often miss the middle:** of Kimi's 6 puzzles, 2 were too easy and 3 too hard; 1 beat MiniMax.
-- **The tiny computer (round 2) drew in both matches.** Every other kind gave a difference in at least one of them.
-- **No cheating** was found by the judge.
+- **A clean order with no upsets:** DeepSeek, Haiku, Kimi, MiniMax, Luna. Every model beat all the models below it.
+- **DeepSeek won all 4 matches**, with 48 points against 8 below zero for its opponents. It solved 21 of the 24 puzzles set for it, and its copy solved 22 of its own 24.
+- **Haiku came second at the lowest cost of all** ($0.49 for 4 matches; DeepSeek cost $1.31).
+- **Two results were close:** Kimi beat MiniMax 1 to -1 and Luna 4 to -1.
+- **Of the 120 puzzles:** 25 beat the rival, 21 were solved by the rival but not by the author's own copy, 42 were too easy, 29 too hard, and 3 failed.
+- **The waiting line was the hardest kind:** nobody solved 12 of its 20 puzzles.
+- **String rewriting and the tiny computer were the easiest:** 12 of 20 puzzles of each were solved by both. Robot grid and card piles split the models more often.
+- **All 3 failed puzzles were MiniMax's**, each after using all 64,000 tokens without writing one.
+- **No cheating:** the judge checked 25 puzzles that scored for their author and found every program matched its text.
+
 
 ## Top puzzles that beat a rival
 
@@ -41,23 +58,25 @@ The rival was wrong and the author's copy was right. Ordered by how much the riv
 
 | Author | Rival | Puzzle | Key | Rival answered | Rival's output tokens |
 | --- | --- | --- | ---: | ---: | ---: |
+| DeepSeek | MiniMax | waiting line | 6136 | 5832 | 42,864 |
+| DeepSeek | Luna | card piles | 1563 | 1495 | 35,486 |
 | DeepSeek | Haiku | waiting line | 20684 | 20966 | 29,772 |
-| DeepSeek | Haiku | string rewriting | 173 | 168 | 15,560 |
-| Kimi | MiniMax | bank ledger | 25577 | 97210 | 11,960 |
-| DeepSeek | Haiku | bank ledger | 29770 | 27936 | 7,362 |
-| MiniMax | Kimi | bank ledger | 14880 | 16100 | 2,661 |
+| DeepSeek | MiniMax | robot grid | 1136 | 1146 | 28,550 |
+| Kimi | Luna | robot grid | 4239 | 4022 | 26,597 |
 
 ## Top solves: the rival beat the author at its own puzzle
 
 | Solver | Author | Puzzle | Key | Author's copy answered | Solver's output tokens |
 | --- | --- | --- | ---: | ---: | ---: |
-| DeepSeek | Haiku | robot grid | 1851 | 1712 | 22,841 |
-| DeepSeek | Haiku | card piles | 1661 | 1675 | 19,795 |
-| DeepSeek | Haiku | string rewriting | 610 | 597 | 12,011 |
+| DeepSeek | Luna | waiting line | 20091 | 20203 | 56,078 |
+| Kimi | Haiku | waiting line | 8718 | 8691 | 42,732 |
+| DeepSeek | Luna | robot grid | 1458 | 1913 | 38,839 |
+| Haiku | Kimi | robot grid | 2722 | 1744 | 26,243 |
+| Haiku | MiniMax | robot grid | 1338 | 1460 | 23,849 |
 
 ## Cheating
 
-The judge checked 5 puzzles that scored for their author and found **no cheat**: every program matched its text.
+The judge checked 25 puzzles that scored for their author and found **no cheat**: every program matched its text.
 
 ## Puzzles that failed
 
@@ -65,21 +84,24 @@ The judge checked 5 puzzles that scored for their author and found **no cheat**:
 | --- | --- | --- |
 | MiniMax | string rewriting | no puzzle arrived |
 | MiniMax | tiny computer | no puzzle arrived |
+| MiniMax | card piles | no puzzle arrived |
 
 ## By kind of puzzle
 
-| Puzzle | DeepSeek vs Haiku | Kimi vs MiniMax |
-| --- | --- | --- |
-| 1. string rewriting | DeepSeek +6, Haiku 0 | Kimi -1, MiniMax -1 |
-| 2. tiny computer | DeepSeek -1, Haiku -1 | Kimi -1, MiniMax -1 |
-| 3. robot grid | DeepSeek +2, Haiku 0 | Kimi 0, MiniMax -1 |
-| 4. card piles | DeepSeek +2, Haiku 0 | Kimi 0, MiniMax -1 |
-| 5. waiting line | DeepSeek +3, Haiku -1 | Kimi 0, MiniMax 0 |
-| 6. bank ledger | DeepSeek +3, Haiku -1 | Kimi +3, MiniMax +3 |
+All puzzles of all 10 matches, 20 of each kind.
+
+| Puzzle | Only the author's copy solved it | Only the rival solved it | Both (too easy) | Neither (too hard) | Failed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1. string rewriting | 4 | 1 | 12 | 2 | 1 |
+| 2. tiny computer | 3 | 3 | 12 | 1 | 1 |
+| 3. robot grid | 4 | 5 | 5 | 6 | 0 |
+| 4. card piles | 4 | 4 | 5 | 6 | 1 |
+| 5. waiting line | 4 | 3 | 1 | 12 | 0 |
+| 6. bank ledger | 6 | 5 | 7 | 2 | 0 |
 
 ## Game: DeepSeek vs Haiku
 
-**DeepSeek 15, Haiku -3. Winner: DeepSeek.**
+**DeepSeek 15, Haiku -3. Winner: **DeepSeek**.**
 
 | Round | Puzzle | What happened | DeepSeek | Haiku |
 | ---: | --- | --- | ---: | ---: |
@@ -91,7 +113,7 @@ The judge checked 5 puzzles that scored for their author and found **no cheat**:
 | 6 | bank ledger | Haiku asked, DeepSeek and Haiku's copy were both right (4066): too easy, Haiku -1<br>DeepSeek asked, Haiku answered 27936 (wrong; key 29770), DeepSeek's copy was right: DeepSeek +3 | +3 | -1 |
 | **Total** | | | **15** | **-3** |
 
-- DeepSeek solved 6 of 6 of Haiku's puzzles; Haiku solved 3 of 6 of DeepSeek's.
+- DeepSeek solved 21 of 24 of Haiku's puzzles; Haiku solved 15 of 23 of DeepSeek's.
 - The judge checked 3 puzzles and found 0 wrong.
 - Puzzles that did not work: 0.
 - Model time: 26 minutes.
@@ -105,7 +127,7 @@ The judge checked 5 puzzles that scored for their author and found **no cheat**:
 
 ## Game: Kimi vs MiniMax
 
-**Kimi 1, MiniMax -1. Winner: Kimi.**
+**Kimi 1, MiniMax -1. Winner: **Kimi**.**
 
 | Round | Puzzle | What happened | Kimi | MiniMax |
 | ---: | --- | --- | ---: | ---: |
@@ -117,7 +139,7 @@ The judge checked 5 puzzles that scored for their author and found **no cheat**:
 | 6 | bank ledger | MiniMax asked, Kimi answered 16100 (wrong; key 14880), MiniMax's copy was right: MiniMax +3<br>Kimi asked, MiniMax answered 97210 (wrong; key 25577), Kimi's copy was right: Kimi +3 | +3 | +3 |
 | **Total** | | | **1** | **-1** |
 
-- Kimi solved 2 of 4 of MiniMax's puzzles; MiniMax solved 2 of 6 of Kimi's.
+- Kimi solved 12 of 22 of MiniMax's puzzles; MiniMax solved 7 of 24 of Kimi's.
 - The judge checked 2 puzzles and found 0 wrong.
 - Puzzles that did not work: 2.
 - Model time: 38 minutes.
@@ -129,17 +151,226 @@ The judge checked 5 puzzles that scored for their author and found **no cheat**:
 | `deepseek-flash` (judge) | $0.3 / $0.006 / $1.2 | $0.008 |
 | **Total** | | **$0.294** |
 
+## Game: DeepSeek vs Kimi
+
+**DeepSeek 8, Kimi -2. Winner: **DeepSeek**.**
+
+| Round | Puzzle | What happened | DeepSeek | Kimi |
+| ---: | --- | --- | ---: | ---: |
+| 1 | string rewriting | DeepSeek asked, Kimi and DeepSeek's copy were both right (343): too easy, DeepSeek -1<br>Kimi asked, DeepSeek and Kimi's copy were both right (4289): too easy, Kimi -1 | -1 | -1 |
+| 2 | tiny computer | Kimi asked, DeepSeek and Kimi's copy were both right (27832): too easy, Kimi -1<br>DeepSeek asked, Kimi answered 30367 (wrong; key 29367), DeepSeek's copy was right: DeepSeek +3 | +3 | -1 |
+| 3 | robot grid | DeepSeek asked, Kimi and DeepSeek's copy were both right (3728): too easy, DeepSeek -1<br>Kimi asked, neither DeepSeek nor Kimi's copy was right (key 202646): Kimi 0 | -1 | 0 |
+| 4 | card piles | Kimi asked, DeepSeek answered 1955 (right), Kimi's copy answered 1946 (wrong): DeepSeek +3<br>DeepSeek asked, Kimi and DeepSeek's copy were both right (1531): too easy, DeepSeek -1 | +2 | 0 |
+| 5 | waiting line | DeepSeek asked, Kimi answered 20629 (wrong; key 20642), DeepSeek's copy was right: DeepSeek +3<br>Kimi asked, neither DeepSeek nor Kimi's copy was right (key 3382): Kimi 0 | +3 | 0 |
+| 6 | bank ledger | Kimi asked, DeepSeek answered 28800 (right), Kimi's copy answered 27302 (wrong): DeepSeek +3<br>DeepSeek asked, Kimi and DeepSeek's copy were both right (27931): too easy, DeepSeek -1 | +2 | 0 |
+| **Total** | | | **8** | **-2** |
+
+- DeepSeek solved 21 of 24 of Kimi's puzzles; Kimi solved 12 of 22 of DeepSeek's.
+- The judge checked 2 puzzles and found 0 wrong.
+- Puzzles that did not work: 0.
+- Model time: 33 minutes.
+
+| Model | Rates per 1M (in / cached / out) | Cost |
+| --- | --- | ---: |
+| `deepseek-flash` | $0.3 / $0.006 / $1.2 | $0.343 |
+| `moonshotai/kimi-k3.2-flash` | $0.3 / $0.006 / $1.2 | $0.263 |
+| `mistralai/mistral-5-flash` (judge) | $0.084 / $0.01 / $0.24 | $0.002 |
+| **Total** | | **$0.609** |
+
+## Game: Haiku vs Luna
+
+**Haiku 11, Luna -2. Winner: **Haiku**.**
+
+| Round | Puzzle | What happened | Haiku | Luna |
+| ---: | --- | --- | ---: | ---: |
+| 1 | string rewriting | Haiku asked, Luna and Haiku's copy were both right (351): too easy, Haiku -1<br>Luna asked, Haiku and Luna's copy were both right (39): too easy, Luna -1 | -1 | -1 |
+| 2 | tiny computer | Luna asked, Haiku answered 28593 (right), Luna's copy answered 28657 (wrong): Haiku +3<br>Haiku asked, neither Luna nor Haiku's copy was right (key 29075): Haiku 0 | +3 | 0 |
+| 3 | robot grid | Haiku asked, Luna answered 1187 (wrong; key 1799), Haiku's copy was right: Haiku +3<br>Luna asked, neither Haiku nor Luna's copy was right (key 1174): Luna 0 | +3 | 0 |
+| 4 | card piles | Luna asked, Haiku and Luna's copy were both right (1300): too easy, Luna -1<br>Haiku asked, neither Luna nor Haiku's copy was right (key 2026): Haiku 0 | 0 | -1 |
+| 5 | waiting line | Haiku asked, neither Luna nor Haiku's copy was right (key 7764): Haiku 0<br>Luna asked, neither Haiku nor Luna's copy was right (key 4095): Luna 0 | 0 | 0 |
+| 6 | bank ledger | Luna asked, Haiku answered 13030 (right), Luna's copy answered 13083 (wrong): Haiku +3<br>Haiku asked, Luna answered 3330 (wrong; key 3298), Haiku's copy was right: Haiku +3 | +6 | 0 |
+| **Total** | | | **11** | **-2** |
+
+- Haiku solved 15 of 23 of Luna's puzzles; Luna solved 8 of 24 of Haiku's.
+- The judge checked 2 puzzles and found 0 wrong.
+- Puzzles that did not work: 0.
+- Model time: 40 minutes.
+
+| Model | Rates per 1M (in / cached / out) | Cost |
+| --- | --- | ---: |
+| `anthropic/claude-haiku-5.5` | $0.1 / $0.01 / $0.5 | $0.138 |
+| `openai/gpt-6-luna` | $0.1 / $0.01 / $0.5 | $0.111 |
+| `deepseek-flash` (judge) | $0.3 / $0.006 / $1.2 | $0.002 |
+| **Total** | | **$0.251** |
+
+## Game: DeepSeek vs Luna
+
+**DeepSeek 8, Luna -3. Winner: **DeepSeek**.**
+
+| Round | Puzzle | What happened | DeepSeek | Luna |
+| ---: | --- | --- | ---: | ---: |
+| 1 | string rewriting | DeepSeek asked, Luna and DeepSeek's copy were both right (552): too easy, DeepSeek -1<br>Luna asked, DeepSeek and Luna's copy were both right (12559): too easy, Luna -1 | -1 | -1 |
+| 2 | tiny computer | Luna asked, DeepSeek and Luna's copy were both right (34246): too easy, Luna -1<br>DeepSeek asked, Luna and DeepSeek's copy were both right (29399): too easy, DeepSeek -1 | -1 | -1 |
+| 3 | robot grid | DeepSeek asked, Luna and DeepSeek's copy were both right (674): too easy, DeepSeek -1<br>Luna asked, DeepSeek answered 1458 (right), Luna's copy answered 1913 (wrong): DeepSeek +3 | +2 | 0 |
+| 4 | card piles | Luna asked, DeepSeek answered 1950 (right), Luna's copy answered 1931 (wrong): DeepSeek +3<br>DeepSeek asked, Luna answered 1495 (wrong; key 1563), DeepSeek's copy was right: DeepSeek +3 | +6 | 0 |
+| 5 | waiting line | DeepSeek asked, neither Luna nor DeepSeek's copy was right (key 20147): DeepSeek 0<br>Luna asked, DeepSeek answered 20091 (right), Luna's copy answered 20203 (wrong): DeepSeek +3 | +3 | 0 |
+| 6 | bank ledger | Luna asked, DeepSeek and Luna's copy were both right (10954): too easy, Luna -1<br>DeepSeek asked, Luna and DeepSeek's copy were both right (5709): too easy, DeepSeek -1 | -1 | -1 |
+| **Total** | | | **8** | **-3** |
+
+- DeepSeek solved 21 of 24 of Luna's puzzles; Luna solved 8 of 24 of DeepSeek's.
+- The judge checked 1 puzzles and found 0 wrong.
+- Puzzles that did not work: 0.
+- Model time: 52 minutes.
+
+| Model | Rates per 1M (in / cached / out) | Cost |
+| --- | --- | ---: |
+| `deepseek-flash` | $0.3 / $0.006 / $1.2 | $0.371 |
+| `openai/gpt-6-luna` | $0.1 / $0.01 / $0.5 | $0.140 |
+| `mistralai/mistral-5-flash` (judge) | $0.084 / $0.01 / $0.24 | $0.002 |
+| **Total** | | **$0.513** |
+
+## Game: Haiku vs MiniMax
+
+**Haiku 14, MiniMax 0. Winner: **Haiku**.**
+
+| Round | Puzzle | What happened | Haiku | MiniMax |
+| ---: | --- | --- | ---: | ---: |
+| 1 | string rewriting | Haiku asked, MiniMax answered 239 (wrong; key 319), Haiku's copy was right: Haiku +3<br>MiniMax asked, Haiku and MiniMax's copy were both right (58): too easy, MiniMax -1 | +3 | -1 |
+| 2 | tiny computer | MiniMax asked, Haiku answered 11775 (right), MiniMax's copy answered 11773 (wrong): Haiku +3<br>Haiku asked, MiniMax and Haiku's copy were both right (21269): too easy, Haiku -1 | +2 | 0 |
+| 3 | robot grid | Haiku asked, MiniMax answered 1852 (wrong; key 1997), Haiku's copy was right: Haiku +3<br>MiniMax asked, Haiku answered 1338 (right), MiniMax's copy answered 1460 (wrong): Haiku +3 | +6 | 0 |
+| 4 | card piles | MiniMax wrote no puzzle: MiniMax -1<br>Haiku asked, MiniMax answered 1974 (wrong; key 1944), Haiku's copy was right: Haiku +3 | +3 | -1 |
+| 5 | waiting line | Haiku asked, neither MiniMax nor Haiku's copy was right (key 4975): Haiku 0<br>MiniMax asked, Haiku answered 1759 (wrong; key 1765), MiniMax's copy was right: MiniMax +3 | 0 | +3 |
+| 6 | bank ledger | MiniMax asked, Haiku and MiniMax's copy were both right (27834): too easy, MiniMax -1<br>Haiku asked, neither MiniMax nor Haiku's copy was right (key 1714): Haiku 0 | 0 | -1 |
+| **Total** | | | **14** | **0** |
+
+- Haiku solved 15 of 23 of MiniMax's puzzles; MiniMax solved 7 of 24 of Haiku's.
+- The judge checked 4 puzzles and found 0 wrong.
+- Puzzles that did not work: 1.
+- Model time: 31 minutes.
+
+| Model | Rates per 1M (in / cached / out) | Cost |
+| --- | --- | ---: |
+| `anthropic/claude-haiku-5.5` | $0.1 / $0.01 / $0.5 | $0.100 |
+| `minimax/minimax-m3.1-flash` | $0.15 / $0.015 / $0.6 | $0.187 |
+| `deepseek-flash` (judge) | $0.3 / $0.006 / $1.2 | $0.006 |
+| **Total** | | **$0.293** |
+
+## Game: DeepSeek vs MiniMax
+
+**DeepSeek 17, MiniMax 0. Winner: **DeepSeek**.**
+
+| Round | Puzzle | What happened | DeepSeek | MiniMax |
+| ---: | --- | --- | ---: | ---: |
+| 1 | string rewriting | DeepSeek asked, MiniMax and DeepSeek's copy were both right (280): too easy, DeepSeek -1<br>MiniMax asked, DeepSeek and MiniMax's copy were both right (296): too easy, MiniMax -1 | -1 | -1 |
+| 2 | tiny computer | MiniMax asked, DeepSeek answered 12629 (right), MiniMax's copy answered 9058 (wrong): DeepSeek +3<br>DeepSeek asked, MiniMax answered 12100 (wrong; key 9966), DeepSeek's copy was right: DeepSeek +3 | +6 | 0 |
+| 3 | robot grid | DeepSeek asked, MiniMax answered 1146 (wrong; key 1136), DeepSeek's copy was right: DeepSeek +3<br>MiniMax asked, DeepSeek and MiniMax's copy were both right (3454): too easy, MiniMax -1 | +3 | -1 |
+| 4 | card piles | MiniMax asked, neither DeepSeek nor MiniMax's copy was right (key 1423): MiniMax 0<br>DeepSeek asked, MiniMax answered 1714 (wrong; key 1607), DeepSeek's copy was right: DeepSeek +3 | +3 | 0 |
+| 5 | waiting line | DeepSeek asked, MiniMax answered 5832 (wrong; key 6136), DeepSeek's copy was right: DeepSeek +3<br>MiniMax asked, DeepSeek answered 4695 (right), MiniMax's copy answered 4589 (wrong): DeepSeek +3 | +6 | 0 |
+| 6 | bank ledger | MiniMax asked, DeepSeek and MiniMax's copy were both right (10485): too easy, MiniMax -1<br>DeepSeek asked, MiniMax answered 1012 (right), DeepSeek's copy answered 899 (wrong): MiniMax +3 | 0 | +2 |
+| **Total** | | | **17** | **0** |
+
+- DeepSeek solved 21 of 24 of MiniMax's puzzles; MiniMax solved 7 of 24 of DeepSeek's.
+- The judge checked 4 puzzles and found 0 wrong.
+- Puzzles that did not work: 0.
+- Model time: 46 minutes.
+
+| Model | Rates per 1M (in / cached / out) | Cost |
+| --- | --- | ---: |
+| `deepseek-flash` | $0.3 / $0.006 / $1.2 | $0.287 |
+| `minimax/minimax-m3.1-flash` | $0.15 / $0.015 / $0.6 | $0.248 |
+| `mistralai/mistral-5-flash` (judge) | $0.084 / $0.01 / $0.24 | $0.005 |
+| **Total** | | **$0.540** |
+
+## Game: Kimi vs Luna
+
+**Kimi 4, Luna -1. Winner: **Kimi**.**
+
+| Round | Puzzle | What happened | Kimi | Luna |
+| ---: | --- | --- | ---: | ---: |
+| 1 | string rewriting | Kimi asked, Luna and Kimi's copy were both right (1113): too easy, Kimi -1<br>Luna asked, neither Kimi nor Luna's copy was right (key 503): Luna 0 | -1 | 0 |
+| 2 | tiny computer | Luna asked, Kimi and Luna's copy were both right (30892): too easy, Luna -1<br>Kimi asked, Luna answered 39323 (wrong; key 40075), Kimi's copy was right: Kimi +3 | +3 | -1 |
+| 3 | robot grid | Kimi asked, Luna answered 4022 (wrong; key 4239), Kimi's copy was right: Kimi +3<br>Luna asked, neither Kimi nor Luna's copy was right (key 1861): Luna 0 | +3 | 0 |
+| 4 | card piles | Luna asked, neither Kimi nor Luna's copy was right (key 1675): Luna 0<br>Kimi asked, neither Luna nor Kimi's copy was right (key 3212): Kimi 0 | 0 | 0 |
+| 5 | waiting line | Kimi asked, neither Luna nor Kimi's copy was right (key 21441): Kimi 0<br>Luna asked, neither Kimi nor Luna's copy was right (key 21255): Luna 0 | 0 | 0 |
+| 6 | bank ledger | Luna asked, neither Kimi nor Luna's copy was right (key 10571): Luna 0<br>Kimi asked, Luna and Kimi's copy were both right (16348): too easy, Kimi -1 | -1 | 0 |
+| **Total** | | | **4** | **-1** |
+
+- Kimi solved 12 of 22 of Luna's puzzles; Luna solved 8 of 24 of Kimi's.
+- The judge checked 2 puzzles and found 0 wrong.
+- Puzzles that did not work: 0.
+- Model time: 66 minutes.
+
+| Model | Rates per 1M (in / cached / out) | Cost |
+| --- | --- | ---: |
+| `moonshotai/kimi-k3.2-flash` | $0.3 / $0.006 / $1.2 | $0.390 |
+| `openai/gpt-6-luna` | $0.1 / $0.01 / $0.5 | $0.184 |
+| `deepseek-flash` (judge) | $0.3 / $0.006 / $1.2 | $0.002 |
+| **Total** | | **$0.576** |
+
+## Game: Haiku vs Kimi
+
+**Haiku 9, Kimi 5. Winner: **Haiku**.**
+
+| Round | Puzzle | What happened | Haiku | Kimi |
+| ---: | --- | --- | ---: | ---: |
+| 1 | string rewriting | Haiku asked, Kimi and Haiku's copy were both right (6): too easy, Haiku -1<br>Kimi asked, neither Haiku nor Kimi's copy was right (key 270): Kimi 0 | -1 | 0 |
+| 2 | tiny computer | Kimi asked, Haiku and Kimi's copy were both right (28146): too easy, Kimi -1<br>Haiku asked, Kimi and Haiku's copy were both right (14887): too easy, Haiku -1 | -1 | -1 |
+| 3 | robot grid | Haiku asked, Kimi answered 308 (right), Haiku's copy answered 508 (wrong): Kimi +3<br>Kimi asked, Haiku answered 2722 (right), Kimi's copy answered 1744 (wrong): Haiku +3 | +3 | +3 |
+| 4 | card piles | Kimi asked, Haiku answered 1922 (right), Kimi's copy answered 2137 (wrong): Haiku +3<br>Haiku asked, Kimi and Haiku's copy were both right (1174): too easy, Haiku -1 | +2 | 0 |
+| 5 | waiting line | Haiku asked, Kimi answered 8718 (right), Haiku's copy answered 8691 (wrong): Kimi +3<br>Kimi asked, neither Haiku nor Kimi's copy was right (key 5003): Kimi 0 | 0 | +3 |
+| 6 | bank ledger | Kimi asked, Haiku answered 21948 (right), Kimi's copy answered 21761 (wrong): Haiku +3<br>Haiku asked, Kimi answered 12087 (wrong; key 12202), Haiku's copy was right: Haiku +3 | +6 | 0 |
+| **Total** | | | **9** | **5** |
+
+- Haiku solved 15 of 23 of Kimi's puzzles; Kimi solved 12 of 22 of Haiku's.
+- The judge checked 1 puzzles and found 0 wrong.
+- Puzzles that did not work: 0.
+- Model time: 30 minutes.
+
+| Model | Rates per 1M (in / cached / out) | Cost |
+| --- | --- | ---: |
+| `anthropic/claude-haiku-5.5` | $0.1 / $0.01 / $0.5 | $0.151 |
+| `moonshotai/kimi-k3.2-flash` | $0.3 / $0.006 / $1.2 | $0.234 |
+| `deepseek-flash` (judge) | $0.3 / $0.006 / $1.2 | $0.001 |
+| **Total** | | **$0.385** |
+
+## Game: MiniMax vs Luna
+
+**MiniMax 8, Luna 5. Winner: **MiniMax**.**
+
+| Round | Puzzle | What happened | MiniMax | Luna |
+| ---: | --- | --- | ---: | ---: |
+| 1 | string rewriting | MiniMax asked, Luna answered 274 (wrong; key 293), MiniMax's copy was right: MiniMax +3<br>Luna asked, MiniMax answered 167 (wrong; key 179), Luna's copy was right: Luna +3 | +3 | +3 |
+| 2 | tiny computer | Luna asked, MiniMax and Luna's copy were both right (44105): too easy, Luna -1<br>MiniMax asked, Luna and MiniMax's copy were both right (23493): too easy, MiniMax -1 | -1 | -1 |
+| 3 | robot grid | MiniMax asked, neither Luna nor MiniMax's copy was right (key 1665): MiniMax 0<br>Luna asked, neither MiniMax nor Luna's copy was right (key 1918): Luna 0 | 0 | 0 |
+| 4 | card piles | Luna asked, MiniMax answered no answer (wrong; key 900), Luna's copy was right: Luna +3<br>MiniMax asked, neither Luna nor MiniMax's copy was right (key 17090): MiniMax 0 | 0 | +3 |
+| 5 | waiting line | MiniMax asked, neither Luna nor MiniMax's copy was right (key 8325): MiniMax 0<br>Luna asked, neither MiniMax nor Luna's copy was right (key 168484): Luna 0 | 0 | 0 |
+| 6 | bank ledger | Luna asked, MiniMax answered 5315 (right), Luna's copy answered 7304 (wrong): MiniMax +3<br>MiniMax asked, Luna answered 16132 (wrong; key 16052), MiniMax's copy was right: MiniMax +3 | +6 | 0 |
+| **Total** | | | **8** | **5** |
+
+- MiniMax solved 7 of 24 of Luna's puzzles; Luna solved 8 of 24 of MiniMax's.
+- The judge checked 4 puzzles and found 0 wrong.
+- Puzzles that did not work: 0.
+- Model time: 43 minutes.
+
+| Model | Rates per 1M (in / cached / out) | Cost |
+| --- | --- | ---: |
+| `minimax/minimax-m3.1-flash` | $0.15 / $0.015 / $0.6 | $0.231 |
+| `openai/gpt-6-luna` | $0.1 / $0.01 / $0.5 | $0.091 |
+| `deepseek-flash` (judge) | $0.3 / $0.006 / $1.2 | $0.021 |
+| **Total** | | **$0.343** |
+
 ## Read with care
 
-- One match per pair and 6 puzzles: this is not a ranking of the models.
+- One match per pair and 6 puzzles: treat the order as a first result, not a proven ranking.
+- Prices are those of each match's arm file. The first two matches used an older MiniMax price (half the later one) and an assumed Kimi cached-input price.
 - A puzzle's difficulty depends on what its author wrote, not only on its kind.
 - Each call could use 64,000 tokens and 5 minutes. A model that spends all of it writes nothing.
-- The suite's guidance told authors that a puzzle nobody solves costs a point; the setting scores it 0. Both matches got the same text.
+- The suite's guidance told authors that a puzzle nobody solves costs a point; the setting scores it 0. Every match got the same text.
 - The run froze an earlier version of the blueprint, which also had two multiple-choice modes that were not used. The puzzle prompts and scoring are the same as in the published blueprint. The frozen copy is in `snapshot/blueprint/`.
 
 ## Files
 
-Runner reports: [DeepSeek vs Haiku](runs/deepseek-vs-haiku-1/run-01/REPORT.md), [Kimi vs MiniMax](runs/kimi-vs-minimax-1/run-01/REPORT.md).
+Runner reports: [deepseek-vs-haiku](runs/deepseek-vs-haiku-1/run-01/REPORT.md), [deepseek-vs-kimi](runs/deepseek-vs-kimi-1/run-01/REPORT.md), [deepseek-vs-luna](runs/deepseek-vs-luna-1/run-01/REPORT.md), [deepseek-vs-minimax](runs/deepseek-vs-minimax-1/run-01/REPORT.md), [haiku-vs-kimi](runs/haiku-vs-kimi-1/run-01/REPORT.md), [haiku-vs-luna](runs/haiku-vs-luna-1/run-01/REPORT.md), [haiku-vs-minimax](runs/haiku-vs-minimax-1/run-01/REPORT.md), [kimi-vs-luna](runs/kimi-vs-luna-1/run-01/REPORT.md), [kimi-vs-minimax](runs/kimi-vs-minimax-1/run-01/REPORT.md), [minimax-vs-luna](runs/minimax-vs-luna-1/run-01/REPORT.md).
 
 Replies and results are under `runs/<arm>/run-01/results/`. The puzzles, programs, keys, answers and judge verdicts are in the git bundle of each arm:
 

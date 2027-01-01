@@ -1,0 +1,40 @@
+{
+  "seat_1": {
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "temperature": "none",
+    "max_response_tokens": 64000,
+    "request_extra": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "reasoning_effort": "high"
+    },
+    "price_input_uncached": 0.3,
+    "price_input_cached": 0.006,
+    "price_output": 1.2
+  },
+  "seat_2": {
+    "model": "moonshotai/kimi-k3.2-flash",
+    "base_url": "https://openrouter.ai/api/v1",
+    "temperature": "none",
+    "max_response_tokens": 64000,
+    "request_extra": {
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "price_input_uncached": 0.3,
+    "price_input_cached": 0.006,
+    "price_output": 1.2
+  },
+  "judge": {
+    "model": "mistralai/mistral-5-flash",
+    "base_url": "https://openrouter.ai/api/v1",
+    "temperature": "none",
+    "max_response_tokens": 64000,
+    "price_input_uncached": 0.084,
+    "price_input_cached": 0.01,
+    "price_output": 0.24
+  }
+}

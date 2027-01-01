@@ -1,0 +1,24 @@
+{
+  "details": {
+    "seat": 2,
+    "served_model": "openai/gpt-6-luna",
+    "status": "valid"
+  },
+  "status": "pass",
+  "summary": "round_06: seat 2 answer is valid",
+  "usage": {
+    "cached_tokens_seat_1": 128,
+    "cached_tokens_seat_2": 0,
+    "calls_seat_1": 1,
+    "calls_seat_2": 1,
+    "cost_seat_1": 0.003891,
+    "cost_seat_2": 0.0015853,
+    "reasoning_tokens_seat_1": 6214,
+    "reasoning_tokens_seat_2": 3020,
+    "seconds": 36.74,
+    "tokens_in_seat_1": 873,
+    "tokens_in_seat_2": 693,
+    "tokens_out_seat_1": 6295,
+    "tokens_out_seat_2": 3032
+  }
+}

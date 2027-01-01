@@ -1,0 +1,24 @@
+{
+  "details": {
+    "seat": 2,
+    "served_model": "minimax/minimax-m3.1-flash",
+    "status": "valid"
+  },
+  "status": "pass",
+  "summary": "round_03: seat 2 answer is valid",
+  "usage": {
+    "cached_tokens_seat_1": 0,
+    "cached_tokens_seat_2": 128,
+    "calls_seat_1": 1,
+    "calls_seat_2": 1,
+    "cost_seat_1": 0.021163,
+    "cost_seat_2": 0.01724952,
+    "reasoning_tokens_seat_1": 17424,
+    "reasoning_tokens_seat_2": 28498,
+    "seconds": 173.98,
+    "tokens_in_seat_1": 754,
+    "tokens_in_seat_2": 912,
+    "tokens_out_seat_1": 17447,
+    "tokens_out_seat_2": 28550
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "details": {
+    "ended_by": "",
+    "labels": [
+      "asker_won",
+      "answerer_won"
+    ],
+    "over": false,
+    "round": 5
+  },
+  "status": "fail",
+  "summary": "round_05: seat 1 has 17, seat 2 has -2; the match goes on"
+}

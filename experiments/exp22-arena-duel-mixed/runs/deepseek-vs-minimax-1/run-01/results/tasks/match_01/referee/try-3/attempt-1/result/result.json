@@ -1,0 +1,13 @@
+{
+  "details": {
+    "ended_by": "",
+    "labels": [
+      "asker_won",
+      "too_easy"
+    ],
+    "over": false,
+    "round": 3
+  },
+  "status": "fail",
+  "summary": "round_03: seat 1 has 8, seat 2 has -2; the match goes on"
+}

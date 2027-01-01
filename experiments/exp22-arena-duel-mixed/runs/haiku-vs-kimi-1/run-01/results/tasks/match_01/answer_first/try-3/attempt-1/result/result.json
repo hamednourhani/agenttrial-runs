@@ -1,0 +1,24 @@
+{
+  "details": {
+    "seat": 1,
+    "served_model": "anthropic/claude-haiku-5.5",
+    "status": "valid"
+  },
+  "status": "pass",
+  "summary": "round_03: seat 1 answer is valid",
+  "usage": {
+    "cached_tokens_seat_1": 0,
+    "cached_tokens_seat_2": 64,
+    "calls_seat_1": 1,
+    "calls_seat_2": 1,
+    "cost_seat_1": 0.0132092,
+    "cost_seat_2": 0.006199,
+    "reasoning_tokens_seat_1": 26180,
+    "reasoning_tokens_seat_2": 4984,
+    "seconds": 104.36,
+    "tokens_in_seat_1": 877,
+    "tokens_in_seat_2": 727,
+    "tokens_out_seat_1": 26243,
+    "tokens_out_seat_2": 5000
+  }
+}
