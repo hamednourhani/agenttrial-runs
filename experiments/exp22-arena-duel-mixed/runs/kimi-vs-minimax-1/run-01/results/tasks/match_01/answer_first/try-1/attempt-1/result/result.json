@@ -1,0 +1,12 @@
+{
+  "details": {
+    "seat": 1,
+    "served_model": null,
+    "status": "skipped"
+  },
+  "status": "pass",
+  "summary": "round_01: seat 1 answer is skipped",
+  "usage": {
+    "seconds": 0.0
+  }
+}

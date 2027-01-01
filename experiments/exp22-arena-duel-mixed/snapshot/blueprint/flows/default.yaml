@@ -1,0 +1,33 @@
+kind: Flow
+version: v1
+name: default
+spec:
+  task:
+    - loop:
+        max_tries: 100
+        stages:
+          - stage: ask_first
+            read: [task.md, prompts, templates, settings, state]
+            write: [shared, sealed]
+          - stage: answer_second
+            read: [task.md, prompts, settings, shared, state]
+            write: [answers]
+          - stage: ask_second
+            read: [task.md, prompts, templates, settings, state]
+            write: [shared, sealed]
+          - stage: answer_first
+            read: [task.md, prompts, settings, shared, state]
+            write: [answers]
+          - stage: keys
+            read: [settings, shared, sealed]
+            write: [sealed]
+          - stage: referee
+            read: [settings, shared, sealed, answers]
+            write: [game, state]
+            results: [ask_first, answer_second, ask_second, answer_first]
+    - stage: audit
+      read: [settings, shared, sealed, answers, game]
+      write: [audit]
+    - stage: final
+      read: [settings, game, audit]
+      write: [final]

@@ -1,0 +1,21 @@
+{
+  "details": {
+    "error": null,
+    "finish_reason": "stop",
+    "reason": "",
+    "seat": 2,
+    "served_model": "anthropic/claude-haiku-5.5",
+    "template": "t03.md"
+  },
+  "status": "pass",
+  "summary": "round_03: seat 2 asked a valid question",
+  "usage": {
+    "cached_tokens_seat_2": 0,
+    "calls_seat_2": 1,
+    "cost_seat_2": 0.002942,
+    "reasoning_tokens_seat_2": 4419,
+    "seconds": 24.79,
+    "tokens_in_seat_2": 1850,
+    "tokens_out_seat_2": 5514
+  }
+}
