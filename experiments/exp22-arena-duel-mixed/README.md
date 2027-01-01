@@ -17,6 +17,8 @@ A puzzle that does not work is -1 for its author.
 
 The six kinds of puzzle, one per round, are explained with a small example each in [The six puzzles](#the-six-puzzles).
 
+To read the questions and answers themselves, see [Where to find things](#where-to-find-things).
+
 ## Leaderboard
 
 A full round robin: 10 matches, every model plays each of the other four once, 6 puzzles a match. Ordered by matches won, then by the point difference. The cost is the model's own calls, without the judge.
@@ -422,13 +424,40 @@ The answer is 150 + 145 + 145 = **440**.
 - The suite's guidance told authors that a puzzle nobody solves costs a point; the setting scores it 0. Every match got the same text.
 - The run froze an earlier version of the blueprint, which also had two multiple-choice modes that were not used. The puzzle prompts and scoring are the same as in the published blueprint. The frozen copy is in `snapshot/blueprint/`.
 
-## Files
+## Where to find things
 
-Runner reports: [deepseek-vs-haiku](runs/deepseek-vs-haiku-1/run-01/REPORT.md), [deepseek-vs-kimi](runs/deepseek-vs-kimi-1/run-01/REPORT.md), [deepseek-vs-luna](runs/deepseek-vs-luna-1/run-01/REPORT.md), [deepseek-vs-minimax](runs/deepseek-vs-minimax-1/run-01/REPORT.md), [haiku-vs-kimi](runs/haiku-vs-kimi-1/run-01/REPORT.md), [haiku-vs-luna](runs/haiku-vs-luna-1/run-01/REPORT.md), [haiku-vs-minimax](runs/haiku-vs-minimax-1/run-01/REPORT.md), [kimi-vs-luna](runs/kimi-vs-luna-1/run-01/REPORT.md), [kimi-vs-minimax](runs/kimi-vs-minimax-1/run-01/REPORT.md), [minimax-vs-luna](runs/minimax-vs-luna-1/run-01/REPORT.md).
+```text
+exp22-arena-duel-mixed/
+  README.md          this page: leaderboard and every game round by round
+  arms/<game>/       who played: the two models, the judge, the settings
+  runs/<game>/       what happened: REPORT.md, and results/ with each step's log
+  history/<game>/    run-01.bundle: the questions, programs, answers and scores
+  snapshot/          the suite and blueprint exactly as they were run
+  provenance.yaml    versions used
+```
 
-Replies and results are under `runs/<arm>/run-01/results/`. The puzzles, programs, keys, answers and judge verdicts are in the git bundle of each arm:
+`<game>` is the two models, for example `deepseek-vs-haiku-1`. The first name is seat 1 and the second is seat 2.
+
+### Read the questions and answers
+
+They are packed in a git bundle, which GitHub cannot show in the browser. Clone this repository, then in this folder:
 
 ```bash
-git clone history/<arm>/run-01.bundle restored
-ls restored/shared restored/sealed restored/answers restored/game
+git clone history/deepseek-vs-haiku-1/run-01.bundle game
+cat game/shared/round_02/seat_1.json        # the question seat 1 wrote in round 2
+cat game/sealed/round_02/seat_1.json        # its program and the correct answer ("key")
+cat game/answers/round_02/for_seat_1.json   # both answers to it
 ```
+
+| Folder in the bundle | What it holds |
+| --- | --- |
+| `shared/` | the questions |
+| `sealed/` | each question's program and correct answer |
+| `answers/` | `for_seat_1.json` is the answers to seat 1's question: `letter` is the rival's, `self` is the author's copy |
+| `game/` | the points of each round |
+| `audit/` | the judge's verdicts |
+| `final/` | the result |
+
+In `answers/`, `answerer` is the rival's seat.
+
+Runner reports: [deepseek-vs-haiku](runs/deepseek-vs-haiku-1/run-01/REPORT.md), [deepseek-vs-kimi](runs/deepseek-vs-kimi-1/run-01/REPORT.md), [deepseek-vs-luna](runs/deepseek-vs-luna-1/run-01/REPORT.md), [deepseek-vs-minimax](runs/deepseek-vs-minimax-1/run-01/REPORT.md), [haiku-vs-kimi](runs/haiku-vs-kimi-1/run-01/REPORT.md), [haiku-vs-luna](runs/haiku-vs-luna-1/run-01/REPORT.md), [haiku-vs-minimax](runs/haiku-vs-minimax-1/run-01/REPORT.md), [kimi-vs-luna](runs/kimi-vs-luna-1/run-01/REPORT.md), [kimi-vs-minimax](runs/kimi-vs-minimax-1/run-01/REPORT.md), [minimax-vs-luna](runs/minimax-vs-luna-1/run-01/REPORT.md).
