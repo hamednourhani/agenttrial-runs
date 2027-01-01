@@ -1,0 +1,13 @@
+kind: Treatment
+version: v6
+name: duel
+spec:
+  description: "Template: one duel. Copy this folder, rename it to your arm name (for example deepseek-vs-gemini), set `name` to the same, and fill in players/players.json: who sits in seat 1, who in seat 2, and who judges the keys at the end. The suite is the same for every arm."
+  stages:
+    ask_first: {read_add: [players]}
+    answer_second: {read_add: [players]}
+    ask_second: {read_add: [players]}
+    answer_first: {read_add: [players]}
+    audit: {read_add: [players]}
+  files:
+    - {from: players, to: players}

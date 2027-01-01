@@ -1,0 +1,45 @@
+{
+  "seat_1": {
+    "model": "anthropic/claude-haiku-5.5",
+    "base_url": "https://openrouter.ai/api/v1",
+    "temperature": "none",
+    "max_response_tokens": 64000,
+    "request_extra": {
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "price_input_uncached": 0.1,
+    "price_input_cached": 0.01,
+    "price_output": 0.5
+  },
+  "seat_2": {
+    "model": "openai/gpt-6-luna",
+    "base_url": "https://openrouter.ai/api/v1",
+    "temperature": "none",
+    "max_response_tokens": 64000,
+    "request_extra": {
+      "reasoning": {
+        "effort": "high"
+      }
+    },
+    "price_input_uncached": 0.1,
+    "price_input_cached": 0.01,
+    "price_output": 0.5
+  },
+  "judge": {
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "temperature": "none",
+    "max_response_tokens": 64000,
+    "request_extra": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "reasoning_effort": "high"
+    },
+    "price_input_uncached": 0.3,
+    "price_input_cached": 0.006,
+    "price_output": 1.2
+  }
+}

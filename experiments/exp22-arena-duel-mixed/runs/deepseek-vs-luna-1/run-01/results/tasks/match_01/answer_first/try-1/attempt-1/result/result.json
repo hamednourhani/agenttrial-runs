@@ -1,0 +1,24 @@
+{
+  "details": {
+    "seat": 1,
+    "served_model": "deepseek-flash",
+    "status": "valid"
+  },
+  "status": "pass",
+  "summary": "round_01: seat 1 answer is valid",
+  "usage": {
+    "cached_tokens_seat_1": 0,
+    "cached_tokens_seat_2": 0,
+    "calls_seat_1": 1,
+    "calls_seat_2": 1,
+    "cost_seat_1": 0.0124416,
+    "cost_seat_2": 0.002828,
+    "reasoning_tokens_seat_1": 10265,
+    "reasoning_tokens_seat_2": 5571,
+    "seconds": 92.49,
+    "tokens_in_seat_1": 384,
+    "tokens_in_seat_2": 363,
+    "tokens_out_seat_1": 10272,
+    "tokens_out_seat_2": 5583
+  }
+}

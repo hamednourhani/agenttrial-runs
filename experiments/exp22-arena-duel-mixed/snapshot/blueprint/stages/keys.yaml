@@ -1,0 +1,9 @@
+kind: Stage
+version: v1
+name: keys
+title: Keys (in program mode, runs the askers' programs to get the keys; no model, no network, no API key)
+spec:
+  environment: arena-image
+  timeout_seconds: 300
+  run:
+    command: [python, /opt/stage/keys.py]

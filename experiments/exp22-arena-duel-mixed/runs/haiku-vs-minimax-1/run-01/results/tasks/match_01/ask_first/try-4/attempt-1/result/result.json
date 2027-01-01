@@ -1,0 +1,21 @@
+{
+  "details": {
+    "error": null,
+    "finish_reason": "length",
+    "reason": "no_reply",
+    "seat": 2,
+    "served_model": "minimax/minimax-m3.1-flash",
+    "template": "t04.md"
+  },
+  "status": "pass",
+  "summary": "round_04: seat 2 wrote no valid question (no_reply)",
+  "usage": {
+    "cached_tokens_seat_2": 640,
+    "calls_seat_2": 1,
+    "cost_seat_2": 0.0385479,
+    "reasoning_tokens_seat_2": 63999,
+    "seconds": 275.0,
+    "tokens_in_seat_2": 1562,
+    "tokens_out_seat_2": 64000
+  }
+}

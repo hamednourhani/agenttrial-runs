@@ -1,0 +1,24 @@
+{
+  "details": {
+    "seat": 1,
+    "served_model": "minimax/minimax-m3.1-flash",
+    "status": "no_answer"
+  },
+  "status": "pass",
+  "summary": "round_05: seat 1 answer is no_answer",
+  "usage": {
+    "cached_tokens_seat_1": 128,
+    "cached_tokens_seat_2": 0,
+    "calls_seat_1": 1,
+    "calls_seat_2": 1,
+    "cost_seat_1": 0.03852237,
+    "cost_seat_2": 0.008389,
+    "reasoning_tokens_seat_1": 63999,
+    "reasoning_tokens_seat_2": 16600,
+    "seconds": 321.53,
+    "tokens_in_seat_1": 931,
+    "tokens_in_seat_2": 748,
+    "tokens_out_seat_1": 64000,
+    "tokens_out_seat_2": 16629
+  }
+}

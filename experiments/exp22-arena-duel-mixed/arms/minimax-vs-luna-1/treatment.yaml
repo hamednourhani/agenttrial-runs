@@ -1,0 +1,13 @@
+kind: Treatment
+version: v6
+name: minimax-vs-luna-1
+spec:
+  description: minimax-m3.1-flash against gpt-6-luna, judge deepseek-flash, six kinds of program puzzle, 6 rounds, 64000 tokens
+  stages:
+    ask_first: {read_add: [players]}
+    answer_second: {read_add: [players]}
+    ask_second: {read_add: [players]}
+    answer_first: {read_add: [players]}
+    audit: {read_add: [players]}
+  files:
+    - {from: players, to: players}

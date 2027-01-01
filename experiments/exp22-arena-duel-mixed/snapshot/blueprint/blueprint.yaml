@@ -1,0 +1,12 @@
+kind: Blueprint
+version: v1
+name: arena-duel
+title: Arena duel, two models quiz each other and a referee keeps the score
+spec:
+  description: "Two models (the seats) play a quiz duel on the templates of the suite. In every round both seats write one multiple-choice question and its hidden key, and each answers the other's question; a referee that uses no model checks the answers against the keys, scores the round and decides whether the match goes on. After the last round a judge model checks the keys of the questions that beat the other side (a wrong key on purpose is a cheat), and a last program adds up the final score. The blueprint knows no topic: the topics are the suite's templates, the rules of the game (points, turns, time) are the suite's settings, and the models are the arm's `players/players.json` (seat 1, seat 2 and the judge; the arm adds the folder to the five stages that call a model). One arm per duel."
+  flow: default
+  task_file: task.md
+  needs:
+    templates: one file per template (templates/t01.md, ...); round N uses template N, and they repeat when the match has more rounds than templates
+    prompts: optional extra guidance both players read before every question (a style, a topic family)
+    settings: game.json with the rules of the game (points, turns, time, number of options); every arm of one experiment plays under the same file

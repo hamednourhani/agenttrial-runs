@@ -1,0 +1,26 @@
+{
+  "seat_1": {
+    "model": "CHANGE-ME",
+    "base_url": "https://CHANGE-ME.example/v1",
+    "temperature": "none",
+    "price_input_uncached": 0.0,
+    "price_input_cached": 0.0,
+    "price_output": 0.0
+  },
+  "seat_2": {
+    "model": "CHANGE-ME",
+    "base_url": "https://CHANGE-ME.example/v1",
+    "temperature": "none",
+    "price_input_uncached": 0.0,
+    "price_input_cached": 0.0,
+    "price_output": 0.0
+  },
+  "judge": {
+    "model": "CHANGE-ME",
+    "base_url": "https://CHANGE-ME.example/v1",
+    "temperature": "none",
+    "price_input_uncached": 0.0,
+    "price_input_cached": 0.0,
+    "price_output": 0.0
+  }
+}

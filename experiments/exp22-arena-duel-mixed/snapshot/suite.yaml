@@ -1,0 +1,16 @@
+kind: Suite
+version: v2
+name: arena-duel-quiz-mixed-v1
+spec:
+  blueprint: arena-duel
+  description: A quiz duel of six kinds of program puzzles, one per round, a match of 6 rounds
+  tasks:
+  - id: match_01
+    file: tasks/match_01.md
+  files:
+  - from: prompts
+    to: prompts
+  - from: templates
+    to: templates
+  - from: settings
+    to: settings

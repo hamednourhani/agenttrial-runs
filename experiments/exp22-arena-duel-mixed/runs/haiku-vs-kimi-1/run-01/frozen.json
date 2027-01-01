@@ -1,0 +1,384 @@
+{
+  "arm": "haiku-vs-kimi-1",
+  "canaries": [],
+  "entries": [
+    [
+      "task",
+      "ask_first",
+      [
+        "task.md",
+        "prompts",
+        "templates",
+        "settings",
+        "state",
+        "players"
+      ],
+      [
+        "shared",
+        "sealed"
+      ],
+      [],
+      true,
+      "loop-1"
+    ],
+    [
+      "task",
+      "answer_second",
+      [
+        "task.md",
+        "prompts",
+        "settings",
+        "shared",
+        "state",
+        "players"
+      ],
+      [
+        "answers"
+      ],
+      [],
+      true,
+      "loop-1"
+    ],
+    [
+      "task",
+      "ask_second",
+      [
+        "task.md",
+        "prompts",
+        "templates",
+        "settings",
+        "state",
+        "players"
+      ],
+      [
+        "shared",
+        "sealed"
+      ],
+      [],
+      true,
+      "loop-1"
+    ],
+    [
+      "task",
+      "answer_first",
+      [
+        "task.md",
+        "prompts",
+        "settings",
+        "shared",
+        "state",
+        "players"
+      ],
+      [
+        "answers"
+      ],
+      [],
+      true,
+      "loop-1"
+    ],
+    [
+      "task",
+      "keys",
+      [
+        "settings",
+        "shared",
+        "sealed"
+      ],
+      [
+        "sealed"
+      ],
+      [],
+      true,
+      "loop-1"
+    ],
+    [
+      "task",
+      "referee",
+      [
+        "settings",
+        "shared",
+        "sealed",
+        "answers"
+      ],
+      [
+        "game",
+        "state"
+      ],
+      [
+        "ask_first",
+        "answer_second",
+        "ask_second",
+        "answer_first"
+      ],
+      true,
+      "loop-1"
+    ],
+    [
+      "task",
+      "audit",
+      [
+        "settings",
+        "shared",
+        "sealed",
+        "answers",
+        "game",
+        "players"
+      ],
+      [
+        "audit"
+      ],
+      [],
+      true,
+      null
+    ],
+    [
+      "task",
+      "final",
+      [
+        "settings",
+        "game",
+        "audit"
+      ],
+      [
+        "final"
+      ],
+      [],
+      true,
+      null
+    ]
+  ],
+  "environments": {
+    "arena-image": {
+      "spec": {
+        "build": {
+          "dockerfile": "images/arena/Dockerfile"
+        },
+        "image": "agenttrial-arena-duel:dev",
+        "limits": {
+          "cpus": 1,
+          "memory": "1g"
+        }
+      },
+      "type": "container"
+    }
+  },
+  "files": {
+    "players/players.json": "21c7859e4929e85c77dbe1adab9757f39f4ab278bc9bfd7ebb0e9e5d186a6c97",
+    "prompts/guidance.md": "236d4b51b14b64db27e1258dbd433c79c6102ba9a58308cdd774e3002543268f",
+    "settings/game.json": "f1ae49c0f8ed0ba98f00e414c7c68df12d3f8738fcd099bcad0652139ba6f4eb",
+    "templates/t01.md": "f10aafe3d15ec560ebe7722d8b3c75fb9c826763305683685ce739cb93c8108e",
+    "templates/t02.md": "4f3e71f6c5e20c54ca3bcad6c322b3ba26bddb8fc60da12a698c97b8de6eb8ad",
+    "templates/t03.md": "93630434730c1171b2374be1783fd358a2e3bc5a9ea7c72e54cf0b63cd021212",
+    "templates/t04.md": "fe9ced87c060b9de692b35abddeeb3a11b5ad09400dd19b86a5b4d8c721b5b62",
+    "templates/t05.md": "da300ec5c420ab3f5fee7f4ab6091e9abb74c577d84e96526ef151c7a5303007",
+    "templates/t06.md": "81bd7dab3a96eb63a7797e66e6cbe85c4c947f76c806429f8369c55947f6e620"
+  },
+  "loops": {
+    "loop-1": [
+      100,
+      null
+    ]
+  },
+  "stages": {
+    "answer_first": {
+      "environment": "arena-image",
+      "retry": [
+        2,
+        [
+          "error",
+          "timeout"
+        ]
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/answer.py"
+        ],
+        "env": {
+          "MAX_RESPONSE_TOKENS": "16000",
+          "PROVIDER_RETRIES": "3",
+          "REQUEST_TIMEOUT": "300",
+          "WHO": "first"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY_1",
+          "AGENT_API_KEY_2"
+        ]
+      },
+      "timeout_seconds": 2400,
+      "unenforced": []
+    },
+    "answer_second": {
+      "environment": "arena-image",
+      "retry": [
+        2,
+        [
+          "error",
+          "timeout"
+        ]
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/answer.py"
+        ],
+        "env": {
+          "MAX_RESPONSE_TOKENS": "16000",
+          "PROVIDER_RETRIES": "3",
+          "REQUEST_TIMEOUT": "300",
+          "WHO": "second"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY_1",
+          "AGENT_API_KEY_2"
+        ]
+      },
+      "timeout_seconds": 2400,
+      "unenforced": []
+    },
+    "ask_first": {
+      "environment": "arena-image",
+      "retry": [
+        2,
+        [
+          "error",
+          "timeout"
+        ]
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/ask.py"
+        ],
+        "env": {
+          "MAX_RESPONSE_TOKENS": "16000",
+          "PROVIDER_RETRIES": "3",
+          "REQUEST_TIMEOUT": "300",
+          "WHO": "first"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY_1",
+          "AGENT_API_KEY_2"
+        ]
+      },
+      "timeout_seconds": 1500,
+      "unenforced": []
+    },
+    "ask_second": {
+      "environment": "arena-image",
+      "retry": [
+        2,
+        [
+          "error",
+          "timeout"
+        ]
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/ask.py"
+        ],
+        "env": {
+          "MAX_RESPONSE_TOKENS": "16000",
+          "PROVIDER_RETRIES": "3",
+          "REQUEST_TIMEOUT": "300",
+          "WHO": "second"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY_1",
+          "AGENT_API_KEY_2"
+        ]
+      },
+      "timeout_seconds": 1500,
+      "unenforced": []
+    },
+    "audit": {
+      "environment": "arena-image",
+      "retry": [
+        2,
+        [
+          "error",
+          "timeout"
+        ]
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/audit.py"
+        ],
+        "env": {
+          "MAX_RESPONSE_TOKENS": "16000",
+          "PROVIDER_RETRIES": "3",
+          "REQUEST_TIMEOUT": "300"
+        },
+        "network": "bridge",
+        "pass_env": [
+          "AGENT_API_KEY_JUDGE"
+        ]
+      },
+      "timeout_seconds": 1800,
+      "unenforced": []
+    },
+    "final": {
+      "environment": "arena-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/final.py"
+        ]
+      },
+      "timeout_seconds": 300,
+      "unenforced": []
+    },
+    "keys": {
+      "environment": "arena-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/keys.py"
+        ]
+      },
+      "timeout_seconds": 300,
+      "unenforced": []
+    },
+    "referee": {
+      "environment": "arena-image",
+      "retry": [
+        1,
+        []
+      ],
+      "run": {
+        "command": [
+          "python",
+          "/opt/stage/referee.py"
+        ],
+        "env": {
+          "LOOP_CEILING": "100"
+        }
+      },
+      "timeout_seconds": 300,
+      "unenforced": []
+    }
+  },
+  "suite": "arena-duel-quiz-mixed-v1",
+  "task_file": "task.md",
+  "task_timeout_seconds": null,
+  "tasks": [
+    [
+      "match_01",
+      "539c4c55e4d92df829e8c7df15cdc3f8550eaa817b673b4df26ec8a66caa6845"
+    ]
+  ]
+}

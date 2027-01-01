@@ -1,0 +1,21 @@
+{
+  "details": {
+    "error": null,
+    "finish_reason": "stop",
+    "reason": "",
+    "seat": 2,
+    "served_model": "openai/gpt-6-luna",
+    "template": "t03.md"
+  },
+  "status": "pass",
+  "summary": "round_03: seat 2 asked a valid question",
+  "usage": {
+    "cached_tokens_seat_2": 0,
+    "calls_seat_2": 1,
+    "cost_seat_2": 0.0016824000000000001,
+    "reasoning_tokens_seat_2": 2243,
+    "seconds": 22.44,
+    "tokens_in_seat_2": 1344,
+    "tokens_out_seat_2": 3096
+  }
+}

@@ -1,0 +1,39 @@
+PLAN  arena-duel-quiz-mixed-v1 / arm: deepseek-vs-minimax-1  (frozen 0bf2cdfc0f12)
+
+path          ask_first     answer_second ask_second    answer_first  keys          referee       audit         final         
+answers       -             write         -             write         -             read          read          -             
+audit         -             -             -             -             -             -             write         read          
+final         -             -             -             -             -             -             -             write         
+game          -             -             -             -             -             write         read          read          
+players       read          read          read          read          -             -             read          -             
+prompts       read          read          read          read          -             -             -             -             
+sealed        write         -             write         -             write         read          read          -             
+settings      read          read          read          read          read          read          read          read          
+shared        write         read          write         read          read          read          read          -             
+state         read          read          read          read          -             write         -             -             
+task.md       read          read          read          read          -             -             -             -             
+templates     read          -             read          -             -             -             -             -             
+results from  -             -             -             -             -             ask_first,answer_second,ask_second,answer_first-             -             
+
+stage           environment     takes from host
+ask_first       arena-image     net:bridge  AGENT_API_KEY_1,AGENT_API_KEY_2
+answer_second   arena-image     net:bridge  AGENT_API_KEY_1,AGENT_API_KEY_2
+ask_second      arena-image     net:bridge  AGENT_API_KEY_1,AGENT_API_KEY_2
+answer_first    arena-image     net:bridge  AGENT_API_KEY_1,AGENT_API_KEY_2
+keys            arena-image     net:none  -
+referee         arena-image     net:none  -
+audit           arena-image     net:bridge  AGENT_API_KEY_JUDGE
+final           arena-image     net:none  -
+
+snapshot tracks (union of write folders): answers, audit, final, game, sealed, shared, state
+warnings: 
+  - ask_first: network is 'bridge'
+  - ask_first: receives AGENT_API_KEY_1, AGENT_API_KEY_2 from the host environment
+  - answer_second: network is 'bridge'
+  - answer_second: receives AGENT_API_KEY_1, AGENT_API_KEY_2 from the host environment
+  - ask_second: network is 'bridge'
+  - ask_second: receives AGENT_API_KEY_1, AGENT_API_KEY_2 from the host environment
+  - answer_first: network is 'bridge'
+  - answer_first: receives AGENT_API_KEY_1, AGENT_API_KEY_2 from the host environment
+  - audit: network is 'bridge'
+  - audit: receives AGENT_API_KEY_JUDGE from the host environment

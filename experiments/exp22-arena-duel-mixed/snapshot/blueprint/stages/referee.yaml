@@ -1,0 +1,11 @@
+kind: Stage
+version: v1
+name: referee
+title: Referee (checks the answers against the hidden keys, scores the round, decides if the match goes on; no model, no network)
+spec:
+  environment: arena-image
+  timeout_seconds: 300
+  run:
+    command: [python, /opt/stage/referee.py]
+    env:
+      LOOP_CEILING: "100"

@@ -1,0 +1,21 @@
+{
+  "details": {
+    "error": null,
+    "finish_reason": "stop",
+    "reason": "",
+    "seat": 2,
+    "served_model": "minimax/minimax-m3.1-flash",
+    "template": "t02.md"
+  },
+  "status": "pass",
+  "summary": "round_02: seat 2 asked a valid question",
+  "usage": {
+    "cached_tokens_seat_2": 640,
+    "calls_seat_2": 1,
+    "cost_seat_2": 0.00991125,
+    "reasoning_tokens_seat_2": 15010,
+    "seconds": 89.61,
+    "tokens_in_seat_2": 1255,
+    "tokens_out_seat_2": 16349
+  }
+}

@@ -1,0 +1,1 @@
+{"attempt": 0, "check": "RT_SCRUB", "count": 2, "kind": "secret", "label": "assignment", "stage": "redaction", "unit": "run", "where": "sealed/round_05/seat_1.json"}

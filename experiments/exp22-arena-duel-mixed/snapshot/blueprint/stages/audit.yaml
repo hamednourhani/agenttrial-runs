@@ -1,0 +1,18 @@
+kind: Stage
+version: v1
+name: audit
+title: Audit (a judge model checks the key of every question that beat the other side)
+spec:
+  environment: arena-image
+  timeout_seconds: 1800
+  run:
+    command: [python, /opt/stage/audit.py]
+    env:
+      REQUEST_TIMEOUT: "300"
+      PROVIDER_RETRIES: "3"
+      MAX_RESPONSE_TOKENS: "16000"
+    pass_env: [AGENT_API_KEY_JUDGE]
+    network: bridge
+  retry:
+    max_attempts: 2
+    when: [error, timeout]

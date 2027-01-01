@@ -1,0 +1,21 @@
+{
+  "details": {
+    "checked": 1
+  },
+  "status": "pass",
+  "summary": "1 keys checked, 0 wrong",
+  "usage": {
+    "audit_key_ok": 1,
+    "audit_key_wrong": 0,
+    "audit_unavailable": 0,
+    "audit_unclear": 0,
+    "audits": 1,
+    "cached_tokens_judge": 0,
+    "calls_judge": 1,
+    "cost_judge": 0.001077,
+    "reasoning_tokens_judge": 630,
+    "seconds": 3.34,
+    "tokens_in_judge": 874,
+    "tokens_out_judge": 679
+  }
+}

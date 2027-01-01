@@ -1,0 +1,24 @@
+{
+  "details": {
+    "seat": 1,
+    "served_model": "moonshotai/kimi-k3.2-flash",
+    "status": "valid"
+  },
+  "status": "pass",
+  "summary": "round_03: seat 1 answer is valid",
+  "usage": {
+    "cached_tokens_seat_1": 0,
+    "cached_tokens_seat_2": 0,
+    "calls_seat_1": 1,
+    "calls_seat_2": 1,
+    "cost_seat_1": 0.0346149,
+    "cost_seat_2": 0.017407,
+    "reasoning_tokens_seat_1": 19439,
+    "reasoning_tokens_seat_2": 34704,
+    "seconds": 372.22,
+    "tokens_in_seat_1": 587,
+    "tokens_in_seat_2": 491,
+    "tokens_out_seat_1": 28699,
+    "tokens_out_seat_2": 34716
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "details": {
+    "error": null,
+    "finish_reason": "stop",
+    "reason": "",
+    "seat": 2,
+    "served_model": "moonshotai/kimi-k3.2-flash",
+    "template": "t06.md"
+  },
+  "status": "pass",
+  "summary": "round_06: seat 2 asked a valid question",
+  "usage": {
+    "cached_tokens_seat_2": 64,
+    "calls_seat_2": 1,
+    "cost_seat_2": 0.0023511839999999997,
+    "reasoning_tokens_seat_2": 743,
+    "seconds": 8.56,
+    "tokens_in_seat_2": 1452,
+    "tokens_out_seat_2": 1612
+  }
+}

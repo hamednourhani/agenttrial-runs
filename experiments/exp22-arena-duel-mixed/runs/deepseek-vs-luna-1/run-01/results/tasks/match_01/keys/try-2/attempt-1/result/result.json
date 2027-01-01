@@ -1,0 +1,10 @@
+{
+  "details": {
+    "programs": {
+      "1": "ok",
+      "2": "ok"
+    }
+  },
+  "status": "pass",
+  "summary": "round_02: 2 of 2 programs gave a key"
+}

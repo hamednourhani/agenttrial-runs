@@ -1,0 +1,9 @@
+kind: Stage
+version: v1
+name: final
+title: "Final (adds up the match: points, cheats, counted rounds, the winner; no model, no network)"
+spec:
+  environment: arena-image
+  timeout_seconds: 300
+  run:
+    command: [python, /opt/stage/final.py]

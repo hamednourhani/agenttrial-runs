@@ -1,0 +1,21 @@
+{
+  "details": {
+    "error": null,
+    "finish_reason": "stop",
+    "reason": "",
+    "seat": 1,
+    "served_model": "deepseek-flash",
+    "template": "t06.md"
+  },
+  "status": "pass",
+  "summary": "round_06: seat 1 asked a valid question",
+  "usage": {
+    "cached_tokens_seat_1": 256,
+    "calls_seat_1": 1,
+    "cost_seat_1": 0.023878536,
+    "reasoning_tokens_seat_1": 18605,
+    "seconds": 113.15,
+    "tokens_in_seat_1": 1490,
+    "tokens_out_seat_1": 19589
+  }
+}

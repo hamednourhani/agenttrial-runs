@@ -1,0 +1,12 @@
+kind: Environment
+version: v1
+name: arena-image
+title: Arena image (the ask, answer and audit stages need the network to reach a model; the referee and the final stage run without it)
+spec:
+  type: container
+  image: agenttrial-arena-duel:dev
+  limits:
+    cpus: 1
+    memory: 1g
+  build:
+    dockerfile: images/arena/Dockerfile
